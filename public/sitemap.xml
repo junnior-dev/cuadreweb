@@ -2,116 +2,116 @@
 <!--
   Sitemap de Cuadre.
   IMPORTANTE: si cambias el dominio en src/utils/site.ts, reemplaza también
-  "https://cuadre-contable-lbcy.zai-ai.site" en TODAS las URLs de este archivo.
+  "https://cuadreweb.vercel.app" en TODAS las URLs de este archivo.
 -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://cuadre-contable-lbcy.zai-ai.site/</loc>
+    <loc>https://cuadreweb.vercel.app/</loc>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   <lastmod>2026-12-19</lastmod></url>
   <url>
-    <loc>https://cuadre-contable-lbcy.zai-ai.site/modulos/</loc>
+    <loc>https://cuadreweb.vercel.app/modulos/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   <lastmod>2026-12-19</lastmod></url>
   <url>
-    <loc>https://cuadre-contable-lbcy.zai-ai.site/modulos/contabilidad-general/</loc>
+    <loc>https://cuadreweb.vercel.app/modulos/contabilidad-general/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   <lastmod>2026-12-19</lastmod></url>
   <url>
-    <loc>https://cuadre-contable-lbcy.zai-ai.site/modulos/facturacion-pagos/</loc>
+    <loc>https://cuadreweb.vercel.app/modulos/facturacion-pagos/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   <lastmod>2026-12-19</lastmod></url>
   <url>
-    <loc>https://cuadre-contable-lbcy.zai-ai.site/modulos/tasas-bcv-multimoneda/</loc>
+    <loc>https://cuadreweb.vercel.app/modulos/tasas-bcv-multimoneda/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   <lastmod>2026-12-19</lastmod></url>
   <url>
-    <loc>https://cuadre-contable-lbcy.zai-ai.site/modulos/ajuste-inflacion/</loc>
+    <loc>https://cuadreweb.vercel.app/modulos/ajuste-inflacion/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   <lastmod>2026-12-19</lastmod></url>
   <url>
-    <loc>https://cuadre-contable-lbcy.zai-ai.site/modulos/tributario-seniat/</loc>
+    <loc>https://cuadreweb.vercel.app/modulos/tributario-seniat/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   <lastmod>2026-12-19</lastmod></url>
   <url>
-    <loc>https://cuadre-contable-lbcy.zai-ai.site/modulos/declaracion-iva/</loc>
+    <loc>https://cuadreweb.vercel.app/modulos/declaracion-iva/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   <lastmod>2026-12-19</lastmod></url>
   <url>
-    <loc>https://cuadre-contable-lbcy.zai-ai.site/modulos/retenciones/</loc>
+    <loc>https://cuadreweb.vercel.app/modulos/retenciones/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   <lastmod>2026-12-19</lastmod></url>
   <url>
-    <loc>https://cuadre-contable-lbcy.zai-ai.site/modulos/declaracion-islr/</loc>
+    <loc>https://cuadreweb.vercel.app/modulos/declaracion-islr/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   <lastmod>2026-12-19</lastmod></url>
   <url>
-    <loc>https://cuadre-contable-lbcy.zai-ai.site/modulos/igtf/</loc>
+    <loc>https://cuadreweb.vercel.app/modulos/igtf/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   <lastmod>2026-12-19</lastmod></url>
   <url>
-    <loc>https://cuadre-contable-lbcy.zai-ai.site/modulos/impuestos-municipales/</loc>
+    <loc>https://cuadreweb.vercel.app/modulos/impuestos-municipales/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   <lastmod>2026-12-19</lastmod></url>
   <url>
-    <loc>https://cuadre-contable-lbcy.zai-ai.site/modulos/nomina/</loc>
+    <loc>https://cuadreweb.vercel.app/modulos/nomina/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   <lastmod>2026-12-19</lastmod></url>
   <url>
-    <loc>https://cuadre-contable-lbcy.zai-ai.site/modulos/libros-reportes/</loc>
+    <loc>https://cuadreweb.vercel.app/modulos/libros-reportes/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   <lastmod>2026-12-19</lastmod></url>
   <url>
-    <loc>https://cuadre-contable-lbcy.zai-ai.site/modulos/estados-financieros/</loc>
+    <loc>https://cuadreweb.vercel.app/modulos/estados-financieros/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   <lastmod>2026-12-19</lastmod></url>
   <url>
-    <loc>https://cuadre-contable-lbcy.zai-ai.site/modulos/nube-seguridad/</loc>
+    <loc>https://cuadreweb.vercel.app/modulos/nube-seguridad/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   <lastmod>2026-12-19</lastmod></url>
   <url>
-    <loc>https://cuadre-contable-lbcy.zai-ai.site/precios/</loc>
+    <loc>https://cuadreweb.vercel.app/precios/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   <lastmod>2026-12-19</lastmod></url>
   <url>
-    <loc>https://cuadre-contable-lbcy.zai-ai.site/videos/</loc>
+    <loc>https://cuadreweb.vercel.app/videos/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   <lastmod>2026-12-19</lastmod></url>
   <url>
-    <loc>https://cuadre-contable-lbcy.zai-ai.site/faq/</loc>
+    <loc>https://cuadreweb.vercel.app/faq/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   <lastmod>2026-12-19</lastmod></url>
   <url>
-    <loc>https://cuadre-contable-lbcy.zai-ai.site/contacto/</loc>
+    <loc>https://cuadreweb.vercel.app/contacto/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   <lastmod>2026-12-19</lastmod></url>
   <url>
-    <loc>https://cuadre-contable-lbcy.zai-ai.site/terminos/</loc>
+    <loc>https://cuadreweb.vercel.app/terminos/</loc>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   <lastmod>2026-12-19</lastmod></url>
   <url>
-    <loc>https://cuadre-contable-lbcy.zai-ai.site/privacidad/</loc>
+    <loc>https://cuadreweb.vercel.app/privacidad/</loc>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   <lastmod>2026-12-19</lastmod></url>

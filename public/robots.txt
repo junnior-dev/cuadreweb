@@ -8,4 +8,4 @@ Allow: /
 Disallow: /404
 
 # Mapa del sitio — reemplaza el dominio si cambias SITE.url en src/utils/site.ts
-Sitemap: https://cuadre-contable-lbcy.zai-ai.site/sitemap.xml
+Sitemap: https://cuadreweb.vercel.app/sitemap.xml

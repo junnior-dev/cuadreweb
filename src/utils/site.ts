@@ -16,7 +16,7 @@ export const SITE = {
   // cambia esta línea y también las URLs de public/sitemap.xml y
   // public/robots.txt, luego recompila.
   // ---------------------------------------------------------------
-  url: "https://cuadre-contable-lbcy.zai-ai.site",
+  url: "https://cuadreweb.vercel.app",
 
   // ---------------------------------------------------------------
   // WHATSAPP — Formato internacional para que el enlace funcione:
