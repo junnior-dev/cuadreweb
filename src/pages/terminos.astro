@@ -2,7 +2,6 @@
 import "../styles/global.css";
 import Layout from "../layouts/Layout.astro";
 import PageHero from "../components/shared/PageHero.astro";
-import Breadcrumbs from "../components/shared/Breadcrumbs.astro";
 import Container from "../components/shared/Container.astro";
 import Paragraph from "../components/shared/Paragraph.astro";
 import { pageUrl, SITE } from "../utils/site";
@@ -65,14 +64,13 @@ const sections = [
   title="Términos y Condiciones | Cuadre — Sistema Contable Venezuela"
   description="Términos y condiciones de uso del sistema contable en la nube Cuadre: servicio, responsabilidad del usuario, precios, pagos, disponibilidad y ley aplicable en Venezuela."
   canonicalPath="/terminos"
-  jsonLd={[]}
+  jsonLd={[crumbsJsonLd]}
 >
   <PageHero
     h1="Términos y condiciones"
     subtitle="Las reglas del servicio en la nube de Cuadre, explicadas en lenguaje claro."
     breadcrumbs={breadcrumbs}
   />
-  <Breadcrumbs breadcrumbs={breadcrumbs} />
 
   <main id="contenido" class="pt-16">
     <Container className="mx-auto max-w-3xl space-y-8">

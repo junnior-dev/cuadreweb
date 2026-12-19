@@ -2,7 +2,6 @@
 import "../styles/global.css";
 import Layout from "../layouts/Layout.astro";
 import PageHero from "../components/shared/PageHero.astro";
-import Breadcrumbs from "../components/shared/Breadcrumbs.astro";
 import Container from "../components/shared/Container.astro";
 import Paragraph from "../components/shared/Paragraph.astro";
 import { pageUrl, SITE } from "../utils/site";
@@ -57,14 +56,13 @@ const sections = [
   title="Política de Privacidad | Cuadre — Sistema Contable Venezuela"
   description="Política de privacidad del sistema contable en la nube Cuadre: datos tratados, finalidad, seguridad SSL y respaldos, conservación y derechos del usuario en Venezuela."
   canonicalPath="/privacidad"
-  jsonLd={[]}
+  jsonLd={[crumbsJsonLd]}
 >
   <PageHero
     h1="Política de privacidad"
     subtitle="Cómo tratamos tu información en el sitio web y dentro del sistema Cuadre."
     breadcrumbs={breadcrumbs}
   />
-  <Breadcrumbs breadcrumbs={breadcrumbs} />
 
   <main id="contenido" class="pt-16">
     <Container className="mx-auto max-w-3xl space-y-8">

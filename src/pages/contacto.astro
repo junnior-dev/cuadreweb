@@ -2,7 +2,6 @@
 import "../styles/global.css";
 import Layout from "../layouts/Layout.astro";
 import PageHero from "../components/shared/PageHero.astro";
-import Breadcrumbs from "../components/shared/Breadcrumbs.astro";
 import Container from "../components/shared/Container.astro";
 import Paragraph from "../components/shared/Paragraph.astro";
 import Info from "../components/cards/Info.astro";
@@ -29,14 +28,13 @@ const crumbsJsonLd = {
   title="Contacto | Cuadre — Sistema Contable en la Nube para Venezuela"
   description="Escríbenos por WhatsApp para activar tu cuenta de Cuadre, resolver dudas del sistema o agendar una demostración guiada. Atención directa para contadores y despachos en Venezuela."
   canonicalPath="/contacto"
-  jsonLd={[]}
+  jsonLd={[crumbsJsonLd]}
 >
   <PageHero
     h1="Hablemos de tu despacho"
     subtitle="La vía más rápida es WhatsApp: respondemos directamente nosotros, el equipo detrás del sistema. Cuéntanos cuántas empresas manejas y qué necesitas, y te damos la respuesta precisa."
     breadcrumbs={breadcrumbs}
   />
-  <Breadcrumbs breadcrumbs={breadcrumbs} />
 
   <main id="contenido" class="flex flex-col gap-y-20 overflow-hidden md:gap-y-32">
     <section class="pt-16">

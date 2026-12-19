@@ -2,7 +2,6 @@
 import "../styles/global.css";
 import Layout from "../layouts/Layout.astro";
 import PageHero from "../components/shared/PageHero.astro";
-import Breadcrumbs from "../components/shared/Breadcrumbs.astro";
 import FAQ from "../components/sections/FAQ.astro";
 import CTA from "../components/sections/CTA.astro";
 import { faqs } from "../utils/data";
@@ -37,14 +36,13 @@ const faqJsonLd = {
   title="Preguntas Frecuentes sobre Cuadre | Sistema Contable en la Nube Venezuela"
   description="¿Cuadre necesita instalación? ¿Puedo llevar varias empresas? ¿Cumple con los formatos del SENIAT? Responde aquí las dudas más comunes sobre el sistema contable en la nube para Venezuela."
   canonicalPath="/faq"
-  jsonLd={[faqJsonLd]}
+  jsonLd={[crumbsJsonLd, faqJsonLd]}
 >
   <PageHero
     h1="Preguntas frecuentes"
     subtitle="Respuestas directas sobre cómo funciona Cuadre, qué cumple y cómo se paga. Si te queda alguna duda, el botón de WhatsApp está a un clic de distancia."
     breadcrumbs={breadcrumbs}
   />
-  <Breadcrumbs breadcrumbs={breadcrumbs} />
 
   <main id="contenido" class="flex flex-col gap-y-20 overflow-hidden md:gap-y-32">
     <section class="pt-16">

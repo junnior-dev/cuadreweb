@@ -2,7 +2,6 @@
 import "../styles/global.css";
 import Layout from "../layouts/Layout.astro";
 import PageHero from "../components/shared/PageHero.astro";
-import Breadcrumbs from "../components/shared/Breadcrumbs.astro";
 import Container from "../components/shared/Container.astro";
 import Paragraph from "../components/shared/Paragraph.astro";
 import Pricing from "../components/sections/Pricing.astro";
@@ -50,7 +49,7 @@ const pricingJsonLd = {
   title="Precios del Plan Nube Cuadre | Sistema Contable para Venezuela"
   description="Plan Nube Cuadre: empresas y usuarios ilimitados, hosting 24/7, respaldos diarios y actualizaciones SENIAT incluidas. Activación $375 y $75/mes, o plan anual $750."
   canonicalPath="/precios"
-  jsonLd={[pricingJsonLd]}
+  jsonLd={[crumbsJsonLd, pricingJsonLd]}
   metricFont
 >
   <PageHero
@@ -58,7 +57,6 @@ const pricingJsonLd = {
     subtitle="Una sola mensualidad por todo tu despacho: sin cobros por empresa extra, sin licencias por PC y sin sorpresas. El pago se realiza en bolívares a la tasa oficial BCV del día."
     breadcrumbs={breadcrumbs}
   />
-  <Breadcrumbs breadcrumbs={breadcrumbs} />
 
   <main id="contenido" class="flex flex-col gap-y-20 overflow-hidden md:gap-y-32">
     <section class="pt-16">
