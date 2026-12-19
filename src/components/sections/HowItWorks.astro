@@ -13,7 +13,7 @@ const stepIcons = [
 ];
 ---
 
-<section id="como-funciona" data-scrolly>
+<section id="como-funciona">
   <Container className="space-y-10 md:space-y-12">
     <div class="mx-auto max-w-3xl space-y-4 text-center" data-reveal="fade-up">
       <Title>Empieza hoy mismo, en tres pasos</Title>
@@ -22,11 +22,10 @@ const stepIcons = [
         implementación interminables ni técnicos instalando nada en tu oficina.
       </Paragraph>
     </div>
-    <div class="grid gap-6 md:grid-cols-3 lg:gap-8" data-reveal-group="mobile-only">
+    <div class="grid gap-6 md:grid-cols-3 lg:gap-8" data-reveal-group>
       {steps.map((step, i) => (
         <div
           class="relative overflow-hidden rounded-3xl border border-box-border bg-box-bg p-5 shadow-lg shadow-box-shadow sm:p-6 lg:p-8"
-          data-scrolly-step
           data-spotlight
         >
           <div

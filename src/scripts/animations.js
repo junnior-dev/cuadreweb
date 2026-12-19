@@ -290,64 +290,6 @@ function initSplitText() {
 }
 
 // --------------------------------------------------------------------------
-// E · SCROLLYTELLING (pinning + scrubbing — SOLO DESKTOP)
-//     Sección de pasos: [data-scrolly] con hijos [data-scrolly-step]
-// --------------------------------------------------------------------------
-function initScrollytelling() {
-  const section = document.querySelector("[data-scrolly]");
-  if (!section) return;
-
-  mm.add(
-    "(min-width: 1024px) and (min-height: 660px)",
-    () => {
-      if (prefersReducedMotion()) return;
-      const cards = section.querySelectorAll("[data-scrolly-step]");
-      if (cards.length < 2) return;
-      // Si la sección no cabe en la pantalla (pantallas bajas), se omite el
-      // pin y la sección queda estática — mejor corto que cortado.
-      if (section.offsetHeight > window.innerHeight - 96) return;
-
-      gsap.set(cards, { opacity: 0.45, scale: 0.95 });
-      const total = cards.length + 0.5;
-
-      const tl = gsap.timeline({
-        scrollTrigger: {
-          trigger: section,
-          start: "top top+=84",
-          end: "+=110%",
-          scrub: 1,
-          pin: true,
-          anticipatePin: 1,
-          onUpdate(self) {
-            const idx = Math.min(
-              cards.length - 1,
-              Math.floor(self.progress * total),
-            );
-            cards.forEach((card, i) => {
-              card.classList.toggle("is-active", i === idx);
-              card.classList.toggle("is-done", i < idx);
-            });
-          },
-        },
-      });
-      cards.forEach((card, i) => {
-        tl.to(card, { opacity: 1, scale: 1, duration: 1, ease: "power2.out" }, i);
-      });
-      tl.to({}, { duration: 0.5 }); // respiro antes de liberar el pin
-
-      return () => {
-        tl.scrollTrigger?.kill();
-        tl.kill();
-        cards.forEach((c) => {
-          c.classList.remove("is-active", "is-done");
-          gsap.set(c, { clearProps: "all" });
-        });
-      };
-    },
-  );
-}
-
-// --------------------------------------------------------------------------
 // F · PARALLAX SUAVE en manchas decorativas (data-parallax) — SOLO DESKTOP
 // --------------------------------------------------------------------------
 function initParallax() {
@@ -493,7 +435,6 @@ function bootPage() {
         initReveals();
         initCounters();
         initSplitText();
-        initScrollytelling();
         initParallax();
         initRefreshHooks();
         initWatchdog();

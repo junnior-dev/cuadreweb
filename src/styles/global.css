@@ -249,24 +249,18 @@ div[id] {
   }
 }
 
-/* --- Micro-elevación de botones (CTA redondeados) ---
-   El movimiento de hover se porta solo con puntero fino: en táctil no hay
-   hover real y un :hover pegajoso molesta (el :active sigue en táctil). */
+/* --- Botones redondeados: hover sutil, sin salto ni sobre-elevación --- */
 a.rounded-full,
 button.rounded-full {
-  transition:
-    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: box-shadow 0.25s cubic-bezier(0.22, 1, 0.36, 1);
 }
 @media (hover: hover) and (pointer: fine) {
   a.rounded-full:hover,
   button.rounded-full:hover {
-    transform: translateY(-2px) scale(1.02);
-    box-shadow: 0 10px 24px rgb(15 23 42 / 0.12);
+    box-shadow: 0 8px 20px rgb(15 23 42 / 0.10);
   }
 }
 a.rounded-full:active {
-  transform: translateY(0) scale(0.98);
   box-shadow: none;
 }
 
@@ -309,24 +303,33 @@ a.rounded-full:active {
       background-color: rgb(var(--color-bg) / 0.97);
     }
   }
+  /* En escritorio el menú no necesita backdrop-filter: al dejarlo activo
+     (aunque sea saturate(1)) crea una caja visible detrás de los ítems
+     sobre el navbar glass. */
+  [data-navbar],
+  [data-navbar] * {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
 }
 
-/* --- E · Scrollytelling: estados de los pasos (pinning + scrubbing) --- */
-[data-scrolly-step] {
-  transition:
-    border-color 0.4s ease,
-    box-shadow 0.4s ease;
+/* --- Dark: hover de botones/enlaces con primario en blanco --- */
+.dark .text-primary {
+  color: #60a5fa;
 }
-[data-scrolly-step].is-active {
-  border-color: rgb(29 78 216 / 0.45) !important;
-  box-shadow: 0 14px 44px rgb(29 78 216 / 0.14);
-}
-[data-scrolly-step].is-active .step-icon {
-  background-color: var(--color-primary);
+.dark .hover\:text-primary:hover,
+.dark .hover\:text-primary:focus-visible {
   color: #ffffff;
 }
-[data-scrolly-step].is-done .step-icon {
-  color: var(--color-primary);
+.dark .hover\:border-primary:hover,
+.dark .hover\:border-primary:focus-visible {
+  border-color: rgb(255 255 255 / 0.7);
+}
+.dark :is(a, button).hover\:text-primary:hover svg {
+  color: #ffffff;
+}
+.dark .group:hover .group-hover\:text-primary {
+  color: #ffffff;
 }
 
 /* --- Accesibilidad: foco visible y consistente en toda la interfaz ---

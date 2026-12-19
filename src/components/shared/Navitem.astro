@@ -23,7 +23,7 @@ const isActive =
 // Azulejo del icono: activo = relleno primario; reposo = vidrio neutro.
 const tileClass = isActive
   ? "bg-primary text-white border-primary shadow-lg shadow-primary/25"
-  : "bg-box-bg/60 text-primary border-box-border group-hover:scale-110 group-hover:border-primary/40";
+  : "bg-box-bg/60 text-primary border-box-border group-hover:border-primary/40";
 
 const tileLg = "lg:h-6 lg:w-6 lg:rounded-md lg:border-0 lg:bg-transparent lg:text-primary lg:shadow-none";
 const activeTextLg = isActive ? "font-bold text-primary" : "font-medium text-heading-2 group-hover:text-primary";
@@ -41,9 +41,9 @@ const activeTextLg = isActive ? "font-bold text-primary" : "font-medium text-hea
       // Overlay de pantalla completa (< 1024px): filas grandes y legibles
       "rounded-2xl px-3 py-4 transition-colors md:px-4",
       "hover:bg-box-bg/60 focus-visible:bg-box-bg/60",
-      isActive && "bg-box-bg/60 shadow-sm shadow-box-shadow",
+      isActive && "bg-box-bg/60 shadow-sm shadow-box-shadow lg:bg-transparent lg:shadow-none",
       // Barra horizontal (escritorio ≥ 1024px): ítems tipo píldora
-      "lg:gap-2 lg:rounded-full lg:px-4 lg:py-2 lg:hover:bg-box-bg lg:shadow-none",
+      "lg:gap-2 lg:rounded-full lg:px-4 lg:py-2 lg:hover:bg-box-bg/60 lg:shadow-none",
     ]}
   >
     <span

@@ -21,7 +21,7 @@ import { modules } from "../../utils/data";
         modules.map((module) => (
           <a
             href={`/modulos/${module.slug}/`}
-            class="group relative block h-full rounded-3xl transition duration-300 ease-out hover:-translate-y-1 focus-visible:-translate-y-1"
+            class="group relative block h-full rounded-3xl transition duration-300 ease-out "
             aria-label={`Ver módulo: ${module.title}`}
           >
             <Service title={module.title} description={module.description} icon={module.icon} />
