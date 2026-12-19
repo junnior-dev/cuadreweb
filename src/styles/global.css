@@ -333,6 +333,7 @@ a.rounded-full:active {
 }
 /* Menú en modo oscuro: texto e iconos blancos (activo y en reposo) */
 .dark [data-navbar] .text-primary,
+.dark [data-navbar] .lg\:text-primary,
 .dark [data-navbar] .text-heading-2,
 .dark [data-navbar] a {
   color: #ffffff;
