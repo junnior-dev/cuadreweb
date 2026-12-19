@@ -5,7 +5,7 @@
 
 export const SITE = {
   // Nombre de la marca
-  name: "Cuadre",
+  name: "Cuadre Sistema Contable",
   legalName: "Cuadre Sistema Contable para Venezuela",
 
   // ---------------------------------------------------------------

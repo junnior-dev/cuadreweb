@@ -30,6 +30,9 @@ const canonical = canonicalPath === undefined
   ? SITE.url + "/"
   : pageUrl(canonicalPath);
 const ogImage = SITE.ogImage ? SITE.url + SITE.ogImage : "";
+const browserTitle = title.includes("Cuadre Sistema Contable")
+  ? title
+  : `${title} | Cuadre Sistema Contable`;
 const siteJsonLd = [
   {
     "@context": "https://schema.org",
@@ -78,7 +81,7 @@ const allJsonLd = [...siteJsonLd, ...jsonLd];
     <meta name="msapplication-TileColor" content="#1c4cdc" />
 
     <!-- SEO -->
-    <title>{title}</title>
+    <title>{browserTitle}</title>
     <meta name="description" content={description} />
     <meta name="author" content={SITE.legalName} />
     <meta
@@ -93,7 +96,7 @@ const allJsonLd = [...siteJsonLd, ...jsonLd];
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={SITE.legalName} />
     <meta property="og:locale" content={SITE.locale} />
-    <meta property="og:title" content={title} />
+    <meta property="og:title" content={browserTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     {ogImage && <meta property="og:image" content={ogImage} />}
@@ -104,7 +107,7 @@ const allJsonLd = [...siteJsonLd, ...jsonLd];
 
     <!-- Twitter -->
     <meta name="twitter:card" content={ogImage ? "summary_large_image" : "summary"} />
-    <meta name="twitter:title" content={title} />
+    <meta name="twitter:title" content={browserTitle} />
     <meta name="twitter:description" content={description} />
     {ogImage && <meta name="twitter:image" content={ogImage} />}
     {ogImage && <meta name="twitter:image:alt" content={`${SITE.name} — Sistema contable en la nube para Venezuela`} />}
