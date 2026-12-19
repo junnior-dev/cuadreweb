@@ -225,7 +225,7 @@ div[id] {
   border-radius: inherit;
   background: radial-gradient(
     260px circle at var(--mx, -200px) var(--my, -200px),
-    rgb(29 78 216 / 0.09),
+    rgb(59 130 246 / 0.16),
     transparent 65%
   );
   opacity: 0;
@@ -239,7 +239,7 @@ div[id] {
 .dark [data-spotlight]::after {
   background: radial-gradient(
     260px circle at var(--mx, -200px) var(--my, -200px),
-    rgb(96 165 250 / 0.12),
+    rgb(96 165 250 / 0.18),
     transparent 65%
   );
 }
