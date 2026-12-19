@@ -36,7 +36,7 @@ const siteJsonLd = [
     "@type": "Organization",
     name: SITE.legalName,
     url: SITE.url,
-    logo: `${SITE.url}/favicon.svg`,
+    logo: `${SITE.url}/images/logoazul.png`,
     description: SITE.tagline,
     sameAs: [SITE.tiktokUrl],
     contactPoint: {
@@ -63,12 +63,19 @@ const allJsonLd = [...siteJsonLd, ...jsonLd];
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
     <link rel="sitemap" href="/sitemap.xml" />
     <meta name="generator" content={Astro.generator} />
-    <meta name="theme-color" content="#1d4ed8" />
+    <meta name="theme-color" content="#1c4cdc" />
+    <meta name="application-name" content={SITE.name} />
+    <meta name="apple-mobile-web-app-title" content={SITE.name} />
+    <meta name="msapplication-TileColor" content="#1c4cdc" />
 
     <!-- SEO -->
     <title>{title}</title>
@@ -90,6 +97,7 @@ const allJsonLd = [...siteJsonLd, ...jsonLd];
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     {ogImage && <meta property="og:image" content={ogImage} />}
+    {ogImage && <meta property="og:image:type" content="image/png" />}
     {ogImage && <meta property="og:image:width" content="1200" />}
     {ogImage && <meta property="og:image:height" content="630" />}
     {ogImage && <meta property="og:image:alt" content={`${SITE.name} — Sistema contable en la nube para Venezuela`} />}
