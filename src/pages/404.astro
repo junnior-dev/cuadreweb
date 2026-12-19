@@ -1,0 +1,45 @@
+---
+import "../styles/global.css";
+import Layout from "../layouts/Layout.astro";
+import Container from "../components/shared/Container.astro";
+import { SITE, waLink } from "../utils/site";
+import { UI_ICONS } from "../utils/icons";
+---
+
+<Layout
+  title="Página no encontrada | Cuadre — Sistema Contable Venezuela"
+  description="La página que buscas no existe o cambió de dirección."
+  noindex
+  canonicalPath="/"
+>
+  <main id="contenido" class="flex min-h-[70vh] items-center justify-center pt-32">
+    <Container className="max-w-2xl text-center">
+      <p class="text-7xl font-bold text-primary md:text-8xl">404</p>
+      <h1 class="mt-6 text-3xl font-bold text-heading-1 md:text-4xl">
+        Este enlace no cuadra.
+      </h1>
+      <p class="mt-6 md:text-lg text-heading-3">
+        La página que buscas no existe o cambió de dirección. Vuelve al inicio
+        para seguir explorando el sistema contable en la nube de Venezuela.
+      </p>
+      <div class="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
+        <a
+          href="/"
+          class="flex items-center justify-center gap-2 rounded-full border border-transparent bg-primary px-6 py-3 text-white outline-none duration-300 ease-out hover:border-[#172554]"
+        >
+          <Fragment set:html={UI_ICONS.home} />
+          Volver al inicio
+        </a>
+        <a
+          href={waLink()}
+          target="_blank"
+          rel="noopener"
+          class="flex items-center justify-center gap-2 rounded-full border border-box-border bg-box-bg px-6 py-3 font-medium text-heading-2 outline-none duration-300 ease-out hover:border-primary hover:text-primary"
+        >
+          <Fragment set:html={UI_ICONS.whatsapp} />
+          Escríbenos por WhatsApp
+        </a>
+      </div>
+    </Container>
+  </main>
+</Layout>

@@ -1,0 +1,304 @@
+---
+import Navbar from "../components/elements/Navbar.astro";
+import Footer from "../components/elements/Footer.astro";
+import WhatsAppWidget from "../components/shared/WhatsAppWidget.astro";
+import { SITE, pageUrl } from "../utils/site";
+
+export interface Props {
+  title: string;
+  description?: string;
+  /** Ruta canónica de la página, ej: "/faq" (vacío = home) */
+  canonicalPath?: string;
+  /** Bloques JSON-LD adicionales (objetos JS) */
+  jsonLd?: object[];
+  noindex?: boolean;
+  /** Pre-carga Space Grotesk (métricas/precios) en páginas que la usan
+      arriba del pliegue: home (estadísticas) y /precios (tarifas). */
+  metricFont?: boolean;
+}
+
+const {
+  title,
+  description = SITE.tagline,
+  canonicalPath,
+  jsonLd = [],
+  noindex = false,
+  metricFont = false,
+} = Astro.props;
+
+const canonical = canonicalPath === undefined
+  ? SITE.url + "/"
+  : pageUrl(canonicalPath);
+const ogImage = SITE.ogImage ? SITE.url + SITE.ogImage : "";
+const siteJsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    name: SITE.legalName,
+    url: SITE.url,
+    logo: `${SITE.url}/favicon.svg`,
+    description: SITE.tagline,
+    sameAs: [SITE.tiktokUrl],
+    contactPoint: {
+      "@type": "ContactPoint",
+      telephone: `+${SITE.whatsappNumber}`,
+      contactType: "customer service",
+      availableLanguage: "es",
+      areaServed: "VE",
+    },
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: SITE.legalName,
+    url: SITE.url,
+    inLanguage: "es",
+  },
+];
+const allJsonLd = [...siteJsonLd, ...jsonLd];
+---
+
+<!DOCTYPE html>
+<html lang="es-VE">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="sitemap" href="/sitemap.xml" />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="theme-color" content="#1d4ed8" />
+
+    <!-- SEO -->
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content={SITE.legalName} />
+    <meta
+      name="robots"
+      content={noindex ? "noindex, nofollow" : "index, follow, max-image-preview:large, max-snippet:-1"}
+    />
+    {!noindex && <link rel="canonical" href={canonical} />}
+    <meta name="geo.region" content="VE" />
+    <meta name="geo.placename" content="Venezuela" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={SITE.legalName} />
+    <meta property="og:locale" content={SITE.locale} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    {ogImage && <meta property="og:image" content={ogImage} />}
+    {ogImage && <meta property="og:image:width" content="1200" />}
+    {ogImage && <meta property="og:image:height" content="630" />}
+    {ogImage && <meta property="og:image:alt" content={`${SITE.name} — Sistema contable en la nube para Venezuela`} />}
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content={ogImage ? "summary_large_image" : "summary"} />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    {ogImage && <meta name="twitter:image" content={ogImage} />}
+    {ogImage && <meta name="twitter:image:alt" content={`${SITE.name} — Sistema contable en la nube para Venezuela`} />}
+
+    <!-- Fuentes autoalojadas: pre-carga para evitar texto invisible (CLS/LCP)
+         Space Grotesk solo se pre-carga donde hay métricas visibles de inicio -->
+    <link rel="preload" href="/fonts/bricolage-var-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/figtree-var-latin.woff2" as="font" type="font/woff2" crossorigin />
+    {metricFont && <link rel="preload" href="/fonts/space-grotesk-var-latin.woff2" as="font" type="font/woff2" crossorigin />}
+
+    <!-- Datos estructurados JSON-LD -->
+    {allJsonLd.map((schema) => (
+      <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+    ))}
+  </head>
+  <body class="overflow-hidden overflow-y-auto bg-body">
+    <a href="#contenido" class="skip-link">Saltar al contenido</a>
+    <Navbar />
+    <slot />
+    <Footer />
+    <WhatsAppWidget />
+  </body>
+  <script>
+    const switchTheme = document.querySelector(
+      "[data-switch-theme]"
+    ) as HTMLButtonElement;
+
+    if (
+      localStorage.getItem("appTheme") === "dark" ||
+      (!("appTheme" in localStorage) &&
+        window.matchMedia("(prefers-color-scheme: dark)").matches)
+    ) {
+      document.documentElement.classList.add("dark");
+    } else {
+      document.documentElement.classList.remove("dark");
+    }
+    if (switchTheme) {
+      switchTheme.addEventListener("click", (e) => {
+        e.preventDefault();
+        const doc = document.documentElement;
+        if (doc) {
+          if (localStorage.getItem("appTheme")) {
+            if (localStorage.getItem("appTheme") === "light") {
+              doc.classList.add("dark");
+              localStorage.setItem("appTheme", "dark");
+            } else {
+              document.documentElement.classList.remove("dark");
+              localStorage.setItem("appTheme", "light");
+            }
+          } else {
+            if (doc.classList.contains("dark")) {
+              doc.classList.remove("dark");
+              localStorage.setItem("appTheme", "light");
+            } else {
+              doc.classList.add("dark");
+              localStorage.setItem("appTheme", "dark");
+            }
+          }
+        }
+      });
+    }
+  </script>
+  <script>
+    // Menú móvil: overlay de pantalla completa con efecto glass, accesible
+    const toggleMenu = document.querySelector(
+      "[data-toggle-nav]"
+    ) as HTMLButtonElement;
+    const navbar = document.querySelector("[data-navbar]") as HTMLDivElement;
+
+    const isMobileNav = () => window.innerWidth < 1024;
+
+    // Protección anti doble disparo: algunos móviles/navegadores emiten dos
+    // eventos click casi simultáneos (click sintetizado + segundo toque). Sin
+    // esta guardia el menú se abre y se cierra en el mismo toque y el usuario
+    // percibe que "hay que oprimir varias veces" para que se abra.
+    let lastToggle = 0;
+    const canToggle = () => {
+      const now = Date.now();
+      if (now - lastToggle < 350) return false;
+      lastToggle = now;
+      return true;
+    };
+
+    const setNav = (open: boolean) => {
+      toggleMenu?.setAttribute("data-open-nav", String(open));
+      navbar?.setAttribute("data-open-nav", String(open));
+      toggleMenu?.setAttribute("aria-expanded", String(open));
+      toggleMenu?.setAttribute("aria-label", open ? "Cerrar menú" : "Abrir menú");
+      document.body.classList.toggle("!overflow-y-hidden", open);
+      // Los enlaces de un overlay cerrado no deben ser alcanzables con Tab:
+      // "inert" los saca del orden de tabulación solo en móvil/tablet.
+      if (navbar) {
+        navbar.toggleAttribute("inert", !open && isMobileNav());
+      }
+      if (open) {
+        // El foco entra al overlay: primer enlace del menú (sin salto de scroll)
+        requestAnimationFrame(() => {
+          (navbar?.querySelector("a"))?.focus({ preventScroll: true });
+        });
+      } else if (isMobileNav()) {
+        // Al cerrar, el foco regresa al botón hamburguesa
+        toggleMenu?.focus({ preventScroll: true });
+      }
+    };
+
+    if (toggleMenu && navbar) {
+      toggleMenu.addEventListener("click", (e) => {
+        e.preventDefault();
+        if (!canToggle()) return;
+        setNav(toggleMenu.getAttribute("data-open-nav") !== "true");
+      });
+
+      // Cierre al tocar un enlace del overlay
+      navbar.addEventListener("click", (e) => {
+        if (e.target instanceof Element && e.target.closest("a")) {
+          setNav(false);
+        }
+      });
+
+      // Tecla Esc: cierre estándar de diálogos y overlays
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && navbar.getAttribute("data-open-nav") === "true") {
+          setNav(false);
+        }
+      });
+
+      // Estado inicial correcto según el tamaño de pantalla
+      navbar.toggleAttribute("inert", isMobileNav());
+
+      // Al pasar a escritorio, garantizar estado cerrado y sin inert
+      window.addEventListener("resize", () => {
+        if (window.innerWidth >= 1024) {
+          setNav(false);
+          navbar.removeAttribute("inert");
+        } else if (navbar.getAttribute("data-open-nav") !== "true") {
+          navbar.setAttribute("inert", "");
+        }
+      });
+    }
+  </script>
+  <script>
+    // UI/UX 2026: Lenis + GSAP + ScrollTrigger + SplitText (módulo centralizado)
+    import "../scripts/animations.js";
+  </script>
+</html>
+<style is:global>
+  :root {
+    --color-bg: 255 255 255;
+    --color-border: 255 255 255;
+    --color-box: 255 255 255;
+    --box-border: 229 231 235;
+    --box-sd: 226 232 240 / 0.5;
+    --heading-1: 23 37 84;
+    --heading-2: 31 41 55;
+    --heading-3: 55 65 81;
+  }
+
+  .dark {
+    --color-bg: 3 7 18;
+    --color-box: 17 24 39;
+    --box-border: 243 244 246/0.1;
+    --box-sd: transparent;
+
+    --heading-1: 255 255 255;
+    --heading-2: 243 244 246;
+    --heading-3: 209 213 219;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    font-family: "Figtree", sans-serif;
+  }
+
+  /* El botón hamburguesa ya tiene su área táctil de 44 px en global.css:
+     aquí no se duplica ninguna regla del menú para evitar interferencias. */
+
+  /* Overlay de menú (pantalla completa): fade + escala sutil al abrir.
+     Sin JS el menú permanece cerrado; la accesibilidad no depende de la
+     transición (visibility cambia por atributo, no por animación). */
+  [data-navbar] {
+    opacity: 0;
+    visibility: hidden;
+    scale: 0.985;
+    transition:
+      opacity 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+      visibility 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+      scale 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  [data-navbar][data-open-nav="true"] {
+    opacity: 1;
+    visibility: visible;
+    scale: 1;
+  }
+  @media (min-width: 1024px) {
+    /* En escritorio la barra es estática: sin overlay ni transición */
+    [data-navbar] {
+      opacity: 1;
+      visibility: visible;
+      scale: none;
+      transition: none;
+    }
+  }
+</style>

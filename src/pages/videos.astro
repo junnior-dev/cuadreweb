@@ -1,0 +1,46 @@
+---
+import "../styles/global.css";
+import Layout from "../layouts/Layout.astro";
+import PageHero from "../components/shared/PageHero.astro";
+import Breadcrumbs from "../components/shared/Breadcrumbs.astro";
+import Videos from "../components/sections/Videos.astro";
+import HowItWorks from "../components/sections/HowItWorks.astro";
+import CTA from "../components/sections/CTA.astro";
+import { pageUrl } from "../utils/site";
+
+const breadcrumbs = [
+  { text: "Inicio", href: "/" },
+  { text: "Videos y demo" },
+];
+
+const crumbsJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Inicio", item: pageUrl("/") },
+    { "@type": "ListItem", position: 2, name: "Videos y demo", item: pageUrl("/videos") },
+  ],
+};
+---
+
+<Layout
+  title="Videos y Demo en Vivo del Sistema Contable Cuadre | TikTok @cuadrecontable"
+  description="Mira a Cuadre funcionando: videos cortos de TikTok sobre el módulo de nómina, la declaración de ISLR y las funciones del sistema, más el demo en vivo para explorarlo gratis."
+  canonicalPath="/videos"
+  jsonLd={[]}
+>
+  <PageHero
+    h1="Videos y demo del sistema"
+    subtitle="La mejor forma de elegir un sistema contable es verlo en acción. Aquí tienes nuestros videos de TikTok y el acceso al demo en vivo para que lo pruebes con tus propios datos de prueba."
+    breadcrumbs={breadcrumbs}
+  />
+  <Breadcrumbs breadcrumbs={breadcrumbs} />
+
+  <main id="contenido" class="flex flex-col gap-y-20 overflow-hidden md:gap-y-32">
+    <section class="pt-16">
+      <Videos />
+    </section>
+    <HowItWorks />
+    <CTA />
+  </main>
+</Layout>

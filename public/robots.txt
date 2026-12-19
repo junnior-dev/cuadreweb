@@ -1,0 +1,11 @@
+# robots.txt — Cuadre | Sistema Contable VE
+# Permite la indexación de todo el sitio por Google, Bing y otros buscadores.
+
+User-agent: *
+Allow: /
+
+# Archivos internos que no aportan valor de búsqueda
+Disallow: /404
+
+# Mapa del sitio — reemplaza el dominio si cambias SITE.url en src/utils/site.ts
+Sitemap: https://cuadre-contable-lbcy.zai-ai.site/sitemap.xml

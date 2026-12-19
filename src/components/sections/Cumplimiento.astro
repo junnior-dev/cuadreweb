@@ -1,0 +1,92 @@
+---
+import Container from "../shared/Container.astro";
+import Title from "../shared/Title.astro";
+import { complianceBadges } from "../../utils/data";
+---
+
+<section id="cumplimiento">
+  <Container className="space-y-8">
+    <div class="mx-auto max-w-3xl text-center" data-reveal="fade-up">
+      <Title>Actualizado con la normativa fiscal y laboral vigente</Title>
+    </div>
+    <div class="relative overflow-hidden" data-reveal="fade-up" data-reveal-delay="0.12">
+      <div class="mb-4 overflow-hidden">
+        <div class="marquee-track marquee-left flex w-max">
+          {[0, 1, 2].map(() => (
+            <div class="flex shrink-0 gap-6 pr-6">
+              {complianceBadges.map((badge) => (
+                <div
+                  class="flex shrink-0 items-center gap-2 rounded-xl border border-box-border bg-body px-5 py-4 shadow-sm"
+                >
+                  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="h-5 w-5 text-primary" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                  <span class="whitespace-nowrap font-semibold text-heading-2">{badge}</span>
+                </div>
+              ))}
+            </div>
+          ))}
+        </div>
+      </div>
+      <div class="overflow-hidden">
+        <div class="marquee-track marquee-right flex w-max">
+          {[0, 1, 2].map(() => (
+            <div class="flex shrink-0 gap-6 pr-6">
+              {complianceBadges.map((badge) => (
+                <div
+                  class="flex shrink-0 items-center gap-2 rounded-xl border border-box-border bg-body px-5 py-4 shadow-sm"
+                >
+                  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="h-5 w-5 text-primary" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                  <span class="whitespace-nowrap font-semibold text-heading-2">{badge}</span>
+                </div>
+              ))}
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+    <p class="mx-auto max-w-2xl text-center text-sm text-heading-3" data-reveal="fade-up">
+      Formatos y parámetros oficiales aplicados en los módulos: formas SENIAT,
+      TXT de retenciones de IVA, XML + Planilla ARC de ISLR, cotizaciones del
+      IVSS, FAOV, INCES, LOPCYMAT y LPPSS, y tasas oficiales del BCV.
+    </p>
+  </Container>
+</section>
+
+<style>
+  .marquee-track {
+    will-change: transform;
+  }
+  .marquee-left {
+    animation: marquee-left 30s linear infinite;
+  }
+  .marquee-right {
+    animation: marquee-right 36s linear infinite;
+  }
+  .marquee-track:hover {
+    animation-play-state: paused;
+  }
+  @keyframes marquee-left {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-33.333333%);
+    }
+  }
+  @keyframes marquee-right {
+    from {
+      transform: translateX(-33.333333%);
+    }
+    to {
+      transform: translateX(0);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .marquee-track {
+      animation: none;
+    }
+  }
+</style>

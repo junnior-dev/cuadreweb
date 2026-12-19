@@ -1,0 +1,31 @@
+---
+// BreadcrumbList JSON-LD para páginas internas (Google Rich Results).
+// La UI visible de la ruta la dibuja PageHero con su prop `breadcrumbs`.
+// Cada página debe emitir UNA sola BreadcrumbList: si la página pasa
+// crumbsJsonLd por el prop jsonLd del Layout, no uses este componente
+// (o retira el de la página) para evitar duplicados.
+import { pageUrl, SITE } from "../../utils/site";
+
+export interface Props {
+  breadcrumbs: { text: string; href?: string }[];
+}
+
+const { breadcrumbs } = Astro.props;
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: breadcrumbs.map((crumb, i) => ({
+    "@type": "ListItem",
+    position: i + 1,
+    name: crumb.text,
+    item: crumb.href
+      ? crumb.href.startsWith("http")
+        ? crumb.href
+        : SITE.url + crumb.href
+      : pageUrl("/"),
+  })),
+};
+---
+
+<script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />

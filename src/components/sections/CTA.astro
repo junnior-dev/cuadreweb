@@ -1,0 +1,56 @@
+---
+import Container from "../shared/Container.astro";
+import Paragraph from "../shared/Paragraph.astro";
+import { SITE, waLink } from "../../utils/site";
+import { UI_ICONS } from "../../utils/icons";
+---
+
+<section id="cta" class="pb-20">
+  <Container>
+    <div
+      class="relative w-full rounded-2xl border border-box-border bg-gradient-to-tr from-gray-100 to-gray-200 px-6 py-8 md:px-8 md:py-10 dark:border-box-border dark:from-gray-900 dark:to-transparent"
+      data-reveal="zoom"
+    >
+      <span
+        class="absolute -top-8 right-8 h-40 w-40 rounded-full bg-primary/15 blur-2xl"
+        aria-hidden="true"
+      ></span>
+      <div class="relative mx-auto max-w-xl text-center md:max-w-2xl">
+        <h2
+          class="text-3xl/tight font-extrabold text-heading-1 sm:text-4xl/tight md:text-5xl/tight"
+          data-split
+        >
+          Deja de cuadrar a mano.&nbsp;<span class="text-primary dark:text-blue-400">Deja que Cuadre lo haga por ti.</span>
+        </h2>
+        <Paragraph className={"pt-8"}>
+          Pruébalo gratis en el demo en vivo y, cuando quieras tu cuenta
+          definitiva con datos reales, te activamos el mismo día con
+          capacitación incluida.
+        </Paragraph>
+        <div class="mx-auto flex max-w-md flex-col gap-4 pt-9 sm:max-w-xl sm:flex-row sm:justify-center">
+          <a
+            href={SITE.demoUrl}
+            target="_blank"
+            rel="noopener"
+            class="flex items-center justify-center gap-2 rounded-full border border-transparent bg-primary px-6 py-3.5 text-lg font-bold text-white outline-none duration-300 ease-out hover:border-[#172554]"
+          >
+            <Fragment set:html={UI_ICONS.play} />
+            <span class="relative z-5">Probar el demo gratis</span>
+          </a>
+          <a
+            href={waLink()}
+            target="_blank"
+            rel="noopener"
+            class="flex items-center justify-center gap-2 rounded-full border border-box-border bg-box-bg px-6 py-3.5 text-lg font-bold text-heading-2 outline-none duration-300 ease-out hover:border-primary hover:text-primary"
+          >
+            <Fragment set:html={UI_ICONS.whatsapp} />
+            {SITE.whatsappDisplay}
+          </a>
+        </div>
+        <p class="mt-6 text-sm font-semibold text-heading-3">
+          Respuesta en minutos en horario laboral · Atención 100% en español
+        </p>
+      </div>
+    </div>
+  </Container>
+</section>

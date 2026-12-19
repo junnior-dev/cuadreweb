@@ -1,0 +1,168 @@
+---
+// ==========================================================================
+// CUADRE VS EXCEL — comparación lado a lado contra el método tradicional.
+// La tarjeta de Cuadre replica el estilo del plan anual destacado de la
+// sección de precios (fondo azul degradado + badge verde). Nada inventado.
+// Cada afirmación sale del copy que la web ya promete (cierre en horas, tasa
+// BCV al día, multimoneda, NIC 29, formatos SENIAT, nómina, empresas
+// ilimitadas, nube con respaldos diarios). Nada inventado.
+// Reutiliza: Container, Title, Paragraph, chips con degradado, glass y
+// animaciones data-reveal / data-split del sistema de la plantilla.
+// ==========================================================================
+import Container from "../shared/Container.astro";
+import Paragraph from "../shared/Paragraph.astro";
+import Title from "../shared/Title.astro";
+import BtnLink from "../shared/BtnLink.astro";
+import { SITE } from "../../utils/site";
+
+const rows = [
+  {
+    label: "Cierre del mes",
+    excel: "Semanas recreando planillas y fórmulas",
+    cuadre: "Horas: asientos y reportes automáticos",
+  },
+  {
+    label: "Tasa BCV",
+    excel: "Buscarla y tipearla cada día",
+    cuadre: "Aplicada al día, automáticamente",
+  },
+  {
+    label: "Multimoneda",
+    excel: "Conversiones Bs · USD · EUR a mano",
+    cuadre: "Multimoneda nativa en cada módulo",
+  },
+  {
+    label: "NIC 29 · Inflación",
+    excel: "Cálculos y anexos manuales",
+    cuadre: "Ajuste inicial y posterior incluido",
+  },
+  {
+    label: "SENIAT",
+    excel: "Armar TXT, XML y formas a mano",
+    cuadre: "Formatos oficiales listos para declarar",
+  },
+  {
+    label: "Nómina",
+    excel: "Sueldos y retenciones recalculadas a mano",
+    cuadre: "Calculada según la legislación vigente",
+  },
+  {
+    label: "Empresas clientes",
+    excel: "Una carpeta por cliente: final_v7.xlsx",
+    cuadre: "Ilimitadas, en un solo sistema",
+  },
+  {
+    label: "Respaldo y acceso",
+    excel: "Todo vive en una sola computadora",
+    cuadre: "En la nube: respaldos diarios, 24/7",
+  },
+] as const;
+
+const checkSvg = `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="h-3.5 w-3.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>`;
+const crossSvg = `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="h-3.5 w-3.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>`;
+const gridSvg = `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="h-5 w-5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 016 3.75h2.25A2.25 2.25 0 0110.5 6v2.25a2.25 2.25 0 01-2.25 2.25H6a2.25 2.25 0 01-2.25-2.25V6zM3.75 15.75A2.25 2.25 0 016 13.5h2.25a2.25 2.25 0 012.25 2.25V18a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 18v-2.25zM13.5 6a2.25 2.25 0 012.25-2.25H18A2.25 2.25 0 0120.25 6v2.25A2.25 2.25 0 0118 10.5h-2.25a2.25 2.25 0 01-2.25-2.25V6zM13.5 15.75a2.25 2.25 0 012.25-2.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-2.25A2.25 2.25 0 0113.5 18v-2.25z" /></svg>`;
+const cloudSvg = `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="h-6 w-6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15a4.5 4.5 0 018.25-2.5m0 0a5.5 5.5 0 0110.5 0m-10.5 0A4.5 4.5 0 002.25 15m8.25-2.5a4.5 4.5 0 014.9-4.5 4.5 4.5 0 013.9 6.75 4.5 4.5 0 01-4.9 4.5 4.5 4.5 0 01-3.9-6.75z" /></svg>`;
+---
+
+<section id="cuadre-vs-excel">
+  <Container className="space-y-10">
+    <div class="mx-auto max-w-3xl text-center">
+      <Title>Cuadre vs. Excel: la diferencia está en las horas</Title>
+      <Paragraph className="mt-5" data-reveal="fade-up" data-reveal-delay="0.08">
+        El problema nunca fue tu esfuerzo: es trabajar con herramientas que no
+        fueron hechas para la contabilidad venezolana. Así se ve la diferencia,
+        lado a lado.
+      </Paragraph>
+    </div>
+
+    <div
+      class="relative mx-auto grid max-w-5xl gap-6 md:grid-cols-2 md:gap-10"
+      data-reveal="fade-up"
+      data-reveal-delay="0.12"
+    >
+      <!-- Sello VS flotante entre las dos columnas (escritorio) -->
+      <span
+        class="absolute left-1/2 top-1/2 z-10 hidden h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-box-border bg-body font-black text-heading-2 shadow-lg shadow-box-shadow md:flex"
+        aria-hidden="true"
+      >VS</span>
+
+      <!-- Columna: el método tradicional -->
+      <div class="rounded-3xl border border-box-border bg-box-bg/60 p-6 sm:p-8">
+        <div class="flex items-center gap-3">
+          <span
+            class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-gray-300 text-heading-2 dark:bg-gray-950"
+            set:html={gridSvg}
+            aria-hidden="true"
+          />
+          <div>
+            <h3 class="font-sans text-lg font-bold tracking-normal text-heading-2">Excel y planillas</h3>
+            <p class="text-sm font-medium text-heading-3">El método de siempre</p>
+          </div>
+        </div>
+        <ul class="mt-7 space-y-5">
+          {rows.map((row) => (
+            <li class="flex items-start gap-3">
+              <span
+                class="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-gray-300 text-heading-3 dark:bg-gray-950"
+                set:html={crossSvg}
+                aria-hidden="true"
+              />
+              <p class="text-sm font-medium leading-relaxed text-heading-3">
+                <span class="block font-bold text-heading-2">{row.label}</span>
+                {row.excel}
+              </p>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <!-- Columna: Cuadre (destacada, fondo azul como el plan anual) -->
+      <div
+        class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-blue-700 via-primary to-blue-900 p-6 shadow-xl shadow-primary/30 sm:p-8"
+      >
+        <span
+          class="absolute -right-12 -top-12 h-44 w-44 rounded-full bg-white/15 blur-2xl"
+          aria-hidden="true"
+        ></span>
+        <div class="relative">
+          <div class="flex items-center gap-3">
+            <span
+              class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-white/15 text-white ring-1 ring-inset ring-white/25"
+              set:html={cloudSvg}
+              aria-hidden="true"
+            />
+            <div>
+              <h3 class="font-sans text-lg font-bold tracking-normal text-white">Con Cuadre</h3>
+              <p class="text-sm font-semibold text-blue-100">Sistema contable en la nube</p>
+            </div>
+          </div>
+          <span
+            class="mt-4 inline-flex items-center gap-2 rounded-full bg-green-500 px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-wide text-white shadow-lg shadow-green-500/40 ring-1 ring-inset ring-white/30"
+          >
+            <span class="h-1.5 w-1.5 rounded-full bg-white" aria-hidden="true"></span>
+            Tu cierre, resuelto
+          </span>
+        </div>
+        <ul class="relative mt-7 space-y-5">
+          {rows.map((row) => (
+            <li class="flex items-start gap-3">
+              <span
+                class="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-white/15 text-white ring-1 ring-inset ring-white/20"
+                set:html={checkSvg}
+                aria-hidden="true"
+              />
+              <p class="text-sm font-medium leading-relaxed text-blue-100">
+                <span class="block font-bold text-white">{row.label}</span>
+                {row.cuadre}
+              </p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+
+    <div class="flex justify-center" data-reveal="fade-up" data-reveal-delay="0.1">
+      <BtnLink href={SITE.demoUrl} text="Probar el demo gratis" variant="primary" />
+    </div>
+  </Container>
+</section>

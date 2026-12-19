@@ -1,0 +1,113 @@
+---
+import Container from "../shared/Container.astro";
+import Paragraph from "../shared/Paragraph.astro";
+import Title from "../shared/Title.astro";
+import { pricing } from "../../utils/data";
+import { waLink } from "../../utils/site";
+import { UI_ICONS } from "../../utils/icons";
+
+const monthlyMsg =
+  "Hola, me interesa el Plan Nube Cuadre con pago mensual ($375 de activación + $75/mes). ¿Cómo hacemos la activación?";
+const annualMsg =
+  "Hola, me interesa el Plan Nube Cuadre con pago anual ($1.050 el primer día: activación + 12 meses). ¿Cómo hacemos la activación?";
+---
+
+<section id="precios">
+  <Container className="space-y-10 md:space-y-12">
+    <div class="mx-auto max-w-3xl space-y-4 text-center" data-reveal="fade-up">
+      <Title>Un plan, todo incluido</Title>
+      <Paragraph>
+        Empresas y usuarios ilimitados dentro de tu cuenta: sin cobros extra por
+        cada RIF ni por cada usuario conectado. Un solo precio mensual que
+        incluye hosting, respaldos, actualizaciones fiscales y soporte.
+      </Paragraph>
+    </div>
+
+    <div class="mx-auto grid max-w-4xl gap-8 lg:grid-cols-2" data-reveal-group>
+      <!-- Plan mensual -->
+      <div
+        class="relative overflow-hidden rounded-3xl border border-box-border bg-box-bg p-6 shadow-lg shadow-box-shadow sm:p-8"
+        data-spotlight
+      >
+        <h2 class="font-sans text-xl font-bold tracking-normal text-heading-1">Pago mensual</h2>
+        <p class="mt-2 text-sm text-heading-3">Para probar el ritmo y crecer mes a mes.</p>
+        <p class="mt-6 flex items-baseline gap-2">
+          <span class="font-metric text-4xl font-bold tabular-nums tracking-tight text-heading-1 md:text-5xl">{pricing.monthly}</span>
+          <span class="font-medium text-heading-3">USD / mes</span>
+        </p>
+        <p class="mt-2 text-sm text-heading-3">
+          Día 1: {pricing.activationFull} (activación {pricing.activation} +
+          parametrización + capacitación + primer mes). Desde el mes 2: {pricing.monthly}/mes.
+        </p>
+        <ul class="mt-6 space-y-3 font-medium text-heading-3">
+          {pricing.included.map((item) => (
+            <li class="flex items-start gap-3">
+              <span class="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-box-bg text-primary" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="h-4 w-4"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg></span>
+              {item}
+            </li>
+          ))}
+        </ul>
+        <a
+          href={waLink(monthlyMsg)}
+          target="_blank"
+          rel="noopener"
+          class="mt-8 flex items-center justify-center gap-2 rounded-full border border-box-border bg-body px-6 py-3 font-bold text-primary outline-none duration-300 ease-out hover:border-primary"
+        >
+          <Fragment set:html={UI_ICONS.whatsapp} />
+          Consultar plan mensual
+        </a>
+        <span
+          class="absolute -bottom-16 -right-16 h-32 w-32 rounded-full bg-primary/10"
+        ></span>
+      </div>
+
+      <!-- Plan anual (destacado): fondo azul para que rescale sobre el card mensual -->
+      <div
+        class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-blue-700 via-primary to-blue-900 p-6 shadow-xl shadow-primary/30 sm:p-8"
+        data-spotlight
+      >
+        <span
+          class="absolute right-6 top-6 rounded-full bg-green-500 px-3 py-1 text-xs font-bold uppercase tracking-wide text-white"
+        >
+          Ahorras 2 meses
+        </span>
+        <h2 class="font-sans text-xl font-bold tracking-normal text-white">Pago anual</h2>
+        <p class="mt-2 text-sm text-blue-100">El plan favorito de los despachos consolidados.</p>
+        <p class="mt-6 flex items-baseline gap-2">
+          <span class="font-metric text-4xl font-bold tabular-nums tracking-tight text-white md:text-5xl">{pricing.annual}</span>
+          <span class="font-medium text-blue-100">USD / año</span>
+        </p>
+        <p class="mt-2 text-sm text-blue-100">
+          Día 1: {pricing.annualFirstDay} en total (activación + 12 meses), en
+          lugar de 900 USD. A partir del segundo año: {pricing.annual}/año.
+        </p>
+        <ul class="mt-6 space-y-3 font-medium text-blue-50">
+          {pricing.included.map((item) => (
+            <li class="flex items-start gap-3">
+              <span class="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-white/15 text-white" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="h-4 w-4"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg></span>
+              {item}
+            </li>
+          ))}
+        </ul>
+        <a
+          href={waLink(annualMsg)}
+          target="_blank"
+          rel="noopener"
+          class="mt-8 flex items-center justify-center gap-2 rounded-full border-2 border-white bg-transparent px-6 py-3 font-bold text-white outline-none duration-300 ease-out hover:bg-white/10"
+        >
+          <Fragment set:html={UI_ICONS.whatsapp} />
+          Consultar plan anual
+        </a>
+        <span
+          class="absolute -bottom-16 -right-16 h-32 w-32 rounded-full bg-white/10"
+        ></span>
+      </div>
+    </div>
+
+    <p class="mx-auto max-w-2xl text-center text-sm text-heading-3" data-reveal="fade-up">
+      {pricing.payments} La activación incluye la apertura de tu entorno en
+      producción el mismo día de validado el pago y la sesión de inducción para
+      tu equipo.
+    </p>
+  </Container>
+</section>

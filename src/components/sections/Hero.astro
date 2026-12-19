@@ -1,0 +1,174 @@
+---
+import Container from "../shared/Container.astro";
+import Paragraph from "../shared/Paragraph.astro";
+import ImagePlaceholder from "../shared/ImagePlaceholder.astro";
+import ByNumber from "./ByNumber.astro";
+import { SITE, waLink } from "../../utils/site";
+
+// Micro-beneficios del héroe: responden en 3 segundos las dudas clave del
+// contador (¿cumple VEN-NIF? ¿cubre SENIAT? ¿cuánto cuesta por cliente?).
+const heroChecks = [
+  { icon: "book", label: "Contabilidad VEN-NIF PYME" },
+  { icon: "seniat", label: "IVA · ISLR · IGTF · SENIAT" },
+  { icon: "people", label: "Nómina venezolana" },
+  { icon: "infinity", label: "Empresas ilimitadas" },
+] as const;
+
+const checkSvg: Record<string, string> = {
+  book: `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="h-3.5 w-3.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" /></svg>`,
+  seniat: `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="h-3.5 w-3.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>`,
+  people: `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="h-3.5 w-3.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19.128a9.38 9.38 0 002.625.372 9.337 9.337 0 004.121-.952 4.125 4.125 0 00-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 018.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0111.964-3.07M12 6.375a3.375 3.375 0 11-6.75 0 3.375 3.375 0 016.75 0zm8.25 2.25a2.625 2.625 0 11-5.25 0 2.625 2.625 0 015.25 0z" /></svg>`,
+  infinity: `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="h-3.5 w-3.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6.429 9.75L2.25 12l4.179 2.25m0-4.5l5.571 3 5.571-3m-11.142 0L2.25 7.5 12 2.25l9.75 5.25-4.179 2.25m0 0L21.75 12l-4.179 2.25m0 0l4.179 2.25L12 21.75 2.25 16.5l4.179-2.25m11.142 0l-5.571 3-5.571-3" /></svg>`,
+};
+
+// Sellos de confianza bajo el héroe: marco normativo que el contador reconoce
+const trustSeals = [
+  { icon: "book", title: "VEN-NIF PYME", sub: "Estados financieros bajo norma" },
+  { icon: "seniat", title: "SENIAT al día", sub: "IVA · ISLR · IGTF · Retenciones" },
+  { icon: "coin", title: "Tasa BCV automática", sub: "Multimoneda Bs · USD · EUR" },
+  { icon: "chart", title: "NIC 29 · Inflación", sub: "Ajuste inicial y posterior" },
+] as const;
+
+const sealIconSvg: Record<string, string> = {
+  book: `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="h-5 w-5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" /></svg>`,
+  seniat: `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="h-5 w-5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h3.75M9 15h3.75M9 18h3.75m3 .75H18a2.25 2.25 0 002.25-2.25V6.108c0-1.135-.845-2.098-1.976-2.192a48.424 48.424 0 00-1.123-.08m-5.801 0c-.065.21-.1.433-.1.667 0 .414.336.75.75.75h4.5a.75.75 0 00.75-.75 2.25 2.25 0 00-.1-.667m-5.8 0A2.251 2.251 0 0113.5 2.25H15c1.012 0 1.867.668 2.15 1.586m-5.8 0c-.376.023-.75.05-1.124.08C9.095 4.01 8.25 4.973 8.25 6.108V8.25m0 0H4.875c-.621 0-1.125.504-1.125 1.125v11.25c0 .621.504 1.125 1.125 1.125h9.75c.621 0 1.125-.504 1.125-1.125V9.375c0-.621-.504-1.125-1.125-1.125H8.25zM6.75 12h.008v.008H6.75V12zm0 3h.008v.008H6.75V15zm0 3h.008v.008H6.75V18z" /></svg>`,
+  coin: `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="h-5 w-5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v12m-3-2.818l.879.659c1.171.879 3.07.879 4.242 0 1.172-.879 1.172-2.303 0-3.182C13.536 12.219 12.768 12 12 12c-.725 0-1.45-.22-2.003-.659-1.106-.879-1.106-2.303 0-3.182s2.9-.879 4.006 0l.415.33M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>`,
+  chart: `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="h-5 w-5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18L9 11.25l4.306 4.307a11.95 11.95 0 015.814-5.519l2.74-1.22m0 0l-5.94-2.28m5.94 2.28l-2.28 5.941" /></svg>`,
+};
+---
+
+<section class="relative pt-32 lg:pt-36">
+  <div class="relative pb-20 md:pb-28">
+    <!-- ══════════════════════════════════════════════════════════════
+         Fondo fotográfico fintech: foto real de oficina (contadores
+         revisando estados financieros) con desenfoque suave y capas
+         glass. Las veladuras garantizan el contraste del texto en
+         modo claro y oscuro, y el degradado inferior funde la foto
+         con el fondo de la página sin cortes visibles.
+         ══════════════════════════════════════════════════════════════ -->
+    <div class="absolute inset-x-0 bottom-0 -top-32 overflow-hidden lg:-top-36" aria-hidden="true">
+      <img
+        src="/images/hero-bg.jpg"
+        alt=""
+        width="1920"
+        height="1080"
+        loading="eager"
+        fetchpriority="low"
+        decoding="async"
+        class="h-full w-full scale-105 object-cover object-center blur-[4px] saturate-[1.05]"
+      />
+      <!-- Veladura glass: blanca en modo claro, azul noche en modo oscuro -->
+      <div class="absolute inset-0 bg-white/60 dark:bg-[#030712]/68"></div>
+      <!-- Degrado vertical: más aire bajo la barra de navegación y fusión
+           total con el fondo de la página al bajar -->
+      <div class="absolute inset-0 bg-gradient-to-b from-white/70 via-white/5 to-white dark:from-[#030712]/70 dark:via-[#030712]/10 dark:to-[#030712]"></div>
+      <!-- Tinte azul de marca para el look fintech (se desvanece hacia abajo
+           con una máscara para no dejar corte visible al terminar la foto) -->
+      <div class="absolute inset-0 bg-gradient-to-tr from-primary/12 via-transparent to-blue-400/10 [-webkit-mask-image:linear-gradient(to_bottom,black,black_55%,transparent)] [mask-image:linear-gradient(to_bottom,black,black_55%,transparent)] dark:from-primary/20 dark:via-transparent dark:to-blue-600/12"></div>
+    </div>
+
+    <!-- Luz azul tenue de marca, ahora flotando sobre la fotografía -->
+    <span
+      class="absolute -top-10 right-0 h-72 w-72 rounded-full bg-primary/10 blur-3xl lg:right-1/4"
+      aria-hidden="true"
+    ></span>
+  <Container className={"flex flex-col gap-10 lg:gap-12 lg:flex-row"}>
+    <div
+      class="relative mx-auto flex max-w-3xl flex-col items-center text-center lg:mx-0 lg:flex-1 lg:w-1/2 lg:items-start lg:text-left lg:max-w-none lg:py-7 xl:py-8"
+    >
+      <h1
+        class="text-4xl/tight font-extrabold text-heading-1 sm:text-5xl/tight lg:text-6xl/tight"
+        data-split
+      >
+        Cierra el mes de todos tus clientes&nbsp;<span class="text-primary dark:text-blue-400">en horas, no en semanas.</span>
+      </h1>
+
+      <Paragraph className="mt-7" data-reveal="fade-up" data-reveal-delay="0.12">
+        Cuadre automatiza los asientos, la facturación, la nómina y las
+        declaraciones SENIAT de <strong class="text-heading-2">todas tus
+        empresas en un solo sistema</strong>, con la tasa BCV aplicada al día
+        y el ajuste por inflación NIC 29 incluido. Tú revisas, firmas y
+        entregas — sin planillas, sin Excel, sin depender de una sola
+        computadora.
+      </Paragraph>
+
+      <ul
+        class="mt-7 flex max-w-lg flex-wrap justify-center gap-2.5 lg:justify-start"
+        data-reveal="fade-up"
+        data-reveal-delay="0.2"
+        aria-label="Beneficios principales de Cuadre"
+      >
+        {heroChecks.map((check) => (
+          <li class="inline-flex items-center gap-2 rounded-full border border-box-border bg-box-bg/80 px-3.5 py-1.5 text-sm font-semibold text-heading-2 backdrop-blur-md">
+            <span class="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary" set:html={checkSvg[check.icon]} aria-hidden="true" />
+            {check.label}
+          </li>
+        ))}
+      </ul>
+
+      <div class="mt-9 flex w-full flex-col gap-5 sm:flex-row sm:max-w-xl lg:mx-0" data-reveal="fade-up" data-reveal-delay="0.3">
+        <a
+          href={SITE.demoUrl}
+          target="_blank"
+          rel="noopener"
+          class="flex w-full items-center justify-center gap-2 rounded-full border border-transparent bg-primary px-6 py-3.5 text-base font-bold text-white outline-none duration-300 ease-out hover:border-[#172554]"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="h-5 w-5" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5.25 5.653c0-.856.917-1.398 1.667-.986l11.54 6.348a1.125 1.125 0 010 1.972l-11.54 6.347a1.125 1.125 0 01-1.667-.985V5.653z" />
+          </svg>
+          <span class="relative z-10 whitespace-nowrap">Probar el demo gratis</span>
+        </a>
+        <a
+          href={waLink()}
+          target="_blank"
+          rel="noopener"
+          class="flex w-full items-center justify-center gap-2 rounded-full border border-box-border bg-box-bg px-6 py-3.5 text-base font-bold text-heading-2 outline-none duration-300 ease-out hover:border-primary hover:text-primary"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="h-5 w-5 text-[#25D366]" aria-hidden="true">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.297-.497.1-.198.05-.371-.025-.52-.074-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+          </svg>
+          <span class="relative z-10 whitespace-nowrap">Consultar por WhatsApp</span>
+        </a>
+      </div>
+
+      <p class="mt-6 text-sm font-semibold text-heading-3" data-reveal="fade-up" data-reveal-delay="0.4">
+        Sin instalar nada · Sin tarjeta · Respaldos diarios · Activación el mismo día
+      </p>
+    </div>
+
+    <div class="relative mx-auto flex max-w-3xl flex-1 lg:mx-0 lg:w-1/2 lg:h-auto lg:max-w-none" data-reveal="fade-left" data-reveal-delay="0.2">
+      <ImagePlaceholder
+        label="Captura del dashboard de Cuadre"
+        aspect="aspect-[4/4] lg:aspect-auto lg:h-full"
+        className="w-full lg:absolute lg:inset-0"
+      />
+    </div>
+  </Container>
+  </div>
+
+  <!-- Sellos de confianza: tarjeta glass flotante montada a caballo entre
+       el fondo fotográfico del hero y el contenido de la página -->
+  <Container className="relative z-10 -mt-16 md:-mt-24">
+    <div
+      class="mx-auto grid max-w-5xl grid-cols-2 gap-x-6 gap-y-7 rounded-3xl border border-box-border bg-box-bg/75 px-6 py-7 shadow-xl shadow-box-shadow backdrop-blur-2xl backdrop-saturate-150 sm:px-8 md:grid-cols-4 md:px-10 md:py-8"
+      data-reveal-group
+      aria-label="Marco técnico y legal soportado por Cuadre"
+    >
+      {trustSeals.map((seal) => (
+        <div class="flex flex-col items-center justify-start gap-3 text-center">
+          <span
+            class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-primary/15 via-primary/10 to-blue-500/10 text-primary ring-1 ring-inset ring-white/50 dark:ring-white/10"
+            set:html={sealIconSvg[seal.icon]}
+            aria-hidden="true"
+          />
+          <span class="flex flex-col items-center leading-tight">
+            <span class="font-display text-sm font-bold tracking-[-0.01em] text-heading-1 md:text-base">{seal.title}</span>
+            <span class="mt-1.5 text-xs font-medium text-heading-3">{seal.sub}</span>
+          </span>
+        </div>
+      ))}
+    </div>
+  </Container>
+
+  <ByNumber />
+</section>

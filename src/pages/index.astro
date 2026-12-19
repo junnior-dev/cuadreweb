@@ -1,0 +1,86 @@
+---
+import "../styles/global.css";
+import Layout from "../layouts/Layout.astro";
+import Hero from "../components/sections/Hero.astro";
+import VsExcel from "../components/sections/VsExcel.astro";
+import Benefits from "../components/sections/Benefits.astro";
+import Cumplimiento from "../components/sections/Cumplimiento.astro";
+import Services from "../components/sections/Services.astro";
+import AboutUs from "../components/sections/AboutUs.astro";
+import Features from "../components/sections/Features.astro";
+import HowItWorks from "../components/sections/HowItWorks.astro";
+import Videos from "../components/sections/Videos.astro";
+import Security from "../components/sections/Security.astro";
+import Pricing from "../components/sections/Pricing.astro";
+import FAQ from "../components/sections/FAQ.astro";
+import CTA from "../components/sections/CTA.astro";
+import { SITE } from "../utils/site";
+import { faqs } from "../utils/data";
+
+const softwareJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  name: SITE.legalName,
+  alternateName: "Cuadre Sistema Contable",
+  applicationCategory: "BusinessApplication",
+  applicationSubCategory: "Contabilidad y tributación",
+  operatingSystem: "Web (funciona en el navegador, sin instalación)",
+  url: SITE.url,
+  description:
+    "Sistema contable y tributario en la nube para Venezuela: contabilidad VEN-NIF PYME, cumplimiento SENIAT (IVA, ISLR, IGTF), nómina según la legislación laboral y libros y estados financieros en PDF.",
+  offers: [
+    {
+      "@type": "Offer",
+      name: "Plan Nube Cuadre — mensual",
+      price: "75.00",
+      priceCurrency: "USD",
+      availability: "https://schema.org/InStock",
+    },
+    {
+      "@type": "Offer",
+      name: "Plan Nube Cuadre — anual",
+      price: "750.00",
+      priceCurrency: "USD",
+      availability: "https://schema.org/InStock",
+    },
+  ],
+  audience: {
+    "@type": "Audience",
+    audienceType: "Contadores independientes y despachos contables de Venezuela",
+  },
+};
+
+const faqJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqs.map((faq) => ({
+    "@type": "Question",
+    name: faq.q,
+    acceptedAnswer: { "@type": "Answer", text: faq.a },
+  })),
+};
+---
+
+<Layout
+  title="Cuadre | Sistema Contable en la Nube para Venezuela — Contadores y Despachos"
+  description="Sistema contable en la nube para contadores de Venezuela: contabilidad VEN-NIF, declaraciones SENIAT, nómina según la ley y empresas ilimitadas. Prueba el demo gratis."
+  canonicalPath="/"
+  jsonLd={[softwareJsonLd, faqJsonLd]}
+  metricFont
+>
+  <main id="contenido" class="flex flex-col gap-y-20 overflow-hidden md:gap-y-32">
+    <Hero />
+    <Services />
+    <VsExcel />
+    <Benefits />
+    <Cumplimiento />
+    <AboutUs />
+    <Features />
+    <HowItWorks />
+    <Videos />
+    <Security />
+    <Pricing />
+    <FAQ />
+    <CTA />
+  </main>
+</Layout>

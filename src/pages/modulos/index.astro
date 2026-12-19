@@ -1,0 +1,120 @@
+---
+import "../../styles/global.css";
+import Layout from "../../layouts/Layout.astro";
+import PageHero from "../../components/shared/PageHero.astro";
+import Breadcrumbs from "../../components/shared/Breadcrumbs.astro";
+import Container from "../../components/shared/Container.astro";
+import Paragraph from "../../components/shared/Paragraph.astro";
+import Service from "../../components/cards/Service.astro";
+import CTA from "../../components/sections/CTA.astro";
+import { modulePageList } from "../../utils/data";
+import { pageUrl } from "../../utils/site";
+
+const breadcrumbs = [
+  { text: "Inicio", href: "/" },
+  { text: "Módulos" },
+];
+
+const crumbsJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Inicio", item: pageUrl("/") },
+    { "@type": "ListItem", position: 2, name: "Módulos", item: pageUrl("/modulos") },
+  ],
+};
+
+// ItemList de los 14 módulos para reforzar la indexación del hub
+const itemListJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  name: "Módulos del sistema contable Cuadre",
+  itemListElement: modulePageList.map((m, i) => ({
+    "@type": "ListItem",
+    position: i + 1,
+    name: m.h1,
+    url: pageUrl(`/modulos/${m.slug}`),
+  })),
+};
+
+// Agrupación por categoría para navegación clara
+const groups = [
+  "Contabilidad y operación",
+  "Tributación SENIAT",
+  "Nómina",
+  "Reportes y nube",
+] as const;
+---
+
+<Layout
+  title="Módulos del Sistema Contable Cuadre | Contabilidad, SENIAT y Nómina Venezuela"
+  description="Los 14 módulos de Cuadre: contabilidad general VEN-NIF, facturación y carga rápida, IVA Forma 30, retenciones, ISLR, IGTF, nómina venezolana, libros, estados financieros y nube con empresas ilimitadas."
+  canonicalPath="/modulos"
+  jsonLd={[itemListJsonLd]}
+>
+  <PageHero
+    h1="Módulos del sistema Cuadre"
+    subtitle="Un ecosistema completo para la contabilidad venezolana: cada módulo habla tu idioma — SENIAT, VEN-NIF, BCV y legislación laboral — y todos comparten la misma base de datos. Lo que registras una vez, cuadra en todo el sistema."
+    breadcrumbs={breadcrumbs}
+  />
+  <Breadcrumbs breadcrumbs={breadcrumbs} />
+
+  <main id="contenido" class="flex flex-col gap-y-20 overflow-hidden md:gap-y-32">
+    <section class="pt-16">
+      <Container className="space-y-14 md:space-y-16">
+        {
+          groups.map((group) => {
+            const pages = modulePageList.filter((m) => m.group === group);
+            if (!pages.length) return null;
+            return (
+              <div class="space-y-10">
+                <div class="flex items-center gap-4" data-reveal="fade-up">
+                  <h2 class="text-2xl font-bold text-heading-1 md:text-3xl">{group}</h2>
+                  <span class="h-px flex-1 bg-box-border" aria-hidden="true" />
+                  <span class="rounded-full border border-box-border bg-box-bg px-3 py-1 text-sm font-bold text-primary">
+                    {pages.length}
+                  </span>
+                </div>
+                <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8" data-reveal-group>
+                  {pages.map((module) => (
+                    <a
+                      href={`/modulos/${module.slug}/`}
+                      class="group relative block h-full rounded-3xl transition duration-300 ease-out hover:-translate-y-1"
+                      aria-label={`Ver módulo: ${module.h1}`}
+                    >
+                      <Service title={module.h1} description={module.description} icon={module.icon} />
+                      <span class="absolute bottom-5 left-5 right-5 flex items-center gap-1 text-sm font-bold text-primary opacity-0 transition duration-300 ease-out group-hover:opacity-100 md:bottom-6 md:left-6 md:right-6 lg:left-8 lg:right-8 lg:bottom-8">
+                        Ver módulo
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="h-4 w-4" aria-hidden="true">
+                          <path fill-rule="evenodd" d="M3 10a.75.75 0 01.75-.75h10.638L10.23 5.29a.75.75 0 111.04-1.08l5.5 5.25a.75.75 0 010 1.08l-5.5 5.25a.75.75 0 11-1.04-1.08l4.158-3.96H3.75A.75.75 0 013 10z" clip-rule="evenodd" />
+                        </svg>
+                      </span>
+                    </a>
+                  ))}
+                </div>
+              </div>
+            );
+          })
+        }
+
+        <div class="mx-auto max-w-3xl space-y-6 text-center" data-reveal-group>
+          <Paragraph>
+            Todos los módulos trabajan sobre el mismo plan de cuentas VEN-NIF y
+            la misma base de datos: la factura que cargas alimenta el libro de
+            ventas, la declaración de IVA y el asiento contable sin volver a
+            teclear nada. La nómina genera sus provisiones y el asiento
+            automático; los libros y estados financieros salen de los mismos
+            asientos publicados.
+          </Paragraph>
+          <Paragraph>
+            Explora cada módulo en detalle para ver exactamente qué genera,
+            qué formatos oficiales produce y cómo te ahorra horas de trabajo
+            cada mes.
+          </Paragraph>
+        </div>
+      </Container>
+    </section>
+
+    <CTA />
+  </main>
+</Layout>

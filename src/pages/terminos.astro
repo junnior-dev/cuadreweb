@@ -1,0 +1,92 @@
+---
+import "../styles/global.css";
+import Layout from "../layouts/Layout.astro";
+import PageHero from "../components/shared/PageHero.astro";
+import Breadcrumbs from "../components/shared/Breadcrumbs.astro";
+import Container from "../components/shared/Container.astro";
+import Paragraph from "../components/shared/Paragraph.astro";
+import { pageUrl, SITE } from "../utils/site";
+
+const breadcrumbs = [
+  { text: "Inicio", href: "/" },
+  { text: "Términos y condiciones" },
+];
+
+const crumbsJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Inicio", item: pageUrl("/") },
+    { "@type": "ListItem", position: 2, name: "Términos y condiciones", item: pageUrl("/terminos") },
+  ],
+};
+
+const sections = [
+  {
+    title: "1. Objeto del servicio",
+    body: "Cuadre es un sistema contable y tributario que se ofrece como servicio en la nube (Software as a Service). El servicio incluye el acceso a los módulos del sistema, el hosting del entorno, los respaldos automáticos de la base de datos, las actualizaciones del sistema y el soporte según el plan contratado. La contratación del servicio se formaliza directamente con el equipo de Cuadre a través de los canales de contacto publicados en este sitio.",
+  },
+  {
+    title: "2. Responsabilidad del usuario sobre la información",
+    body: "El usuario (contador, despacho o empresa) es el único responsable de la veracidad, legalidad y exactitud de los datos que registra en el sistema, así como del uso que les dé a los documentos, libros, declaraciones y reportes generados. Cuadre automatiza cálculos y formatos conforme a la normativa venezolana aplicable (VEN-NIF, SENIAT, legislación laboral), pero no sustituye el juicio profesional del contador ni la validación final de la información antes de su presentación ante cualquier organismo.",
+  },
+  {
+    title: "3. Propiedad intelectual",
+    body: "El sistema Cuadre, su código fuente, diseños, interfaces, textos, logotipos y este sitio web son propiedad de sus creadores y están protegidos por la legislación venezolana e internacional de propiedad intelectual. Queda prohibida su reproducción, distribución o ingeniería inversa sin autorización expresa y por escrito.",
+  },
+  {
+    title: "4. Cuentas y uso adecuado",
+    body: "Cada cuenta es personal de quien la contrata. El usuario se compromete a no ceder, vender ni compartir sus credenciales fuera de su equipo declarado, ni a utilizar el sistema para fines ilícitos. Cuadre puede suspender cuentas en caso de uso indebido, impago o intentos que comprometan la seguridad de la plataforma o de otros usuarios.",
+  },
+  {
+    title: "5. Precios y pagos",
+    body: "Los precios vigentes del servicio se publican en la sección de Precios de este sitio y se facturan en bolívares a la tasa oficial BCV del día de pago, mediante Pago Móvil o transferencia bancaria nacional. La activación incluye la parametrización inicial y la capacitación inicial según el plan contratado. Cualquier cambio de precios se comunicará con antelación razonable y no afectará períodos ya pagados.",
+  },
+  {
+    title: "6. Disponibilidad y respaldos",
+    body: "Cuadre opera en la nube con hosting de alta disponibilidad y realiza copias de seguridad automáticas diarias de la base de datos. No obstante, ningún servicio informático garantiza disponibilidad absoluta: eventualmente pueden existir pausas programadas por mantenimiento o actualizaciones. En caso de incidencia, el soporte atenderá la restitución del servicio conforme al plan contratado.",
+  },
+  {
+    title: "7. Limitación de responsabilidad",
+    body: "En la máxima medida permitida por la ley, Cuadre no será responsable por daños indirectos, lucro cesante, multas o sanciones derivadas de decisiones tomadas con base en la información del sistema, de errores en los datos ingresados por el usuario o del uso de los documentos generados. La responsabilidad total de Cuadre frente a cualquier reclamo se limita al monto pagado por el servicio en el mes inmediatamente anterior.",
+  },
+  {
+    title: "8. Cambios y terminación",
+    body: "El usuario puede cancelar el servicio al final del período pagado. Cuadre puede actualizar estos términos con el tiempo; la versión vigente estará siempre publicada en esta página con su fecha de actualización. La continuación del uso del servicio después de una actualización implica la aceptación de los nuevos términos.",
+  },
+  {
+    title: "9. Ley aplicable",
+    body: "Estos términos se rigen por las leyes de la República Bolivariana de Venezuela. Cualquier controversia se intentará resolver primero de manera amigable por los canales de contacto; de no lograrse, las partes se someten a la jurisdicción y competencia de los tribunales competentes.",
+  },
+];
+---
+
+<Layout
+  title="Términos y Condiciones | Cuadre — Sistema Contable Venezuela"
+  description="Términos y condiciones de uso del sistema contable en la nube Cuadre: servicio, responsabilidad del usuario, precios, pagos, disponibilidad y ley aplicable en Venezuela."
+  canonicalPath="/terminos"
+  jsonLd={[]}
+>
+  <PageHero
+    h1="Términos y condiciones"
+    subtitle="Las reglas del servicio en la nube de Cuadre, explicadas en lenguaje claro."
+    breadcrumbs={breadcrumbs}
+  />
+  <Breadcrumbs breadcrumbs={breadcrumbs} />
+
+  <main id="contenido" class="pt-16">
+    <Container className="mx-auto max-w-3xl space-y-8">
+      <p class="text-sm text-heading-3">
+        Última actualización: diciembre de 2026 · {SITE.legalName}
+      </p>
+      {sections.map((section) => (
+        <section class="space-y-3">
+          <h2 class="font-sans text-xl font-semibold tracking-normal text-heading-2 md:text-2xl">
+            {section.title}
+          </h2>
+          <Paragraph>{section.body}</Paragraph>
+        </section>
+      ))}
+    </Container>
+  </main>
+</Layout>

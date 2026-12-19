@@ -1,0 +1,84 @@
+---
+import "../styles/global.css";
+import Layout from "../layouts/Layout.astro";
+import PageHero from "../components/shared/PageHero.astro";
+import Breadcrumbs from "../components/shared/Breadcrumbs.astro";
+import Container from "../components/shared/Container.astro";
+import Paragraph from "../components/shared/Paragraph.astro";
+import { pageUrl, SITE } from "../utils/site";
+
+const breadcrumbs = [
+  { text: "Inicio", href: "/" },
+  { text: "Política de privacidad" },
+];
+
+const crumbsJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Inicio", item: pageUrl("/") },
+    { "@type": "ListItem", position: 2, name: "Política de privacidad", item: pageUrl("/privacidad") },
+  ],
+};
+
+const sections = [
+  {
+    title: "1. Información que tratamos",
+    body: "Al usar el sitio web tratamos únicamente los datos técnicos de navegación (de forma agregada y anónima). Al contratar o solicitar información por WhatsApp, tratamos los datos de contacto que tú mismo nos compartes (nombre, teléfono y motivo del contacto). Al usar el sistema contable en la nube, tratamos la información que el usuario registra voluntariamente: empresas, RIF, contactos comerciales, documentos, asientos y datos de nómina de su propia responsabilidad profesional.",
+  },
+  {
+    title: "2. Finalidad del tratamiento",
+    body: "Usamos los datos de contacto para responder consultas, gestionar la activación de cuentas, la facturación del servicio y el soporte técnico. Los datos contables registrados en el sistema se utilizan exclusivamente para prestar el servicio contratado: generar libros, declaraciones, reportes y documentos del propio usuario. No vendemos, alquilamos ni compartimos información de usuarios con terceros para fines comerciales.",
+  },
+  {
+    title: "3. Seguridad de la información",
+    body: "El sitio y el sistema operan con cifrado SSL/TLS en tránsito. La base de datos del sistema cuenta con respaldos automáticos diarios y controles de acceso por cuenta, aislamiento de datos por empresa y bitácora de auditoría de acciones sensibles. Las credenciales de usuarios se almacenan cifradas y las sesiones están protegidas.",
+  },
+  {
+    title: "4. Conservación y eliminación",
+    body: "Los datos del servicio se conservan mientras la cuenta esté activa. Si el usuario cancela el servicio, puede solicitar la eliminación de su información mediante los canales de contacto; la solicitud se atenderá conforme a los procedimientos internos y a las obligaciones legales aplicables. Los respaldos históricos rotan según la política interna de copias.",
+  },
+  {
+    title: "5. Datos de terceros",
+    body: "Este sitio incluye enlaces y contenido embebido de servicios de terceros, como los reproductores oficiales de TikTok para los videos publicados. Al interactuar con ese contenido, TikTok puede tratar datos según su propia política de privacidad, que puedes consultar en su sitio. Te recomendamos revisarla antes de interactuar.",
+  },
+  {
+    title: "6. Derechos del usuario",
+    body: "Puedes solicitar información sobre los datos que mantenemos de tu cuenta, su rectificación o su eliminación, escribiendo a nuestros canales de contacto. Atendemos estas solicitudes en el menor tiempo posible, previa verificación de la identidad del titular de la cuenta.",
+  },
+  {
+    title: "7. Actualizaciones",
+    body: "Esta política puede actualizarse para reflejar cambios en el servicio o en la normativa aplicable. La versión vigente se publica siempre en esta página con su fecha de actualización.",
+  },
+];
+---
+
+<Layout
+  title="Política de Privacidad | Cuadre — Sistema Contable Venezuela"
+  description="Política de privacidad del sistema contable en la nube Cuadre: datos tratados, finalidad, seguridad SSL y respaldos, conservación y derechos del usuario en Venezuela."
+  canonicalPath="/privacidad"
+  jsonLd={[]}
+>
+  <PageHero
+    h1="Política de privacidad"
+    subtitle="Cómo tratamos tu información en el sitio web y dentro del sistema Cuadre."
+    breadcrumbs={breadcrumbs}
+  />
+  <Breadcrumbs breadcrumbs={breadcrumbs} />
+
+  <main id="contenido" class="pt-16">
+    <Container className="mx-auto max-w-3xl space-y-8">
+      <p class="text-sm text-heading-3">
+        Última actualización: diciembre de 2026 · {SITE.legalName}
+      </p>
+      {sections.map((section) => (
+        <section class="space-y-3">
+          <h2 class="font-sans text-xl font-semibold tracking-normal text-heading-2 md:text-2xl">
+            {section.title}
+          </h2>
+          <Paragraph>{section.body}</Paragraph>
+        </section>
+      ))}
+    </Container>
+  </main>
+</Layout>

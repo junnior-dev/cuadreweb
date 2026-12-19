@@ -1,0 +1,50 @@
+---
+import Service from "../cards/Service.astro";
+import Container from "../shared/Container.astro";
+import Paragraph from "../shared/Paragraph.astro";
+import Title from "../shared/Title.astro";
+import { modules } from "../../utils/data";
+---
+
+<section id="modulos">
+  <Container className="space-y-10 md:space-y-12">
+    <div class="mx-auto max-w-3xl space-y-4 text-center" data-reveal="fade-up">
+      <Title>Todo lo que necesitas, en un solo sistema</Title>
+      <Paragraph>
+        Cada módulo está construido para la práctica contable venezolana: normas
+        VEN-NIF, formatos del SENIAT, legislación laboral vigente y tasa BCV
+        automática. Sin rehacer nada en Excel.
+      </Paragraph>
+    </div>
+    <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8" data-reveal-group>
+      {
+        modules.map((module) => (
+          <a
+            href={`/modulos/${module.slug}/`}
+            class="group relative block h-full rounded-3xl transition duration-300 ease-out hover:-translate-y-1 focus-visible:-translate-y-1"
+            aria-label={`Ver módulo: ${module.title}`}
+          >
+            <Service title={module.title} description={module.description} icon={module.icon} />
+            <span class="absolute bottom-5 left-5 right-5 flex items-center gap-1 text-sm font-bold text-primary opacity-0 transition duration-300 ease-out group-hover:opacity-100 md:bottom-6 md:left-6 md:right-6 lg:left-8 lg:right-8 lg:bottom-8">
+              Ver módulo
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="h-4 w-4" aria-hidden="true">
+                <path fill-rule="evenodd" d="M3 10a.75.75 0 01.75-.75h10.638L10.23 5.29a.75.75 0 111.04-1.08l5.5 5.25a.75.75 0 010 1.08l-5.5 5.25a.75.75 0 11-1.04-1.08l4.158-3.96H3.75A.75.75 0 013 10z" clip-rule="evenodd" />
+              </svg>
+            </span>
+          </a>
+        ))
+      }
+    </div>
+    <div class="flex justify-center" data-reveal="fade-up">
+      <a
+        href="/modulos/"
+        class="flex items-center justify-center gap-2 rounded-full border border-box-border bg-box-bg px-8 py-3 font-bold text-primary outline-none duration-300 ease-out hover:border-primary"
+      >
+        Ver los 14 módulos en detalle
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="h-4 w-4" aria-hidden="true">
+          <path fill-rule="evenodd" d="M3 10a.75.75 0 01.75-.75h10.638L10.23 5.29a.75.75 0 111.04-1.08l5.5 5.25a.75.75 0 010 1.08l-5.5 5.25a.75.75 0 11-1.04-1.08l4.158-3.96H3.75A.75.75 0 013 10z" clip-rule="evenodd" />
+        </svg>
+      </a>
+    </div>
+  </Container>
+</section>

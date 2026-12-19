@@ -1,0 +1,39 @@
+---
+// Hero interno reutilizable para páginas secundarias (SEO: un solo H1)
+import Container from "../shared/Container.astro";
+import Paragraph from "../shared/Paragraph.astro";
+import { pageUrl } from "../../utils/site";
+
+export interface Props {
+  h1: string;
+  subtitle?: string;
+  breadcrumbs: { text: string; href?: string }[];
+  className?: string;
+}
+
+const { h1, subtitle, breadcrumbs, className = "" } = Astro.props;
+---
+
+<section class={`relative pt-28 lg:pt-36 ${className}`}>
+  <span
+    class="absolute -top-5 left-1/4 h-40 w-40 -skew-x-12 rotate-90 rounded-full bg-primary/20 blur-3xl"
+  ></span>
+  <Container className="max-w-4xl text-center">
+    <nav aria-label="Ruta de navegación" data-reveal="fade-up" class="mb-6 flex flex-wrap items-center justify-center gap-x-2 text-sm font-medium text-heading-3">
+      {breadcrumbs.map((crumb, i) => (
+        <span class="flex items-center gap-x-2">
+          {crumb.href ? (
+            <a href={crumb.href} class="transition hover:text-primary">{crumb.text}</a>
+          ) : (
+            <span aria-current="page" class="text-primary">{crumb.text}</span>
+          )}
+          {i < breadcrumbs.length - 1 && <span aria-hidden="true">/</span>}
+        </span>
+      ))}
+    </nav>
+    <h1 class="text-3xl/tight font-bold text-heading-1 sm:text-4xl/tight md:text-5xl/tight" data-split>
+      {h1}
+    </h1>
+    {subtitle && <Paragraph className="mt-6" data-reveal="fade-up" data-reveal-delay="0.15">{subtitle}</Paragraph>}
+  </Container>
+</section>

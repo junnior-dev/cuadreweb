@@ -1,0 +1,11 @@
+---
+export interface Props{
+    className?:string
+}
+
+const {className = "", ...rest} = Astro.props
+---
+
+<p class={`md:text-lg text-heading-3 ${className}`} {...rest}>
+    <slot/>
+</p>

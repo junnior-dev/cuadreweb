@@ -1,0 +1,58 @@
+---
+import Container from "../shared/Container.astro";
+import Paragraph from "../shared/Paragraph.astro";
+import Title from "../shared/Title.astro";
+import { faqs } from "../../utils/data";
+import { waLink } from "../../utils/site";
+import { UI_ICONS } from "../../utils/icons";
+---
+
+<section id="faq">
+  <Container className="space-y-10">
+    <div class="mx-auto max-w-3xl space-y-4 text-center" data-reveal="fade-up">
+      <Title>Preguntas frecuentes</Title>
+      <Paragraph>
+        Lo que más nos preguntan los contadores antes de activar su cuenta.
+        ¿Tu duda no está aquí? Escríbenos por WhatsApp y te respondemos
+        directamente.
+      </Paragraph>
+    </div>
+
+    <div class="mx-auto max-w-3xl space-y-4" data-reveal-group>
+      {faqs.map((faq) => (
+        <details
+          class="group rounded-2xl border border-box-border bg-box-bg shadow-lg shadow-box-shadow open:border-primary/40"
+        >
+          <summary
+            class="flex cursor-pointer list-none items-center justify-between gap-4 p-5 font-semibold text-heading-2 sm:p-6 [&::-webkit-details-marker]:hidden"
+          >
+            <span class="md:text-lg">{faq.q}</span>
+            <span
+              class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-box-bg font-bold text-primary transition-transform duration-300 group-open:rotate-45"
+              aria-hidden="true"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="h-4 w-4">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+              </svg>
+            </span>
+          </summary>
+          <p class="px-5 pb-5 text-heading-3 sm:px-6 sm:pb-6 md:text-lg">
+            {faq.a}
+          </p>
+        </details>
+      ))}
+    </div>
+
+    <div class="text-center" data-reveal="fade-up">
+      <a
+        href={waLink("Hola, tengo una pregunta sobre el sistema contable Cuadre:")}
+        target="_blank"
+        rel="noopener"
+        class="inline-flex items-center justify-center gap-2 rounded-full border border-box-border bg-box-bg px-6 py-3 font-medium text-heading-2 outline-none duration-300 ease-out hover:border-primary hover:text-primary"
+      >
+        <Fragment set:html={UI_ICONS.whatsapp} />
+        Preguntar por WhatsApp
+      </a>
+    </div>
+  </Container>
+</section>

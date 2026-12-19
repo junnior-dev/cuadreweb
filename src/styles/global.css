@@ -1,0 +1,397 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ==========================================================================
+   FUENTES AUTOALOJADAS — Sistema de tres roles (estética fintech)
+   · Bricolage Grotesque (200–800): voz editorial para TITULARES DE PÁGINA
+     Y SECCIÓN (h1 y encabezados grandes). Su eje óptico variable afila los
+     display grandes y los diferencia al primer vistazo del texto de UI.
+   · Figtree (300–900): geométrica cálida y legible para CUERPO, TARJETAS Y
+     TÍTULOS PEQUEÑOS de componentes. Al no competir con Bricolage, el H1
+     gana jerarquía de inmediato.
+   · Space Grotesk (300–700): trazos geométricos y cifras tabulares (tnum)
+     para NÚMEROS Y MÉTRICAS financieras (estadísticas, precios). Su ADN
+     técnico da a los datos ese aire de terminal financiera de alto nivel.
+   Las tres se sirven como archivos variables desde el propio dominio: sin
+   llamada a Google Fonts, sin render-blocking externo, mejor LCP/CLS.
+   font-display: swap.
+   ========================================================================== */
+
+@font-face {
+  font-family: "Bricolage Grotesque";
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url("/fonts/bricolage-var-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Bricolage Grotesque";
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url("/fonts/bricolage-var-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Figtree";
+  font-style: normal;
+  font-weight: 300 900;
+  font-display: swap;
+  src: url("/fonts/figtree-var-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Figtree";
+  font-style: normal;
+  font-weight: 300 900;
+  font-display: swap;
+  src: url("/fonts/figtree-var-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Space Grotesk";
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url("/fonts/space-grotesk-var-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Space Grotesk";
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url("/fonts/space-grotesk-var-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* Jerarquía por roles: SOLO los titulares de página y sección llevan la
+   fuente display. Los títulos pequeños de tarjetas y componentes se pasan a
+   Figtree con clases utilitarias (font-sans tracking-normal), que ahora sí
+   ganan porque estas reglas viven en @layer base. Así el H1 deja de
+   compartir geometría con el texto de las tarjetas y engancha solo.
+   text-wrap: balance reparte las palabras entre líneas para que ningún
+   titular termine con una palabra sola colgando (viuda tipográfica). */
+@layer base {
+  h1, h2, h3, h4, h5, h6 {
+    font-family: "Bricolage Grotesque", sans-serif;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  /* Titular display (h1): presencia tipográfica al máximo.
+     - font-weight 800: es el tope REAL de Bricolage Grotesque (pedir 900 con
+       font-black terminaba recortado a 800 al hacer match la variable).
+     - "opsz" 96: fija el eje óptico en su corte display — trazos con más
+       contraste, aperturas más cerradas y ritmo compacto. Es el acabado
+       editorial de la fuente en tamaños grandes, por encima del óptico
+       automático (que a 60 px usaría opsz ≈ 45).
+     - letter-spacing −0.035em: ajuste editorial del display grande; en
+       encabezados de 48–60 px las letras ligeramente más juntas leen como
+       un conjunto y suben el nivel percibido del mensaje. Al estar en
+       @layer base, cualquier utilidad de tracking puede afinarlo por caso. */
+  h1 {
+    font-weight: 800;
+    font-variation-settings: "opsz" 96;
+    letter-spacing: -0.035em;
+  }
+}
+
+@theme {
+  /* Tokens tipográficos: generan las utilidades font-sans / font-display /
+     font-metric para asignar el rol de cada texto sin CSS ad-hoc. */
+  --font-sans: "Figtree", sans-serif;
+  --font-display: "Bricolage Grotesque", sans-serif;
+  --font-metric: "Space Grotesk", sans-serif;
+  --color-primary: #1d4ed8;
+  --color-box-bg: rgb(var(--color-box));
+  --color-box-shadow: rgb(var(--box-sd));
+  --color-box-border: rgb(var(--box-border));
+  --color-heading-1: rgb(var(--heading-1));
+  --color-heading-2: rgb(var(--heading-2));
+  --color-heading-3: rgb(var(--heading-3));
+  --breakpoint-midmd: 880px;
+}
+
+:root {
+  --color-bg: 255 255 255;
+  --color-box: 255 255 255;
+  --box-border: 229 231 235;
+  --box-sd: 226 232 240 / 0.5;
+  --heading-1: 23 37 84;
+  --heading-2: 31 41 55;
+  --heading-3: 55 65 81;
+}
+
+.dark {
+  --color-bg: 3 7 18;
+  --color-box: 17 24 39;
+  --box-border: 243 244 246 / 0.1;
+  --box-sd: transparent;
+  --heading-1: 255 255 255;
+  --heading-2: 243 244 246;
+  --heading-3: 209 213 219;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: rgb(var(--color-bg));
+  font-family: var(--font-sans);
+  caret-color: var(--color-primary);
+  /* Render fino en pantallas retina: bordes de los pesos altos limpios,
+     sin engrosado del subpíxel (en Windows/Linux no tiene efecto). */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Selección de texto tematizada (de la paleta, no del navegador): tinte
+   azul de marca en claro y un azul claro legible en oscuro. */
+::selection {
+  background-color: rgb(29 78 216 / 0.16);
+}
+.dark ::selection {
+  background-color: rgb(96 165 250 / 0.32);
+}
+
+[data-toggle-nav][data-open-nav="true"] #line1 {
+  transform: translateY(0.375rem) rotate(40deg);
+}
+
+[data-toggle-nav][data-open-nav="true"] #line2 {
+  transform: scaleX(0);
+  opacity: 0;
+}
+
+[data-toggle-nav][data-open-nav="true"] #line3 {
+  transform: translateY(-0.375rem) rotate(-40deg);
+}
+
+/* El botón flotante de WhatsApp se retira con una transición suave mientras
+   el cajón del menú está abierto: no compite con el botón "Escríbenos". */
+[data-whatsapp-float] {
+  transition: opacity 0.25s ease, visibility 0.25s ease;
+}
+body.\!overflow-y-hidden [data-whatsapp-float] {
+  opacity: 0;
+  visibility: hidden;
+}
+
+/* ==========================================================================
+   UI/UX 2026 — Capa de animaciones (GSAP + ScrollTrigger + Lenis)
+   ========================================================================== */
+
+/* --- A · Lenis: scroll suave con inercia (CSS oficial recomendado) --- */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
+
+/* Anclas nativas (fallback sin JS / reduced-motion): aire para la barra */
+section[id],
+div[id] {
+  scroll-margin-top: 96px;
+}
+
+/* --- F · Bento Spotlight: gradiente radial que sigue al cursor --- */
+[data-spotlight] {
+  position: relative;
+}
+[data-spotlight]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    260px circle at var(--mx, -200px) var(--my, -200px),
+    rgb(29 78 216 / 0.09),
+    transparent 65%
+  );
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+  z-index: 1;
+}
+[data-spotlight]:hover::after {
+  opacity: 1;
+}
+.dark [data-spotlight]::after {
+  background: radial-gradient(
+    260px circle at var(--mx, -200px) var(--my, -200px),
+    rgb(96 165 250 / 0.12),
+    transparent 65%
+  );
+}
+@media (hover: none) {
+  [data-spotlight]::after {
+    display: none;
+  }
+}
+
+/* --- Micro-elevación de botones (CTA redondeados) ---
+   El movimiento de hover se porta solo con puntero fino: en táctil no hay
+   hover real y un :hover pegajoso molesta (el :active sigue en táctil). */
+a.rounded-full,
+button.rounded-full {
+  transition:
+    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@media (hover: hover) and (pointer: fine) {
+  a.rounded-full:hover,
+  button.rounded-full:hover {
+    transform: translateY(-2px) scale(1.02);
+    box-shadow: 0 10px 24px rgb(15 23 42 / 0.12);
+  }
+}
+a.rounded-full:active {
+  transform: translateY(0) scale(0.98);
+  box-shadow: none;
+}
+
+/* --- G · Glassmorphism 2.0: barra flotante al hacer scroll ---
+   Importante: el backdrop-filter se aplica SOLO en escritorio. Un ancestro
+   con backdrop-filter crea un bloque contenedor para hijos `fixed`, lo que
+   rompería el cajón lateral del menú móvil. En móvil se usa fondo sólido. */
+[data-site-header][data-glass="true"] {
+  animation: header-drop 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes header-drop {
+  from {
+    transform: translateY(-10px);
+    opacity: 0.4;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+@media (max-width: 1023.98px) {
+  [data-site-header][data-glass="true"] {
+    position: fixed;
+    background-color: rgb(var(--color-bg));
+    border-bottom: 1px solid rgb(var(--box-border));
+    box-shadow: 0 10px 30px rgb(3 7 18 / 0.08);
+  }
+}
+@media (min-width: 1024px) {
+  [data-site-header][data-glass="true"] {
+    position: fixed;
+    background-color: rgb(var(--color-bg) / 0.72);
+    backdrop-filter: blur(14px) saturate(1.35);
+    -webkit-backdrop-filter: blur(14px) saturate(1.35);
+    border-bottom: 1px solid rgb(var(--box-border));
+    box-shadow: 0 12px 32px rgb(3 7 18 / 0.07);
+  }
+}
+
+/* --- E · Scrollytelling: estados de los pasos (pinning + scrubbing) --- */
+[data-scrolly-step] {
+  transition:
+    border-color 0.4s ease,
+    box-shadow 0.4s ease;
+}
+[data-scrolly-step].is-active {
+  border-color: rgb(29 78 216 / 0.45) !important;
+  box-shadow: 0 14px 44px rgb(29 78 216 / 0.14);
+}
+[data-scrolly-step].is-active .step-icon {
+  background-color: var(--color-primary);
+  color: #ffffff;
+}
+[data-scrolly-step].is-done .step-icon {
+  color: var(--color-primary);
+}
+
+/* --- Accesibilidad: foco visible y consistente en toda la interfaz ---
+   OJO: aquí NO va border-radius. Un border-radius en :focus-visible deforma
+   el PROPIO elemento al enfocarlo (los campos de texto siempre activan
+   :focus-visible en Chrome) y convertía píldoras y botones redondos en
+   rectángulos de 4 px. El outline nativo ya sigue el radio real del
+   elemento, así que el anillo azul se ve redondo en lo redondo. */
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* --- Enlace "saltar al contenido" (accesibilidad / SEO técnico) ---
+   Invisible hasta que recibe foco con Tab; entonces flota sobre todo. */
+.skip-link {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 100;
+  transform: translateY(-200%);
+  border-radius: 9999px;
+  background-color: var(--color-primary);
+  color: #ffffff;
+  padding: 10px 20px;
+  font-weight: 700;
+  box-shadow: 0 10px 24px rgb(15 23 42 / 0.25);
+  transition: transform 0.2s ease;
+}
+.skip-link:focus-visible {
+  transform: translateY(0);
+}
+
+/* --- Menú lateral: entrada escalonada de los ítems al abrir el cajón ---
+   Solo se aplica cuando el JS marcó el cajón como abierto; si el JS falla,
+   los ítems siguen visibles (nada depende de la animación para mostrarse). */
+@media (prefers-reduced-motion: no-preference) {
+  [data-navbar][data-open-nav="true"] .nav-anim {
+    animation: nav-item-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: calc(60ms + var(--i, 0) * 55ms);
+  }
+}
+@keyframes nav-item-in {
+  from {
+    opacity: 0;
+    transform: translateX(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* En escritorio el cajón es la barra horizontal: sin animación de entrada */
+@media (min-width: 1024px) {
+  [data-navbar] .nav-anim {
+    animation: none !important;
+  }
+}
+
+/* --- Accesibilidad: respeto total a prefers-reduced-motion --- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+

@@ -1,0 +1,89 @@
+---
+import { NAV_ICONS, UI_ICONS, type NavIcon } from "../../utils/icons";
+
+export interface Props {
+  href: string;
+  text: string;
+  /** Descripción corta que acompaña al ítem en el overlay (móvil/tablet) */
+  desc?: string;
+  /** Icono coherente con la sección de destino */
+  icon?: NavIcon;
+  /** Índice para la animación escalonada de entrada del menú */
+  index?: number;
+}
+
+const { href, text, desc, icon = "home", index = 0 } = Astro.props;
+
+// Página activa: "/" solo en la portada; las demás por prefijo de ruta.
+// Así /modulos/nomina/ resalta "Módulos" en el menú.
+const current = Astro.url.pathname;
+const isActive =
+  href === "/" ? current === "/" || current === "" : current.startsWith(href.replace(/\/+$/, ""));
+
+// Azulejo del icono: activo = relleno primario; reposo = vidrio neutro.
+const tileClass = isActive
+  ? "bg-primary text-white border-primary shadow-lg shadow-primary/25"
+  : "bg-box-bg/60 text-primary border-box-border group-hover:scale-110 group-hover:border-primary/40";
+
+const tileLg = "lg:h-6 lg:w-6 lg:rounded-md lg:border-0 lg:bg-transparent lg:text-primary lg:shadow-none";
+const activeTextLg = isActive ? "font-bold text-primary" : "font-medium text-heading-2 group-hover:text-primary";
+---
+
+<li
+  class="nav-anim w-full lg:w-auto"
+  style={`--i:${index}`}
+>
+  <a
+    href={href}
+    aria-current={isActive ? "page" : undefined}
+    class:list={[
+      "group flex items-center gap-4 outline-none duration-300 ease-out",
+      // Overlay de pantalla completa (< 1024px): filas grandes y legibles
+      "rounded-2xl px-3 py-4 transition-colors md:px-4",
+      "hover:bg-box-bg/60 focus-visible:bg-box-bg/60",
+      isActive && "bg-box-bg/60 shadow-sm shadow-box-shadow",
+      // Barra horizontal (escritorio ≥ 1024px): ítems tipo píldora
+      "lg:gap-2 lg:rounded-full lg:px-4 lg:py-2 lg:hover:bg-box-bg lg:shadow-none",
+    ]}
+  >
+    <span
+      class:list={[
+        "inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border backdrop-blur-sm transition-transform duration-300 ease-out",
+        // En escritorio el icono es discreto, sin caja
+        tileLg,
+        tileClass,
+      ]}
+    >
+      <Fragment set:html={NAV_ICONS[icon]} />
+    </span>
+
+    <!-- Texto del ítem: título + descripción en el overlay, solo título en escritorio -->
+    <span class="flex min-w-0 flex-1 flex-col lg:hidden">
+      <span class:list={[
+        "text-2xl font-bold leading-tight tracking-tight",
+        isActive ? "text-primary" : "text-heading-1",
+      ]}>
+        {text}
+      </span>
+      {desc && (
+        <span class="mt-1 text-base font-medium leading-snug text-heading-3">
+          {desc}
+        </span>
+      )}
+      {isActive && <span class="sr-only">(página actual)</span>}
+    </span>
+
+    <span class:list={[
+      "hidden lg:inline lg:text-base",
+      activeTextLg,
+    ]}>
+      {text}
+      {isActive && <span class="sr-only">(página actual)</span>}
+    </span>
+
+    <!-- Chevron solo en el overlay: invita a explorar -->
+    <span class="ml-auto shrink-0 text-heading-3 opacity-60 transition-transform duration-300 ease-out group-hover:translate-x-1 group-hover:text-primary lg:hidden">
+      <Fragment set:html={UI_ICONS.chevronRight} />
+    </span>
+  </a>
+</li>

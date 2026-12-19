@@ -1,0 +1,95 @@
+---
+import "../styles/global.css";
+import Layout from "../layouts/Layout.astro";
+import PageHero from "../components/shared/PageHero.astro";
+import Breadcrumbs from "../components/shared/Breadcrumbs.astro";
+import Container from "../components/shared/Container.astro";
+import Paragraph from "../components/shared/Paragraph.astro";
+import Pricing from "../components/sections/Pricing.astro";
+import FAQ from "../components/sections/FAQ.astro";
+import CTA from "../components/sections/CTA.astro";
+import { pageUrl } from "../utils/site";
+
+const breadcrumbs = [
+  { text: "Inicio", href: "/" },
+  { text: "Precios" },
+];
+
+const crumbsJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Inicio", item: pageUrl("/") },
+    { "@type": "ListItem", position: 2, name: "Precios", item: pageUrl("/precios") },
+  ],
+};
+// Datos estructurados del plan: precio oficial para resultados enriquecidos
+const pricingJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  name: "Cuadre",
+  alternateName: "Cuadre | Sistema Contable VE",
+  applicationCategory: "BusinessApplication",
+  operatingSystem: "Web",
+  inLanguage: "es",
+  url: pageUrl("/precios"),
+  offers: {
+    "@type": "Offer",
+    price: "75",
+    priceCurrency: "USD",
+    description:
+      "Plan Nube Cuadre: $75 USD al mes (o $750 USD al año) más activación única de $300 con parametrización y capacitación. Facturado en bolívares a la tasa oficial BCV.",
+    url: pageUrl("/precios"),
+    availability: "https://schema.org/InStock",
+    areaServed: "VE",
+  },
+};
+---
+
+<Layout
+  title="Precios del Plan Nube Cuadre | Sistema Contable para Venezuela"
+  description="Plan Nube Cuadre: empresas y usuarios ilimitados, hosting 24/7, respaldos diarios y actualizaciones SENIAT incluidas. Activación $375 y $75/mes, o plan anual $750."
+  canonicalPath="/precios"
+  jsonLd={[pricingJsonLd]}
+  metricFont
+>
+  <PageHero
+    h1="Precios claros, todo incluido"
+    subtitle="Una sola mensualidad por todo tu despacho: sin cobros por empresa extra, sin licencias por PC y sin sorpresas. El pago se realiza en bolívares a la tasa oficial BCV del día."
+    breadcrumbs={breadcrumbs}
+  />
+  <Breadcrumbs breadcrumbs={breadcrumbs} />
+
+  <main id="contenido" class="flex flex-col gap-y-20 overflow-hidden md:gap-y-32">
+    <section class="pt-16">
+      <Pricing />
+    </section>
+
+    <section>
+      <Container className="space-y-8">
+        <div class="mx-auto max-w-3xl space-y-6" data-reveal-group>
+          <h2 class="text-center text-2xl font-semibold text-heading-1 sm:text-3xl">
+            ¿Qué incluye la activación?
+          </h2>
+          <Paragraph>
+            El pago de activación cubre la apertura de tu espacio en producción
+            con hosting en la nube de alta disponibilidad, certificado de
+            seguridad SSL, respaldos diarios automáticos de la base de datos,
+            la parametrización inicial de tu empresa y una sesión de
+            capacitación para tu equipo. Al validar el pago, tu cuenta queda
+            lista para operar con datos reales el mismo día.
+          </Paragraph>
+          <Paragraph>
+            A partir de ahí, la mensualidad mantiene tu entorno siempre
+            disponible 24/7 y aplica automáticamente cualquier actualización
+            normativa del SENIAT o mejora del sistema, sin visitas técnicas ni
+            costos de reinstalación.
+          </Paragraph>
+        </div>
+      </Container>
+    </section>
+
+    <FAQ />
+    <CTA />
+  </main>
+</Layout>

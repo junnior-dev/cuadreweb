@@ -1,0 +1,60 @@
+---
+import Container from "../shared/Container.astro";
+import Paragraph from "../shared/Paragraph.astro";
+import Title from "../shared/Title.astro";
+import ImagePlaceholder from "../shared/ImagePlaceholder.astro";
+import { featureList } from "../../utils/data";
+---
+
+<section id="por-que-cuadre">
+  <Container className="flex flex-col gap-10 midmd:flex-row lg:gap-12">
+    <div class="flex flex-1 flex-col midmd:w-7/12 lg:w-1/2">
+      <Title>
+        ¿Por qué Cuadre y no un programa de escritorio?
+      </Title>
+      <Paragraph className="mt-8" data-reveal="fade-up">
+        Los sistemas de escritorio te obligan a comprar servidores, pagar
+        licencias por cada PC y depender de una sola máquina para trabajar. En
+        Cuadre todo vive en la nube: entras desde el navegador y la información
+        está disponible las 24 horas para ti, tu equipo y tu cliente.
+      </Paragraph>
+      <Paragraph className="mt-2" data-reveal="fade-up" data-reveal-delay="0.1">
+        Además, el sistema ya viene adaptado a Venezuela: tasa BCV automática,
+        formatos del SENIAT, legislación laboral vigente y ajuste por inflación
+        NIC 29 incluidos.
+      </Paragraph>
+      <ul class="mt-8 space-y-4 font-medium text-heading-3" data-reveal-group>
+        {featureList.map((feature) => (
+          <li class="flex items-start">
+            <span
+              class="mr-3 mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-box-bg text-primary"
+              aria-hidden="true"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="h-5 w-5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+            </span>
+            <span class="self-center">{feature}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <div
+      class="mx-auto flex max-w-md w-11/12 flex-1 flex-col items-center midmd:max-w-none midmd:w-5/12 lg:mx-0 lg:w-1/2 lg:pr-10 xl:pr-2 midmd:h-auto lg:items-start"
+      data-reveal="fade-left"
+    >
+      <div class="relative h-80 w-full sm:h-96 midmd:h-full">
+        <span
+          class="absolute -top-6 right-0 h-40 w-40 rounded-full bg-primary/15 blur-2xl"
+          aria-hidden="true"
+        ></span>
+        <ImagePlaceholder
+          label="Captura: módulo de declaraciones SENIAT"
+          aspect="aspect-square sm:aspect-[4/3] midmd:aspect-auto midmd:h-full"
+          className="absolute bottom-0 left-1/2 -translate-x-1/2 w-full max-h-full"
+        />
+      </div>
+    </div>
+  </Container>
+</section>

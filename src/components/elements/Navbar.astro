@@ -1,0 +1,135 @@
+---
+import Container from "../shared/Container.astro";
+import Navitem from "../shared/Navitem.astro";
+import { navItems } from "../../utils/data";
+import { SITE, waLink } from "../../utils/site";
+import { UI_ICONS } from "../../utils/icons";
+---
+
+<header data-site-header data-glass="false" class="absolute inset-x-0 top-0 z-50 py-6">
+  <Container>
+    <nav class="relative flex w-full justify-between gap-6" aria-label="Navegación principal">
+      <!-- logo (pinta por encima del overlay) -->
+      <div class="relative z-50 inline-flex min-w-max">
+        <a href="/" class="relative flex items-center gap-3" aria-label="Cuadre - Inicio">
+          <!-- logo: versión azul (modo claro) y versión blanca (modo oscuro) -->
+          <img
+            src="/images/logo-light.png"
+            alt="Cuadre"
+            width="232"
+            height="160"
+            loading="eager"
+            fetchpriority="high"
+            class="h-10 w-auto dark:hidden"
+          />
+          <img
+            src="/images/logo-dark.png"
+            alt="Cuadre"
+            width="232"
+            height="160"
+            loading="eager"
+            fetchpriority="high"
+            class="hidden h-10 w-auto dark:block"
+          />
+        </a>
+      </div>
+
+      <!-- Overlay glass a pantalla completa (móvil y tablet < 1024px) /
+           barra horizontal minimalista (escritorio ≥ 1024px) -->
+      <div
+        data-navbar
+        id="site-menu"
+        data-open-nav="false"
+        data-lenis-prevent
+        class="fixed inset-0 z-40 flex h-[100dvh] w-full flex-col overflow-y-auto bg-body/80 px-5 pb-10 pt-24 backdrop-blur-2xl backdrop-saturate-150 sm:px-8 sm:pt-28 lg:relative lg:inset-auto lg:z-auto lg:h-auto lg:w-auto lg:flex-row lg:items-center lg:justify-between lg:gap-x-4 lg:overflow-visible lg:bg-transparent lg:p-0 lg:backdrop-blur-none lg:backdrop-saturate-100 lg:shadow-none"
+      >
+        <!-- Ítems de navegación: lista vertical minimalista con separadores finos -->
+        <ul
+          class="mx-auto flex w-full max-w-xl flex-1 flex-col justify-center divide-y divide-box-border text-lg font-medium text-heading-2 lg:max-w-none lg:flex-1 lg:flex-row lg:items-center lg:justify-center lg:gap-x-1 lg:divide-y-0 lg:text-base"
+        >
+          {navItems.map((item, i) => <Navitem {...item} index={i} />)}
+        </ul>
+
+        <!-- Acciones rápidas (móvil/tablet): CTA demo + WhatsApp + legales -->
+        <div class="mx-auto w-full max-w-xl space-y-3 pt-8 lg:hidden">
+          <a
+            href={SITE.demoUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="flex w-full items-center justify-center gap-2.5 rounded-full border border-transparent bg-primary px-6 py-4 text-lg font-bold text-white outline-none duration-300 ease-out hover:border-[#172554]"
+          >
+            <Fragment set:html={UI_ICONS.play} />
+            <span class="relative z-10">Abrir el demo gratis</span>
+          </a>
+          <a
+            href={waLink()}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="flex w-full items-center justify-center gap-2.5 rounded-full border border-box-border bg-box-bg/70 px-6 py-3.5 font-semibold text-heading-1 outline-none duration-300 ease-out hover:border-primary hover:text-primary"
+          >
+            <Fragment set:html={UI_ICONS.whatsapp} />
+            <span class="relative z-10">{SITE.whatsappDisplay}</span>
+          </a>
+          <div class="flex items-center justify-between pt-2 text-sm font-medium text-heading-3">
+            <a href="/terminos/" class="hover:text-primary hover:underline underline-offset-4">Términos</a>
+            <a href="/privacidad/" class="hover:text-primary hover:underline underline-offset-4">Privacidad</a>
+            <a
+              href={SITE.tiktokUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 hover:text-primary"
+              aria-label="TikTok de Cuadre"
+            >
+              <Fragment set:html={UI_ICONS.tiktok} />
+              {SITE.tiktokHandle}
+            </a>
+          </div>
+        </div>
+
+        <!-- CTA escritorio: WhatsApp -->
+        <div class="mt-auto hidden w-max items-center lg:mt-0 lg:flex">
+          <a
+            href={waLink()}
+            target="_blank"
+            rel="noopener"
+            class="flex w-full items-center justify-center gap-2 rounded-full border border-transparent bg-primary px-6 py-3 font-semibold text-white outline-none duration-300 ease-out hover:border-[#172554] lg:w-max"
+          >
+            <Fragment set:html={UI_ICONS.whatsapp} />
+            <span class="relative z-10">Escríbenos</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- acciones: tema + hamburguesa (siempre por encima del overlay) -->
+      <div class="relative z-50 flex min-w-max items-center gap-x-3">
+        <button
+          data-switch-theme
+          class="relative flex rounded-full border border-box-border p-2 text-heading-2 outline-none duration-300 ease-out hover:border-primary hover:text-primary lg:p-3"
+          aria-label="Cambiar tema claro/oscuro"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="hidden h-6 w-6 dark:flex">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z" />
+          </svg>
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="h-6 w-6 dark:hidden">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z" />
+          </svg>
+          <span class="sr-only">Cambiar tema</span>
+        </button>
+
+        <button
+          data-toggle-nav
+          data-open-nav="false"
+          class="relative -m-2 flex h-11 w-11 flex-col items-center justify-center rounded-full outline-none lg:hidden"
+          aria-label="Abrir menú"
+          aria-expanded="false"
+          aria-controls="site-menu"
+        >
+          <span id="line1" class="h-0.5 w-6 rounded-full bg-heading-2 transition-[transform,opacity] duration-300 ease-out"></span>
+          <span id="line2" class="mt-1 h-0.5 w-6 origin-center rounded-full bg-heading-2 transition-[transform,opacity] duration-300 ease-out"></span>
+          <span id="line3" class="mt-1 h-0.5 w-6 rounded-full bg-heading-2 transition-[transform,opacity] duration-300 ease-out"></span>
+          <span class="sr-only">Menú</span>
+        </button>
+      </div>
+    </nav>
+  </Container>
+</header>
