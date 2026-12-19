@@ -338,6 +338,14 @@ a.rounded-full:active {
 .dark [data-navbar] a {
   color: #ffffff;
 }
+/* Botones outlined en modo oscuro: borde y texto blancos desde el reposo,
+   sin esperar al hover. Excluye los controles del widget de WhatsApp, que
+   tienen su propio estilo oscuro. */
+.dark a.rounded-full.border-box-border,
+.dark button.rounded-full.border-box-border:not([data-wa-toggle]):not([data-wa-option]) {
+  border-color: rgb(255 255 255 / 0.6);
+  color: #ffffff;
+}
 
 /* --- Accesibilidad: foco visible y consistente en toda la interfaz ---
    OJO: aquí NO va border-radius. Un border-radius en :focus-visible deforma
