@@ -142,10 +142,13 @@ const waMsg = waLink(
     <section>
       <Container className="flex flex-col items-center">
         <div class="mx-auto flex max-w-3xl flex-col items-center" data-reveal="zoom">
-          <ImagePlaceholder label={imageLabel} aspect="aspect-[16/9]" className="w-full" />
-          <p class="mt-3 text-center text-xs text-heading-3">
-            Espacio en blanco reservado para tu captura real (public/images/)
-          </p>
+          <ImagePlaceholder
+            label={imageLabel}
+            aspect="aspect-[16/9]"
+            className="w-full"
+            src={page.image}
+            alt={page.imageAlt ?? imageLabel}
+          />
         </div>
       </Container>
     </section>

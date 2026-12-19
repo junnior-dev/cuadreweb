@@ -18,6 +18,8 @@ export interface ModulePageData {
   h1: string;
   description: string;
   icon: string;
+  image?: string;
+  imageAlt?: string;
   intro: string[];
   problems: { pain: string; solution: string }[];
   features: { title: string; text: string }[];

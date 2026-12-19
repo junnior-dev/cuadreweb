@@ -13,34 +13,47 @@ export interface Props {
   label: string;
   aspect?: string; // clase de aspecto tailwind, ej. "aspect-[16/9]"
   className?: string;
+  src?: string;
+  alt?: string;
+  loading?: "eager" | "lazy";
 }
 
-const { label, aspect = "aspect-[16/10]", className = "" } = Astro.props;
+const {
+  label,
+  aspect = "aspect-[16/10]",
+  className = "",
+  src,
+  alt = label,
+  loading = "lazy",
+} = Astro.props;
 ---
 
 <div
   class={`relative flex w-full ${aspect} items-center justify-center rounded-3xl border-2 border-dashed border-box-border bg-box-bg shadow-lg shadow-box-shadow ${className}`}
-  role="img"
-  aria-label={`Espacio reservado para: ${label}`}
 >
-  <div class="pointer-events-none absolute inset-0 overflow-hidden rounded-3xl">
-    <span
-      class="absolute -right-8 -top-8 h-28 w-28 rounded-3xl bg-blue-500/15 blur-xl"
-    ></span>
-    <span
-      class="absolute -bottom-8 -left-8 h-28 w-28 rounded-3xl bg-blue-500/15 blur-xl"
-    ></span>
-  </div>
-  <div class="relative flex max-w-xs flex-col items-center gap-3 px-6 text-center">
-    <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-gray-300 text-heading-1 dark:bg-gray-950">
-      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="h-5 w-5">
-        <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909M3.75 21h16.5A1.5 1.5 0 0021.75 19.5V4.5A1.5 1.5 0 0020.25 3H3.75A1.5 1.5 0 002.25 4.5v15A1.5 1.5 0 003.75 21z" />
-      </svg>
-    </span>
-    <p class="text-sm font-semibold text-heading-2">{label}</p>
-    <p class="text-xs text-heading-3">
-      Espacio reservado para tu captura real del sistema (reemplaza este marco
-      por tu imagen en public/images/)
-    </p>
-  </div>
+  {src ? (
+    <img
+      src={src}
+      alt={alt}
+      loading={loading}
+      decoding="async"
+      class="h-full w-full rounded-3xl object-cover"
+    />
+  ) : (
+    <>
+      <div class="pointer-events-none absolute inset-0 overflow-hidden rounded-3xl" aria-hidden="true">
+        <span class="absolute -right-8 -top-8 h-28 w-28 rounded-3xl bg-blue-500/15 blur-xl"></span>
+        <span class="absolute -bottom-8 -left-8 h-28 w-28 rounded-3xl bg-blue-500/15 blur-xl"></span>
+      </div>
+      <div class="relative flex max-w-xs flex-col items-center gap-3 px-6 text-center">
+        <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-gray-300 text-heading-1 dark:bg-gray-950">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="h-5 w-5" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909M3.75 21h16.5A1.5 1.5 0 0021.75 19.5V4.5A1.5 1.5 0 0020.25 3H3.75A1.5 1.5 0 002.25 4.5v15A1.5 1.5 0 003.75 21z" />
+          </svg>
+        </span>
+        <p class="text-sm font-semibold text-heading-2">{label}</p>
+        <p class="text-xs text-heading-3">Espacio reservado para tu captura real del sistema</p>
+      </div>
+    </>
+  )}
 </div>

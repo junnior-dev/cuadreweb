@@ -272,7 +272,7 @@ export const faqs = [
 // 3) El sitio convierte automáticamente el enlace en un reproductor oficial
 //    de TikTok. Mientras "url" esté vacío, se muestra una tarjeta en blanco
 //    lista para que coloques tus propias miniaturas.
-export const tiktokVideos: { url: string; caption: string }[] = [
+export const tiktokVideos: { url: string; caption: string; thumbnail?: string }[] = [
   { url: "", caption: "Declaración jurada de ISLR anual en Cuadre" },
   { url: "", caption: "Módulo de nómina: corridas, recibos y TXT bancario" },
   { url: "", caption: "Funciones del sistema contable Cuadre para Venezuela" },

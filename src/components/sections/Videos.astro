@@ -60,6 +60,9 @@ const hasEmbeds = embeds.length > 0;
             <ImagePlaceholder
               label={`Miniatura del video: ${video.caption}`}
               aspect="aspect-[9/16]"
+              src={video.thumbnail}
+              alt={`${video.caption} — video de TikTok de Cuadre`}
+              loading="lazy"
             />
             <h3 class="font-sans px-2 text-base font-semibold text-heading-2">{video.caption}</h3>
             <a
