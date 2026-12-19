@@ -25,7 +25,7 @@ const tileClass = isActive
   ? "bg-primary text-white border-primary shadow-lg shadow-primary/25"
   : "bg-box-bg/60 text-primary border-box-border group-hover:border-primary/40";
 
-const tileLg = "lg:h-6 lg:w-6 lg:rounded-md lg:border-0 lg:bg-transparent lg:text-primary lg:shadow-none";
+const tileLg = `lg:rounded-md lg:border-0 lg:bg-transparent lg:text-primary lg:shadow-none ${isActive ? "lg:h-7 lg:w-7" : "lg:h-6 lg:w-6"}`;
 const activeTextLg = isActive ? "font-bold text-primary" : "font-medium text-heading-2 group-hover:text-primary";
 ---
 
@@ -48,7 +48,7 @@ const activeTextLg = isActive ? "font-bold text-primary" : "font-medium text-hea
   >
     <span
       class:list={[
-        "inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border backdrop-blur-sm transition-transform duration-300 ease-out",
+        "inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border backdrop-blur-sm transition-[width,height] duration-300 ease-out",
         // En escritorio el icono es discreto, sin caja
         tileLg,
         tileClass,

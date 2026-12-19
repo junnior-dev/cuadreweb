@@ -331,6 +331,12 @@ a.rounded-full:active {
 .dark .group:hover .group-hover\:text-primary {
   color: #ffffff;
 }
+/* Menú en modo oscuro: texto e iconos blancos (activo y en reposo) */
+.dark [data-navbar] .text-primary,
+.dark [data-navbar] .text-heading-2,
+.dark [data-navbar] a {
+  color: #ffffff;
+}
 
 /* --- Accesibilidad: foco visible y consistente en toda la interfaz ---
    OJO: aquí NO va border-radius. Un border-radius en :focus-visible deforma
