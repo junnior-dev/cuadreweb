@@ -280,11 +280,9 @@ a.rounded-full:active {
 @keyframes header-drop {
   from {
     transform: translateY(-10px);
-    opacity: 0.4;
   }
   to {
     transform: translateY(0);
-    opacity: 1;
   }
 }
 @media (max-width: 1023.98px) {
@@ -298,11 +296,18 @@ a.rounded-full:active {
 @media (min-width: 1024px) {
   [data-site-header][data-glass="true"] {
     position: fixed;
-    background-color: rgb(var(--color-bg) / 0.72);
-    backdrop-filter: blur(14px) saturate(1.35);
-    -webkit-backdrop-filter: blur(14px) saturate(1.35);
+    background-color: rgb(var(--color-bg) / 0.86);
+    -webkit-backdrop-filter: blur(24px) saturate(1.6);
+    backdrop-filter: blur(24px) saturate(1.6);
     border-bottom: 1px solid rgb(var(--box-border));
-    box-shadow: 0 12px 32px rgb(3 7 18 / 0.07);
+    box-shadow: 0 12px 32px rgb(3 7 18 / 0.08);
+  }
+  /* Navegadores sin backdrop-filter: fondo casi sólido para que el
+     contenido de atrás nunca se lea a través del navbar. */
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    [data-site-header][data-glass="true"] {
+      background-color: rgb(var(--color-bg) / 0.97);
+    }
   }
 }
 
