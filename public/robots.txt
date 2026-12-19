@@ -1,4 +1,4 @@
-# robots.txt — Cuadre | Sistema Contable VE
+# robots.txt — Cuadre Sistema Contable para Venezuela
 # Permite la indexación de todo el sitio por Google, Bing y otros buscadores.
 
 User-agent: *
