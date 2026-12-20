@@ -9,6 +9,8 @@ export interface Props {
   description?: string;
   /** Ruta canónica de la página, ej: "/faq" (vacío = home) */
   canonicalPath?: string;
+  /** Imagen específica para Open Graph/Twitter de la página */
+  ogImagePath?: string;
   /** Bloques JSON-LD adicionales (objetos JS) */
   jsonLd?: object[];
   noindex?: boolean;
@@ -21,6 +23,7 @@ const {
   title,
   description = SITE.tagline,
   canonicalPath,
+  ogImagePath,
   jsonLd = [],
   noindex = false,
   metricFont = false,
@@ -29,10 +32,10 @@ const {
 const canonical = canonicalPath === undefined
   ? SITE.url + "/"
   : pageUrl(canonicalPath);
-const ogImage = SITE.ogImage ? SITE.url + SITE.ogImage : "";
-const browserTitle = title.includes("Cuadre Sistema Contable")
+const ogImage = (ogImagePath ?? SITE.ogImage) ? SITE.url + (ogImagePath ?? SITE.ogImage) : "";
+const browserTitle = title.includes("Cuadre")
   ? title
-  : `${title} | Cuadre Sistema Contable`;
+  : `${title} | Cuadre`;
 const siteJsonLd = [
   {
     "@context": "https://schema.org",

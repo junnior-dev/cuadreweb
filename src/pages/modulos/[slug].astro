@@ -65,7 +65,13 @@ const waMsg = waLink(
 );
 ---
 
-<Layout title={page.title} description={description} canonicalPath={path} jsonLd={[crumbsJsonLd, faqJsonLd]}>
+<Layout
+  title={page.title}
+  description={description}
+  canonicalPath={path}
+  ogImagePath={captura?.image}
+  jsonLd={[crumbsJsonLd, faqJsonLd]}
+>
   <PageHero h1={h1} subtitle={intro[0]} breadcrumbs={breadcrumbs} />
 
   <main id="contenido" class="flex flex-col gap-y-20 overflow-hidden md:gap-y-32">

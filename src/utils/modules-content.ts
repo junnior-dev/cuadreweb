@@ -86,7 +86,7 @@ export const modulePages: Record<string, ModulePageData> = {
     title: "Contabilidad General VEN-NIF en la Nube | Módulos de Cuadre",
     h1: "Contabilidad General bajo normas VEN-NIF PYME",
     description:
-      "Plan de cuentas VEN-NIF PYME automático, asientos con partida doble validada, períodos con cierre e importación masiva desde Excel. Contabilidad en la nube para Venezuela.",
+      "Plan de cuentas VEN-NIF PYME, asientos con partida doble, cierre de períodos e importación masiva desde Excel. Contabilidad en la nube para Venezuela.",
     icon: ICONS.contabilidad,
     intro: [
       "La base de todo despacho contable es un libro mayor confiable. El módulo de Contabilidad General de Cuadre arranca con un plan de cuentas VEN-NIF PYME de más de 90 cuentas que se genera automáticamente al crear cada empresa, con validación de RIF ante el SENIAT y estructura pensada para el catálogo venezolano.",
@@ -162,7 +162,7 @@ export const modulePages: Record<string, ModulePageData> = {
   "facturacion-pagos": {
     path: "/modulos/facturacion-pagos",
     group: "Contabilidad y operación",
-    title: "Facturación y Pagos con Tasa BCV Automática | Módulos de Cuadre",
+    title: "Facturación y Pagos con Tasa BCV | Cuadre",
     h1: "Facturación y pagos con tasa BCV automática",
     description:
       "Factura en Bs., USD y EUR con tasa BCV automática, Carga Rápida Modo Despacho, validación de RIF SENIAT, IGTF 3% y control de cobranzas para tu despacho.",
@@ -316,7 +316,7 @@ export const modulePages: Record<string, ModulePageData> = {
   "ajuste-inflacion": {
     path: "/modulos/ajuste-inflacion",
     group: "Contabilidad y operación",
-    title: "Ajuste por Inflación NIC 29 y Depreciación de Activos | Cuadre",
+    title: "Ajuste por Inflación NIC 29 y Activos | Cuadre",
     h1: "Ajuste por inflación NIC 29 y depreciación de activos fijos",
     description:
       "Cálculo y registro del ajuste por inflación NIC 29 con soporte en PDF, depreciación mensual de activos fijos con su asiento automático y reverso controlado.",
@@ -552,7 +552,7 @@ export const modulePages: Record<string, ModulePageData> = {
   retenciones: {
     path: "/modulos/retenciones",
     group: "Tributación SENIAT",
-    title: "Retenciones de IVA e ISLR: TXT 13 Columnas y XML ARC | Cuadre",
+    title: "Retenciones IVA e ISLR: TXT y XML | Cuadre",
     h1: "Retenciones de IVA e ISLR en los formatos oficiales",
     description:
       "Retenciones de IVA en TXT de 13 columnas con comprobante PDF y retenciones de ISLR según Decreto 1.808 con XML oficial y Planilla ARC individual y consolidada.",
@@ -627,10 +627,10 @@ export const modulePages: Record<string, ModulePageData> = {
   "declaracion-islr": {
     path: "/modulos/declaracion-islr",
     group: "Tributación SENIAT",
-    title: "Declaración de ISLR con Papeles de Trabajo DPJ 99026 | Cuadre",
+    title: "Declaración de ISLR: Definitiva y Estimada | Cuadre",
     h1: "Declaración de ISLR definitiva y estimada con papeles de trabajo",
     description:
-      "ISLR definitiva y estimada con importación desde tu contabilidad, rubros, desgravámenes, anticipos, provisión mensual y papeles de trabajo DPJ 99026 en Excel y PDF.",
+      "ISLR definitiva y estimada desde tu contabilidad, con rubros, desgravámenes, anticipos, provisión mensual y papeles de trabajo DPJ 99026.",
     icon: ICONS.calculadora,
     intro: [
       "La declaración anual de ISLR es la más técnica del año: enriquecimiento neto global, rubros, desgravámenes, anticipos y provisiones. Cuadre estructura todo el ejercicio dentro del sistema: creas el ejercicio fiscal, importas los datos desde tu propia contabilidad o cargas los rubros manualmente, agregas los desgravámenes y los pagos anticipados, y determinas la declaración definitiva o estimada.",
@@ -702,10 +702,10 @@ export const modulePages: Record<string, ModulePageData> = {
   igtf: {
     path: "/modulos/igtf",
     group: "Tributación SENIAT",
-    title: "Declaración de IGTF 3% sobre Pagos en Divisas | Cuadre",
+    title: "IGTF 3% sobre Pagos en Divisas | Cuadre",
     h1: "IGTF del 3% calculado y declarado desde el sistema",
     description:
-      "Cálculo del IGTF 3% sobre pagos en divisas, separado entre percibido y soportado, por documento y por período, con determinación, presentación y planilla PDF.",
+      "Cálculo del IGTF 3% sobre pagos en divisas, separado entre percibido y soportado, con determinación por período y planilla PDF.",
     icon: ICONS.banco,
     intro: [
       "El Impuesto a las Grandes Transacciones Financieras llegó para quedarse en la práctica contable venezolana, y su cálculo por documento es fácil de olvidar. Cuadre registra el IGTF por documento cuando el pago se hace en divisas, lo separa entre IGTF percibido (tu cliente lo cobra) e IGTF soportado (tu cliente lo paga), y acumula el período automáticamente.",
@@ -777,7 +777,7 @@ export const modulePages: Record<string, ModulePageData> = {
   "impuestos-municipales": {
     path: "/modulos/impuestos-municipales",
     group: "Tributación SENIAT",
-    title: "Impuestos Municipales e ISAE por Municipio | Módulos de Cuadre",
+    title: "Impuestos Municipales e ISAE | Cuadre",
     h1: "Impuestos municipales e ISAE determinados por municipio",
     description:
       "Determinación del ISAE e impuestos municipales por alicuota del municipio, con presentación, pago, planilla PDF y control del expediente por RIF.",
@@ -855,7 +855,7 @@ export const modulePages: Record<string, ModulePageData> = {
   nomina: {
     path: "/modulos/nomina",
     group: "Nómina",
-    title: "Sistema de Nómina para Venezuela: LOTTT, IVSS, FAOV e INCES | Cuadre",
+    title: "Nómina Venezolana: Ley, Recibos y TXT | Cuadre",
     h1: "Nómina venezolana calculada según la ley vigente",
     description:
       "Nómina con IVSS, FAOV, INCES, LOPCYMAT y LPPSS según la ley, prestaciones LOTTT art. 142, liquidaciones y TXT bancario. Nómina en la nube para Venezuela.",
@@ -1019,7 +1019,7 @@ export const modulePages: Record<string, ModulePageData> = {
     title: "Estados Financieros VEN-NIF con NIC 21 y NIC 29 | Cuadre",
     h1: "Estados financieros completos en PDF, listos para presentar",
     description:
-      "Estado de Situación Financiera, Resultados, Cambios en el Patrimonio y Flujos de Efectivo con tratamiento NIC 21 y NIC 29, emitidos en PDF desde tu contabilidad.",
+      "Situación Financiera, Resultados, Cambios en Patrimonio y Flujos de Efectivo con NIC 21 y NIC 29, emitidos en PDF.",
     icon: ICONS.estados,
     intro: [
       "El paquete de estados financieros es la cara visible de tu trabajo como contador: es lo que el cliente muestra al banco, al socio o al auditor. Cuadre emite los cuatro estados —Situación Financiera, Resultados, Cambios en el Patrimonio y Flujos de Efectivo— directamente desde la contabilidad del período, en PDF con formato profesional.",
