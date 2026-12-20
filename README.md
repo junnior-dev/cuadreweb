@@ -74,7 +74,7 @@ Los lugares donde hay espacios en blanco para tus capturas:
 | Inicio (por qué Cuadre) | Módulo de declaraciones SENIAT |
 | Cada página de módulo | Captura del propio módulo |
 
-Las miniaturas de los videos de TikTok también están en blanco (ver abajo).
+Las miniaturas de los videos de TikTok se cargan automáticamente (ver abajo).
 
 ---
 
@@ -90,9 +90,11 @@ export const tiktokVideos = [
 ];
 ```
 
-El sitio convierte cada enlace en el **reproductor oficial de TikTok**
-automáticamente. Mientras la URL esté vacía, se muestra la tarjeta en blanco
-con enlace al perfil.
+El sitio convierte cada enlace en una **tarjeta con miniatura y botón de
+play**; al hacer clic, el reproductor oficial de TikTok se abre en una
+ventana modal (el script de TikTok se carga bajo demanda, sin ralentizar la
+página). Solo se publican los videos que tengan URL completa; los que no la
+tengan se omiten de la lista.
 
 ---
 
@@ -103,7 +105,7 @@ preguntas frecuentes, precios, pasos, lista de características y navegación.
 Los textos legales están en `src/pages/terminos.astro` y
 `src/pages/privacidad.astro` (revísalos y ajústalos a tu operativa real).
 
-Los precios publicados ($375 de activación, $75/mes, $750/año) provienen de
+Los precios publicados ($150 de activación, $75/mes, $750/año) provienen de
 tu propuesta comercial incluida en el repositorio del sistema. Si cambian,
 edítalos en `src/utils/data.ts` (sección `pricing`).
 
