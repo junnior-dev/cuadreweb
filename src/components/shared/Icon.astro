@@ -1,0 +1,30 @@
+---
+import { Icon as IconifyIcon } from "astro-icon/components";
+
+export interface Props {
+  name: string;
+  size?: number | string;
+  class?: string;
+  title?: string;
+  "aria-hidden"?: "true" | "false";
+  [key: string]: unknown;
+}
+
+const {
+  name,
+  size = 20,
+  class: className,
+  title,
+  "aria-hidden": ariaHidden = title ? "false" : "true",
+  ...rest
+} = Astro.props;
+---
+
+<IconifyIcon
+  name={name}
+  size={size}
+  class={className}
+  title={title}
+  aria-hidden={ariaHidden}
+  {...rest}
+/>

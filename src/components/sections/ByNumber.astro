@@ -1,6 +1,7 @@
 ---
 import Container from "../shared/Container.astro";
 import { stats } from "../../utils/data";
+import Icon from "../shared/Icon.astro";
 ---
 
 <section class="relative mt-12 md:mt-16">
@@ -11,11 +12,9 @@ import { stats } from "../../utils/data";
     >
       {stats.map((stat) => (
         <div class="text-center">
-          <span
-            class="mx-auto mb-3 flex h-11 w-11 items-center justify-center rounded-xl bg-gray-300 text-primary dark:bg-gray-950"
-            set:html={stat.icon}
-            aria-hidden="true"
-          />
+          <span class="mx-auto mb-3 flex h-11 w-11 items-center justify-center rounded-xl bg-gray-300 text-primary dark:bg-gray-950" aria-hidden="true">
+            <Icon name={stat.icon} size={24} />
+          </span>
           <!-- Métricas en Space Grotesk: trazos geométricos + cifras
                tabulares (tnum), el aire de terminal financiera. -->
           <h2 class="font-metric text-xl font-bold tabular-nums tracking-tight text-heading-1 sm:text-2xl md:text-4xl" data-counter>

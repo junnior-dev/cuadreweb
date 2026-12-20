@@ -7,7 +7,7 @@ import Paragraph from "../components/shared/Paragraph.astro";
 import Info from "../components/cards/Info.astro";
 import { SITE, waLink } from "../utils/site";
 import { pageUrl } from "../utils/site";
-import { UI_ICONS } from "../utils/icons";
+import Icon from "../components/shared/Icon.astro";
 
 const breadcrumbs = [
   { text: "Inicio", href: "/" },
@@ -89,7 +89,7 @@ const crumbsJsonLd = {
             rel="noopener"
             class="flex items-center justify-center gap-2 rounded-full border border-box-border bg-box-bg px-6 py-3 font-medium text-heading-2 outline-none duration-300 ease-out hover:border-primary hover:text-primary"
           >
-            <Fragment set:html={UI_ICONS.tiktok} />
+            <Icon name="simple-icons:tiktok" size={20} />
             Ver TikTok {SITE.tiktokHandle}
           </a>
           <a
@@ -98,7 +98,7 @@ const crumbsJsonLd = {
             rel="noopener"
             class="flex items-center justify-center gap-2 rounded-full border border-transparent bg-primary px-6 py-3 text-white outline-none duration-300 ease-out hover:border-[#172554]"
           >
-            <Fragment set:html={UI_ICONS.play} />
+            <Icon name="lucide:circle-play" size={20} />
             Explorar el demo en vivo
           </a>
         </div>

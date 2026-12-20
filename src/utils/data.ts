@@ -17,22 +17,22 @@ export const stats = [
   {
     value: "20+",
     label: "Herramientas contables y tributarias",
-    icon: `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12a7.5 7.5 0 0015 0m-15 0a7.5 7.5 0 1115 0m-15 0H3m16.5 0H21M12 4.5v-3M12 19.5v3M4.5 12H3m18 0h-1.5" /></svg>`,
+    icon: "lucide:badge-check",
   },
   {
     value: "100%",
     label: "En la nube, acceso 24/7 desde el navegador",
-    icon: `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15a4.5 4.5 0 004.5 4.5H18a3.75 3.75 0 001.332-7.257 3 3 0 00-3.758-3.848 5.25 5.25 0 00-10.233 2.33A4.502 4.502 0 002.25 15z" /></svg>`,
+    icon: "lucide:cloud",
   },
   {
     value: "3",
     label: "Monedas: bolívares, USD y EUR a tasa BCV",
-    icon: `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v12m-3-2.818l.879.659c1.171.879 3.07.879 4.242 0 1.172-.879 1.172-2.303 0-3.182C13.536 12.219 12.768 12 12 12c-.725 0-1.45-.22-2.003-.659-1.106-.879-1.106-2.303 0-3.182s2.9-.879 4.006 0l.415.33M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>`,
+    icon: "lucide:circle-dollar-sign",
   },
   {
     value: "0",
     label: "Instalaciones, servidores o licencias por PC",
-    icon: `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6"><path stroke-linecap="round" stroke-linejoin="round" d="M5.25 14.25h13.5m-13.5 0a3 3 0 01-3-3m3 3a3 3 0 100 6h13.5a3 3 0 100-6m-16.5-3a3 3 0 01.9-2.7L5.737 5.1a3.375 3.375 0 012.7-1.35h7.126c1.062 0 2.062.5 2.7 1.35l2.587 3.45a4.5 4.5 0 01.9 2.7m0 0a3 3 0 01-3 3m0 3h.008v.008h-.008v-.008zm0-6h.008v.008h-.008v-.008zm-3 6h.008v.008h-.008v-.008zm0-6h.008v.008h-.008v-.008z" /></svg>`,
+    icon: "lucide:laptop-minimal",
   },
 ];
 
@@ -109,32 +109,32 @@ export const benefits = [
   {
     title: "Deja de pelear con Excel",
     text: "Contabilidad, facturación, nómina y declaraciones viven en un solo sistema con una sola base de datos. Lo que registras una vez, cuadra en todo el sistema.",
-    icon: `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 6a7.5 7.5 0 107.5 7.5h-7.5V6z" /><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 10.5H21A7.5 7.5 0 0013.5 3v7.5z" /></svg>`,
+    icon: "lucide:chart-pie",
   },
   {
     title: "Declara en minutos, no en días",
     text: "Forma 30 determinada, TXT de retenciones de IVA, XML + Planilla ARC del ISLR y planillas en PDF: los formatos oficiales del SENIAT listos para cargar al portal.",
-    icon: `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" /></svg>`,
+    icon: "lucide:calendar-check",
   },
   {
     title: "Nómina calculada según la ley",
     text: "IVSS, paro forzoso, FAOV, INCES, LOPCYMAT y LPPSS con sus topes legales, la garantía de prestaciones según la LOTTT art. 142, vacaciones, bono de fin de año, utilidades, retención de ISLR a empleados (Decreto 1.808) y liquidaciones, con asientos contables automáticos.",
-    icon: `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6"><path stroke-linecap="round" stroke-linejoin="round" d="M10.125 2.25h-4.5c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c-.504 0-1.125-.504-1.125-1.125v-9M10.125 2.25h.375a9 9 0 019 9v.375M10.125 2.25A3.375 3.375 0 0113.5 5.625v1.5c0 1.06.86 1.922 1.922 1.922h1.5A3.375 3.375 0 0120.298 10.5" /><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v3m6-3v3m-3-5.25v9.75" /></svg>`,
+    icon: "lucide:wallet-cards",
   },
   {
     title: "Todos tus clientes en una cuenta",
     text: "Empresas y usuarios ilimitados sin recargos: mientras otros cobran por cada RIF, tu cartera completa trabaja con la misma mensualidad.",
-    icon: `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 21h19.5m-18-18v18m10.5-18v18m6-13.5V21M6.75 6.75h.75m-.75 3h.75m-.75 3h.75m3-6h.75m-.75 3h.75m-.75 3h.75M6.75 21v-3.375c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125 1.125 1.125 1.125V21" /></svg>`,
+    icon: "lucide:building-2",
   },
   {
     title: "Tasa BCV automática todo el día",
     text: "La tasa oficial se sincroniza y se aplica en facturas, asientos, nómina y libros, con historial documentado en PDF. Nunca más la buscas en el portal del BCV.",
-    icon: `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v12m-3-2.818l.879.659c1.171.879 3.07.879 4.242 0 1.172-.879 1.172-2.303 0-3.182C13.536 12.219 12.768 12 12 12c-.725 0-1.45-.22-2.003-.659-1.106-.879-1.106-2.303 0-3.182s2.9-.879 4.006 0l.415.33M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>`,
+    icon: "lucide:circle-dollar-sign",
   },
   {
     title: "Tu información siempre segura",
     text: "Respaldos automáticos diarios, conexión SSL y bitácora de auditoría: si la PC se daña, entras desde cualquier navegador y sigues donde quedaste.",
-    icon: `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" /></svg>`,
+    icon: "lucide:shield-check",
   },
 ];
 

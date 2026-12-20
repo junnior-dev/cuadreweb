@@ -2,8 +2,8 @@
 import "../styles/global.css";
 import Layout from "../layouts/Layout.astro";
 import Container from "../components/shared/Container.astro";
+import Icon from "../components/shared/Icon.astro";
 import { SITE, waLink } from "../utils/site";
-import { UI_ICONS } from "../utils/icons";
 ---
 
 <Layout
@@ -27,7 +27,7 @@ import { UI_ICONS } from "../utils/icons";
           href="/"
           class="flex items-center justify-center gap-2 rounded-full border border-transparent bg-primary px-6 py-3 text-white outline-none duration-300 ease-out hover:border-[#172554]"
         >
-          <Fragment set:html={UI_ICONS.home} />
+          <Icon name="lucide:house" size={20} />
           Volver al inicio
         </a>
         <a
@@ -36,7 +36,7 @@ import { UI_ICONS } from "../utils/icons";
           rel="noopener"
           class="flex items-center justify-center gap-2 rounded-full border border-box-border bg-box-bg px-6 py-3 font-medium text-heading-2 outline-none duration-300 ease-out hover:border-primary hover:text-primary"
         >
-          <Fragment set:html={UI_ICONS.whatsapp} />
+          <Icon name="simple-icons:whatsapp" size={20} />
           Escríbenos por WhatsApp
         </a>
       </div>

@@ -2,7 +2,7 @@
 import Container from "../shared/Container.astro";
 import Paragraph from "../shared/Paragraph.astro";
 import { SITE, waLink } from "../../utils/site";
-import { UI_ICONS } from "../../utils/icons";
+import Icon from "../shared/Icon.astro";
 ---
 
 <section id="cta" class="pb-20">
@@ -30,7 +30,7 @@ import { UI_ICONS } from "../../utils/icons";
             rel="noopener"
             class="flex items-center justify-center gap-2 rounded-full border border-transparent bg-primary px-6 py-3.5 text-lg font-bold text-white outline-none duration-300 ease-out hover:border-[#172554]"
           >
-            <Fragment set:html={UI_ICONS.play} />
+            <Icon name="lucide:circle-play" size={20} />
             <span class="relative z-5">Probar el demo gratis</span>
           </a>
           <a
@@ -39,7 +39,7 @@ import { UI_ICONS } from "../../utils/icons";
             rel="noopener"
             class="flex items-center justify-center gap-2 rounded-full border border-box-border bg-box-bg px-6 py-3.5 text-lg font-bold text-heading-2 outline-none duration-300 ease-out hover:border-primary hover:text-primary"
           >
-            <Fragment set:html={UI_ICONS.whatsapp} />
+            <Icon name="simple-icons:whatsapp" size={20} />
             Escríbenos por WhatsApp
           </a>
         </div>

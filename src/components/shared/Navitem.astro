@@ -1,5 +1,5 @@
 ---
-import { NAV_ICONS, UI_ICONS, type NavIcon } from "../../utils/icons";
+import Icon from "./Icon.astro";
 
 export interface Props {
   href: string;
@@ -7,7 +7,7 @@ export interface Props {
   /** Descripción corta que acompaña al ítem en el overlay (móvil/tablet) */
   desc?: string;
   /** Icono coherente con la sección de destino */
-  icon?: NavIcon;
+  icon?: "home" | "grid" | "tag" | "play" | "chat" | "mail";
   /** Índice para la animación escalonada de entrada del menú */
   index?: number;
 }
@@ -54,7 +54,7 @@ const activeTextLg = isActive ? "font-bold text-primary" : "font-medium text-hea
         tileClass,
       ]}
     >
-      <Fragment set:html={NAV_ICONS[icon]} />
+      <Icon name={`lucide:${icon === "home" ? "house" : icon === "grid" ? "layout-grid" : icon === "tag" ? "tag" : icon === "play" ? "circle-play" : icon === "chat" ? "message-circle" : "mail"}`} size={20} />
     </span>
 
     <!-- Texto del ítem: título + descripción en el overlay, solo título en escritorio -->
@@ -78,7 +78,7 @@ const activeTextLg = isActive ? "font-bold text-primary" : "font-medium text-hea
 
     <!-- Chevron solo en el overlay: invita a explorar -->
     <span class="ml-auto shrink-0 text-heading-3 opacity-60 transition-transform duration-300 ease-out group-hover:translate-x-1 group-hover:text-primary lg:hidden">
-      <Fragment set:html={UI_ICONS.chevronRight} />
+      <Icon name="lucide:chevron-right" size={16} />
     </span>
   </a>
 </li>

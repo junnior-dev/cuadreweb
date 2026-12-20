@@ -4,7 +4,7 @@ import Paragraph from "../shared/Paragraph.astro";
 import Title from "../shared/Title.astro";
 import { pricing } from "../../utils/data";
 import { waLink } from "../../utils/site";
-import { UI_ICONS } from "../../utils/icons";
+import Icon from "../shared/Icon.astro";
 
 const monthlyMsg =
   "Hola, me interesa el Plan Nube Cuadre con pago mensual (día 1: $225 = $150 de activación + $75 del primer mes). ¿Cómo hacemos la activación?";
@@ -41,7 +41,7 @@ const annualMsg =
         <ul class="mt-6 space-y-3 font-medium text-heading-3">
           {pricing.included.map((item) => (
             <li class="flex items-start gap-3">
-              <span class="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-box-bg text-primary" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="h-4 w-4"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg></span>
+              <span class="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-box-bg text-primary" aria-hidden="true"><Icon name="lucide:circle-check" size={16} /></span>
               {item}
             </li>
           ))}
@@ -52,7 +52,7 @@ const annualMsg =
           rel="noopener"
           class="mt-8 flex items-center justify-center gap-2 rounded-full border border-box-border bg-body px-6 py-3 font-bold text-primary outline-none duration-300 ease-out hover:border-primary"
         >
-          <Fragment set:html={UI_ICONS.whatsapp} />
+          <Icon name="simple-icons:whatsapp" size={20} />
           Consultar plan mensual
         </a>
       </div>
@@ -79,7 +79,7 @@ const annualMsg =
         <ul class="mt-6 space-y-3 font-medium text-blue-50">
           {pricing.included.map((item) => (
             <li class="flex items-start gap-3">
-              <span class="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-white/15 text-white" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="h-4 w-4"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg></span>
+              <span class="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-white/15 text-white" aria-hidden="true"><Icon name="lucide:circle-check" size={16} /></span>
               {item}
             </li>
           ))}
@@ -90,7 +90,7 @@ const annualMsg =
           rel="noopener"
           class="mt-8 flex items-center justify-center gap-2 rounded-full border-2 border-white bg-transparent px-6 py-3 font-bold text-white outline-none duration-300 ease-out hover:bg-white/10"
         >
-          <Fragment set:html={UI_ICONS.whatsapp} />
+          <Icon name="simple-icons:whatsapp" size={20} />
           Consultar plan anual
         </a>
       </div>
