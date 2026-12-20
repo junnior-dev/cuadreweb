@@ -305,3 +305,8 @@ public/
 
 Plantilla base AgenceX (LICENCE.md incluido). Contenido y adaptación:
 Cuadre — Sistema Contable VE.
+
+
+## Blog
+
+Los artículos viven en `src/utils/blog.ts` (arreglo `posts`). Para publicar uno nuevo: agrega el objeto y su URL `/blog/<slug>/` en `public/sitemap.xml`. Las páginas `/blog/` y `/blog/<slug>/` se generan solas. Evita citar alícuotas, fechas o montos tributarios en los artículos: la normativa cambia y quedarían desactualizados.
