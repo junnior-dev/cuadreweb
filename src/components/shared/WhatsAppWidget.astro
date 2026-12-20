@@ -1,15 +1,15 @@
 ---
 import { SITE } from "../../utils/site";
 
-// Temas de las opciones rápidas (deben coincidir con las claves de ANSWERS
-// en el <script> de abajo para que el asistente responda con contexto).
+// Opciones rápidas (etiqueta visible + intención del asistente). Deben
+// coincidir con los id de INTENTS en el script de abajo.
 const quickOptions = [
-  "Planes y precios",
-  "Dudas sobre SENIAT y Nómina",
-  "Cómo probar el demo gratis",
-  "Migrar de Excel a Cuadre",
-  "Facturación y tasa BCV",
-  "Hablar con un asesor",
+  { label: "Planes y precios", intent: "precios" },
+  { label: "Dudas sobre SENIAT y Nómina", intent: "seniat-nomina" },
+  { label: "Cómo probar el demo gratis", intent: "demo" },
+  { label: "Migrar de Excel a Cuadre", intent: "migrar" },
+  { label: "Facturación y tasa BCV", intent: "facturacion-bcv" },
+  { label: "Hablar con un asesor", intent: "contacto" },
 ] as const;
 
 const chipClass =
@@ -82,8 +82,9 @@ const chipClass =
     >
       <!-- Mensaje de bienvenida -->
       <div class="max-w-[88%] self-start rounded-2xl rounded-bl-md border border-box-border bg-white px-3.5 py-2.5 text-[13px] leading-relaxed text-heading-2 shadow-sm dark:border-white/10 dark:bg-white/10 dark:text-gray-100">
-        ¡Hola! Soy el asistente de Cuadre. ¿En qué te podemos ayudar hoy?
-        Elige una opción o escribe tu consulta:
+        ¡Hola! Soy el asistente de Cuadre. Pregúntame lo que necesites sobre el
+        sistema: precios, módulos, SENIAT, nómina, demo o migración desde Excel.
+        También puedes elegir un tema abajo.
       </div>
 
       <!-- Indicador "escribiendo…" -->
@@ -110,8 +111,8 @@ const chipClass =
       class="flex gap-2 overflow-x-auto border-t border-box-border bg-white px-3 py-2.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden dark:border-white/10 dark:bg-white/[0.04]"
     >
       {quickOptions.map((option) => (
-        <button type="button" data-wa-option={option} class={chipClass}>
-          {option}
+        <button type="button" data-wa-option={option.label} data-wa-intent={option.intent} class={chipClass}>
+          {option.label}
         </button>
       ))}
     </div>
@@ -229,43 +230,427 @@ const chipClass =
 <script>
   // ═══════════════════════════════════════════════════════════════════
   // ASISTENTE DE CHAT → WHATSAPP
+  // · Responde consultas libres con una base de conocimiento del sitio
+  //   (precios, módulos, SENIAT, nómina, demo, migración, contacto…).
+  // · Cuando el visitante quiere dar el paso, abre WhatsApp con el
+  //   contexto completo: página actual, tema, consulta y preguntas previas.
   // WHATSAPP_NUMBER: formato internacional (país + móvil sin el 0 inicial).
-  // Ejemplo Venezuela: 58 + 4247253544 = "584247253544" (wa.me NO acepta
-  // "580424..."). Debe coincidir con SITE.whatsappNumber en src/utils/site.ts.
+  // Debe coincidir con SITE.whatsappNumber en src/utils/site.ts.
   // ═══════════════════════════════════════════════════════════════════
   const WHATSAPP_NUMBER = "584247253544";
+  const DEMO_URL = "https://cuadre-x1du.onrender.com";
 
-  // Prefijo y textos estructurados que recibe el asesor:
-  const MSG_PREFIX = "Hola, vengo de la web de Cuadre.";
+  const link = (href: string, text: string, external = false) =>
+    `<a href="${href}"${external ? ' target="_blank" rel="noopener noreferrer"' : ""} class="font-semibold text-primary underline decoration-primary/30 underline-offset-2 transition-colors hover:decoration-primary dark:text-blue-400">${text}</a>`;
 
-  // Respuestas contextuales por opción rápida (claves = data-wa-option).
-  const ANSWERS: Record<string, string> = {
-    "Planes y precios":
-      "Tenemos un plan único todo incluido: <strong>$75 al mes</strong> (pago mensual, día 1: $225 = activación $150 + primer mes) o <strong>$750 al año</strong> (un solo pago al año: en vez de la activación más $75 cada mes, te ahorras 2 meses). Empresas y usuarios ilimitados, sin licencias por PC. ¿Te comparto el detalle por WhatsApp?",
-    "Dudas sobre SENIAT y Nómina":
-      "Cuadre prepara tus declaraciones de IVA (Forma 30), ISLR, IGTF y retenciones con los formatos del SENIAT, y gestiona la nómina según la legislación venezolana vigente. Cuéntame tu caso y lo revisamos juntos.",
-    "Cómo probar el demo gratis":
-      "Puedes probar el sistema completo con el demo: sin tarjeta y con activación el mismo día. ¿Te lo habilito ahora mismo por WhatsApp?",
-    "Migrar de Excel a Cuadre":
-      "Perfecto: importas tus datos desde Excel con carga guiada y el plan de cuentas VEN-NIF PYME se genera automáticamente al crear cada empresa. ¿Agendamos tu migración?",
-    "Facturación y tasa BCV":
-      "La facturación aplica la tasa BCV del día en automático y trabaja en Bs, USD y EUR con su diferencia en cambio. ¿Quieres verla en vivo con tus propios datos?",
-    "Hablar con un asesor":
-      "Claro, te conecto con un asesor del equipo Cuadre. Te atiende en segundos por WhatsApp.",
+  type Intent = {
+    id: string;
+    topic: string;
+    /** Palabras clave normalizadas (minúsculas y sin acentos). Las frases
+        con espacio puntúan más alto. */
+    keywords: string[];
+    answer: string;
+    /** Solo se usa desde los botones de opciones rápidas. */
+    quickOnly?: boolean;
   };
-  const DEFAULT_ANSWER =
-    "¡Perfecto! Un asesor de Cuadre te responde en segundos por WhatsApp.";
-  const SENT_FALLBACK =
-    "Listo. Abrí WhatsApp con tu consulta lista para enviar. Si no se abrió automáticamente, usa este botón:";
+
+  const INTENTS: Intent[] = [
+    {
+      id: "precios",
+      topic: "Planes y precios",
+      keywords: [
+        "precio", "precios", "costo", "costos", "coste", "cuesta", "cuestan",
+        "cuanto cuesta", "cuanto vale", "cuanto sale", "tarifa", "tarifas",
+        "plan", "planes", "plan nube", "mensualidad", "mensual", "anual",
+        "activacion", "suscripcion", "membresia", "presupuesto", "cotizacion",
+        "pago inicial", "cuanto es", "que precio",
+      ],
+      answer: `Tenemos un plan único todo incluido: <strong>$75/mes</strong> o <strong>$750/año</strong>. En el pago mensual, el día 1 cancelas <strong>$225</strong> (activación con parametrización y capacitación $150 + primer mes $75) y luego $75 cada mes. El anual de $750 te ahorra 2 meses. Incluye empresas y usuarios ilimitados, nube 24/7, respaldos diarios, actualizaciones SENIAT y soporte. Se factura en bolívares a la tasa BCV del día. ${link("/precios/", "Ver precios en detalle")}`,
+    },
+    {
+      id: "demo",
+      topic: "Demo en vivo",
+      keywords: [
+        "demo", "prueba", "probar", "probarlo", "gratis", "gratuita", "gratuito",
+        "test", "ensayo", "sin pagar", "antes de pagar", "probarlo gratis",
+        "probar el demo", "demo gratis", "demo en vivo", "como probar",
+        "ver el sistema", "conocer el sistema",
+      ],
+      answer: `Puedes probar el sistema completo en el <strong>demo en vivo</strong>: sin tarjeta, sin registro y sin instalar nada. Los datos que cargues son de prueba. ${link(DEMO_URL, "Abrir el demo en vivo →", true)}`,
+    },
+    {
+      id: "empezar",
+      topic: "Cómo empezar",
+      keywords: [
+        "empezar", "empiezo", "comenzar", "comienzo", "activar", "contratar",
+        "abrir cuenta", "crear cuenta", "registrarme", "registro", "adquirir",
+        "como empiezo", "como empezar", "como activo", "como funciona",
+        "como hago para tenerlo", "quiero el sistema",
+      ],
+      answer: `Es muy simple: 1) prueba el ${link(DEMO_URL, "demo en vivo", true)}; 2) escríbenos por WhatsApp y el mismo día validado el pago abrimos tu cuenta definitiva con tu empresa configurada; 3) agendamos la capacitación inicial para tu equipo y quedas operando.`,
+    },
+    {
+      id: "modulos",
+      topic: "Módulos del sistema",
+      keywords: [
+        "modulo", "modulos", "incluye", "incluido", "incluidos", "herramienta",
+        "herramientas", "funcion", "funciones", "caracteristica", "caracteristicas",
+        "que trae", "que incluye", "que modulos", "que hace el sistema",
+        "que puedo hacer", "areas", "todo lo que necesitas",
+      ],
+      answer: `Cuadre reúne 14 módulos en una sola base de datos: Contabilidad General, Facturación y Pagos, IVA Forma 30, Retenciones, Declaración de ISLR, IGTF 3%, Impuestos Municipales, Nómina, Libros y Reportes, Estados Financieros, Tasas BCV y Multimoneda, Ajuste por Inflación NIC 29 y Nube y Seguridad. Lo que registras una vez cuadra en todo el sistema. ${link("/modulos/", "Ver los 14 módulos")}`,
+    },
+    {
+      id: "contabilidad",
+      topic: "Contabilidad General",
+      keywords: [
+        "contabilidad", "contable", "asiento", "asientos", "ven-nif", "ven nif",
+        "plan de cuentas", "partida doble", "periodo contable", "cierre contable",
+        "reverso", "reversos", "contra-asiento", "mayor analitico",
+      ],
+      answer: `Incluye plan de cuentas VEN-NIF PYME automático, asientos con partida doble validada, períodos contables, reversos en 1 clic con contra-asiento, importación masiva desde Excel con auditoría previa y ajuste por inflación NIC 29. ${link("/modulos/contabilidad-general/", "Ver Contabilidad General")}`,
+    },
+    {
+      id: "facturacion",
+      topic: "Facturación y Pagos",
+      keywords: [
+        "facturacion", "facturar", "factura", "facturas", "carga rapida",
+        "modo despacho", "cobranza", "cobranzas", "nota de credito",
+        "nota de debito", "comprobante", "comprobantes", "control de cobros",
+      ],
+      answer: `Factura en bolívares, USD y EUR con la <strong>tasa BCV del día</strong> automática, Carga Rápida Modo Despacho, validación de RIF ante el SENIAT, IGTF 3%, control de cobranzas y libros de ventas al día. ${link("/modulos/facturacion-pagos/", "Ver Facturación y Pagos")}`,
+    },
+    {
+      id: "iva",
+      topic: "Declaración de IVA (Forma 30)",
+      keywords: [
+        "iva", "forma 30", "forma30", "declaracion de iva", "declarar iva",
+        "impuesto al valor agregado", "credito fiscal", "debito fiscal",
+      ],
+      answer: `La <strong>declaración de IVA (Forma 30)</strong> se determina automáticamente a partir de tus facturas de venta y compra, con los formatos del SENIAT listos para revisar y presentar. ${link("/modulos/declaracion-iva/", "Ver Declaración de IVA")}`,
+    },
+    {
+      id: "islr",
+      topic: "Declaración de ISLR",
+      keywords: [
+        "islr", "impuesto sobre la renta", "planilla arc", "arc", "decreto 1.808",
+        "1.808", "xml", "renta anual", "declaracion jurada", "declaracion de islr",
+      ],
+      answer: `Cuadre genera la <strong>declaración de ISLR</strong> y las retenciones de ISLR en <strong>XML + Planilla ARC</strong> según el Decreto 1.808, además de la retención de ISLR a empleados desde la nómina. ${link("/modulos/declaracion-islr/", "Ver Declaración de ISLR")}`,
+    },
+    {
+      id: "igtf",
+      topic: "Declaración de IGTF 3%",
+      keywords: ["igtf", "grandes transacciones", "3%", "tres por ciento"],
+      answer: `Calcula y prepara la declaración del <strong>IGTF 3%</strong> sobre grandes transacciones, integrada con la facturación y la contabilidad. ${link("/modulos/igtf/", "Ver IGTF 3%")}`,
+    },
+    {
+      id: "retenciones",
+      topic: "Retenciones de IVA e ISLR",
+      keywords: [
+        "retencion", "retenciones", "txt", "13 columnas", "agente de retencion",
+        "tres columnas", "txt de 13 columnas", "retenciones de iva",
+        "retenciones de islr",
+      ],
+      answer: `Genera las <strong>retenciones de IVA en TXT de 13 columnas</strong> y las retenciones de ISLR en <strong>XML + Planilla ARC</strong> (Decreto 1.808), listas para cargar en el portal del SENIAT. ${link("/modulos/retenciones/", "Ver Retenciones")}`,
+    },
+    {
+      id: "nomina",
+      topic: "Nómina Venezuela",
+      keywords: [
+        "nomina", "nominas", "empleado", "empleados", "trabajador", "trabajadores",
+        "salario", "salarios", "sueldo", "sueldos", "lottt", "ivss", "faov",
+        "inces", "lopcymat", "lppss", "prestaciones", "prestaciones sociales",
+        "vacaciones", "utilidades", "aguinaldo", "bono de fin de ano",
+        "liquidacion", "liquidaciones", "txt bancario", "recibo de pago",
+        "paro forzoso", "nomina quincenal", "nomina mensual", "nomina venezuela",
+      ],
+      answer: `Calcula nómina mensual o quincenal según LOTTT, IVSS, paro forzoso, FAOV, INCES, LOPCYMAT y LPPSS, con garantía de prestaciones (art. 142), vacaciones, utilidades, bono de fin de año, retención de ISLR (Decreto 1.808), liquidaciones y TXT bancario, con asientos contables automáticos. ${link("/modulos/nomina/", "Ver Nómina Venezuela")}`,
+    },
+    {
+      id: "libros",
+      topic: "Libros, reportes y estados financieros",
+      keywords: [
+        "libro", "libros", "libro diario", "libro mayor", "balance",
+        "balance de comprobacion", "balance general", "estados financieros",
+        "estado de resultados", "compras y ventas", "libros fiscales",
+        "reporte", "reportes", "pdf", "auditoria", "flujo de efectivo",
+        "libros de compras y ventas",
+      ],
+      answer: `Obtienes Libro Diario, Mayor Analítico, Balance de Comprobación, Libros de Compras y Ventas, Estados Financieros completos y reportes de auditoría exportables en PDF, todo desde los mismos asientos. ${link("/modulos/libros-reportes/", "Ver Libros y Reportes")}`,
+    },
+    {
+      id: "bcv",
+      topic: "Tasa BCV y multimoneda",
+      keywords: [
+        "tasa", "bcv", "dolar", "dolares", "euro", "euros", "divisa", "divisas",
+        "multimoneda", "moneda", "monedas", "cambio", "tasa bcv",
+        "tasa de cambio", "tasa oficial", "banco central", "tasa del dia",
+      ],
+      answer: `La <strong>tasa BCV</strong> se sincroniza automáticamente y se aplica en facturas, asientos, nómina y libros fiscales. Puedes trabajar en bolívares, USD y EUR con diferencia de cambio e historial de tasas documentado. ${link("/modulos/tasas-bcv-multimoneda/", "Ver Tasas BCV y Multimoneda")}`,
+    },
+    {
+      id: "inflacion",
+      topic: "Ajuste por Inflación NIC 29",
+      keywords: [
+        "inflacion", "nic 29", "nic29", "nic 21", "nic21", "ajuste",
+        "ajuste por inflacion", "depreciacion", "activo fijo", "activos fijos",
+        "reexpresion", "reexpresar",
+      ],
+      answer: `El módulo de Ajuste por Inflación aplica <strong>NIC 29</strong> y la depreciación de activos fijos con su asiento automático y reverso controlado, con soporte en PDF. ${link("/modulos/ajuste-inflacion/", "Ver Ajuste por Inflación NIC 29")}`,
+    },
+    {
+      id: "municipal",
+      topic: "Impuestos Municipales (ISAE)",
+      keywords: [
+        "municipal", "municipales", "municipio", "isae", "patente", "aseo urbano",
+        "alcaldia", "impuestos municipales", "impuesto municipal",
+      ],
+      answer: `Incluye el cálculo y las planillas de <strong>impuestos municipales (ISAE)</strong> y patentes según el municipio, integrados con tu contabilidad. ${link("/modulos/impuestos-municipales/", "Ver Impuestos Municipales")}`,
+    },
+    {
+      id: "migrar",
+      topic: "Migración desde Excel",
+      keywords: [
+        "migrar", "migracion", "importar", "importacion", "excel", "csv",
+        "plantilla", "plantillas", "cambiar de sistema", "cambio de sistema",
+        "subir datos", "cargar datos", "carga masiva", "dry run", "dry-run",
+        "desde excel", "importar desde excel", "migrar de excel", "exportar",
+      ],
+      answer: `Sí: puedes importar asientos contables y la planilla de empleados desde plantillas <strong>Excel/CSV</strong> con previsualización (Dry-Run), validación de partida doble y plan de cuentas VEN-NIF generado automáticamente. ${link("/modulos/contabilidad-general/", "Ver Contabilidad General")}`,
+    },
+    {
+      id: "empresas",
+      topic: "Empresas y usuarios ilimitados",
+      keywords: [
+        "empresa", "empresas", "usuario", "usuarios", "ilimitadas", "ilimitados",
+        "clientes", "rif", "licencia", "licencias", "varios clientes",
+        "empresas ilimitadas", "usuarios ilimitados", "varias empresas",
+        "varios clientes", "por rif", "por pc", "cartera de clientes",
+      ],
+      answer: `Con una sola cuenta manejas <strong>empresas y usuarios ilimitados</strong> sin recargos: tu cartera completa de clientes trabaja con la misma mensualidad, sin pagar por cada RIF ni por cada PC. ${link("/precios/", "Ver el Plan Nube")}`,
+    },
+    {
+      id: "nube",
+      topic: "Nube, seguridad y requisitos",
+      keywords: [
+        "nube", "seguridad", "seguro", "segura", "respaldo", "respaldos",
+        "backup", "ssl", "datos", "informacion", "computadora", "pc", "laptop",
+        "telefono", "celular", "tablet", "instalacion", "instalaciones",
+        "instalar", "servidor", "servidores", "requisitos", "requisito",
+        "navegador", "internet", "conexion", "se dana", "virus", "robo",
+        "acceso remoto", "se dana la computadora", "sin instalar",
+        "en la nube", "respaldo diario", "respaldo automatico", "privacidad",
+      ],
+      answer: `Cuadre es 100% en la nube: no necesitas instalar programas ni comprar servidores. Funciona desde PC, laptop o teléfono con conexión a internet, con respaldos automáticos diarios (PostgreSQL), conexión SSL, bitácora de auditoría y actualizaciones incluidas. Si se daña tu computadora, entras desde otro navegador y sigues donde quedaste. ${link("/modulos/nube-seguridad/", "Ver Nube y Seguridad")}`,
+    },
+    {
+      id: "tributario",
+      topic: "Tributación SENIAT",
+      keywords: [
+        "seniat", "tributario", "tributaria", "impuestos", "impuesto",
+        "declaracion", "declaraciones", "tributacion",
+      ],
+      answer: `Cuadre genera los formatos oficiales del SENIAT: IVA Forma 30, IGTF 3%, retenciones de IVA en TXT de 13 columnas, retenciones de ISLR en XML + Planilla ARC (Decreto 1.808), impuestos municipales y Libros de Compras y Ventas a tasa BCV. ${link("/modulos/tributario-seniat/", "Ver Tributación SENIAT")}`,
+    },
+    {
+      id: "actualizaciones",
+      topic: "Actualizaciones normativas",
+      keywords: [
+        "actualizacion", "actualizaciones", "actualizar", "normativa",
+        "normativas", "reforma", "reformas", "nuevas leyes", "cambios seniat",
+        "actualizaciones seniat", "cambios legales", "actualizaciones normativas",
+      ],
+      answer: `Las actualizaciones normativas del SENIAT y las mejoras del sistema se aplican automáticamente en la nube: no tienes que reinstalar ni actualizar nada.`,
+    },
+    {
+      id: "tiempo",
+      topic: "Tiempo de activación",
+      keywords: [
+        "tarda", "tardan", "demora", "demoran", "cuanto tarda", "cuanto tiempo",
+        "tiempo de activacion", "mismo dia", "el mismo dia", "hoy", "inmediato",
+        "rapido", "rapida",
+      ],
+      answer: `El demo es inmediato. Para tu cuenta definitiva, una vez validado el pago la abrimos el mismo día con tu empresa configurada y agendamos la capacitación inicial.`,
+    },
+    {
+      id: "ventajas",
+      topic: "Por qué elegir Cuadre",
+      keywords: [
+        "diferencia", "diferencias", "mejor", "mejores", "ventaja", "ventajas",
+        "beneficio", "beneficios", "por que", "porque elegir", "comparacion",
+        "competencia", "otros sistemas", "otro sistema", "por que cuadre",
+        "porque cuadre", "porque elegir", "diferencia con otros", "ventajas",
+        "por que elegir",
+      ],
+      answer: `Cuadre concentra contabilidad, facturación, SENIAT, nómina y reportes en una sola base de datos: lo registras una vez y cuadra en todo. Además incluye empresas y usuarios ilimitados, tasa BCV automática, respaldos diarios y cero instalaciones. ${link(DEMO_URL, "Probar el demo gratis", true)}`,
+    },
+    {
+      id: "pagos",
+      topic: "Formas de pago",
+      keywords: [
+        "pago", "pagos", "pagar", "pago movil", "transferencia", "bolivares",
+        "formas de pago", "medios de pago", "como pago", "como pagar",
+        "transferencia bancaria", "zelle", "divisas", "efectivo",
+      ],
+      answer: `El pago es únicamente en bolívares a la tasa oficial BCV del día, por <strong>Pago Móvil</strong> o <strong>transferencia bancaria nacional</strong>. Al validar el pago abrimos tu espacio en producción el mismo día. ${link("/precios/", "Ver planes y precios")}`,
+    },
+    {
+      id: "soporte",
+      topic: "Soporte y capacitación",
+      keywords: [
+        "soporte", "capacitacion", "capacitaciones", "induccion", "entrenamiento",
+        "acompanamiento", "parametrizacion", "atencion al cliente", "asistencia",
+        "capacitacion inicial", "soporte tecnico", "me ensenan", "me ayudan",
+        "como aprendo", "enseñan",
+      ],
+      answer: `Todos los planes incluyen soporte técnico y capacitación inicial para tu equipo. Al activar tu cuenta configuramos tus parámetros fiscales y agendamos la sesión de inducción; las actualizaciones normativas del SENIAT se aplican solas en la nube.`,
+    },
+    {
+      id: "contacto",
+      topic: "Contacto y asesoría",
+      keywords: [
+        "asesor", "asesoria", "humano", "persona", "hablar", "contacto",
+        "contactar", "whatsapp", "telefono", "numero", "llamar", "llamada",
+        "ubicacion", "direccion", "oficina", "horario", "horarios", "correo",
+        "email", "hablar con alguien", "hablar con un asesor",
+        "numero de telefono", "donde estan", "donde quedan", "telefono de contacto",
+        "hablar con una persona",
+      ],
+      answer: `Puedes hablar con un asesor por WhatsApp al <strong>+58 424 725 3544</strong>. Respondemos en minutos en horario laboral, con atención 100% en español. ${link("/contacto/", "Ver página de contacto")}`,
+    },
+    {
+      id: "videos",
+      topic: "Videos y tutoriales",
+      keywords: [
+        "video", "videos", "tutorial", "tutoriales", "tiktok", "youtube",
+        "instagram", "redes", "demostracion", "ver videos", "ver como funciona",
+        "canal", "cuenta de tiktok",
+      ],
+      answer: `En la sección de videos puedes ver tutoriales y demostraciones de Cuadre, y en TikTok nos encuentras como <strong>@cuadrecontable</strong>. ${link("/videos/", "Ver videos y demo")}`,
+    },
+    {
+      id: "blog",
+      topic: "Blog para contadores",
+      keywords: [
+        "blog", "articulo", "articulos", "guia", "guias", "leer", "contenido",
+        "publicaciones", "notas", "temas",
+      ],
+      answer: `En el blog encontrarás guías prácticas para contadores en Venezuela: cierre contable mensual, nube vs. escritorio, tasa BCV, ajuste NIC 29, nómina, Planilla ARC, prestaciones LOTTT y cuánto cuesta un software contable. ${link("/blog/", "Leer el blog")}`,
+    },
+    {
+      id: "que-es",
+      topic: "Sobre Cuadre",
+      keywords: [
+        "que es cuadre", "quienes son", "quien es cuadre", "sobre cuadre",
+        "sobre ustedes", "que hace cuadre", "que es el sistema",
+        "que es este sistema", "que es",
+      ],
+      answer: `<strong>Cuadre</strong> es un sistema contable y tributario 100% en la nube hecho para Venezuela: contabilidad VEN-NIF PYME, declaraciones SENIAT, nómina según la legislación vigente, libros y reportes, desde cualquier navegador y sin instalar nada. ${link("/modulos/", "Conoce los módulos")}`,
+    },
+    {
+      id: "smalltalk",
+      topic: "Saludo",
+      keywords: ["hola", "buenas", "buenos dias", "buenas tardes", "buenas noches", "saludos", "gracias"],
+      answer: `¡Con gusto! Dime qué te gustaría saber de Cuadre: precios, módulos, nómina, SENIAT, demo o cómo empezar.`,
+    },
+    {
+      id: "seniat-nomina",
+      topic: "SENIAT y Nómina",
+      keywords: [],
+      quickOnly: true,
+      answer: `Cuadre prepara tus declaraciones y formatos del SENIAT (IVA Forma 30, ISLR, IGTF 3%, retenciones y municipales) y calcula la nómina venezolana según LOTTT, IVSS, FAOV, INCES, LOPCYMAT y Decreto 1.808, con asientos automáticos. ¿Tienes un caso concreto? Cuéntamelo y lo revisamos. ${link("/modulos/", "Ver módulos")}`,
+    },
+    {
+      id: "facturacion-bcv",
+      topic: "Facturación y tasa BCV",
+      keywords: [],
+      quickOnly: true,
+      answer: `La facturación aplica la tasa BCV del día en automático y trabaja en Bs, USD y EUR con diferencia de cambio; también calcula el IGTF 3% y controla cobranzas. ¿Quieres verlo en vivo? ${link("/modulos/facturacion-pagos/", "Ver Facturación y Pagos")} · ${link(DEMO_URL, "Probar el demo", true)}`,
+    },
+  ];
+
+  const DEFAULT_FALLBACK =
+    "No tengo una respuesta exacta para esa consulta, pero un asesor de Cuadre te responde en segundos. Pulsa el botón para enviárnosla por WhatsApp junto con el contexto de esta conversación.";
 
   const WA_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="h-4 w-4 shrink-0" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.297-.497.1-.198.05-.371-.025-.52-.074-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 002.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>`;
+
+  // --- Búsqueda en la base de conocimiento ---------------------------------
+  const normalize = (value: string) =>
+    value.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+
+  const tokenize = (text: string) => text.split(/[^a-z0-9]+/).filter(Boolean);
+
+  const scoreIntent = (joined: string, tokens: string[], intent: Intent) => {
+    let score = 0;
+    for (const raw of intent.keywords) {
+      const kw = normalize(raw).trim();
+      if (!kw) continue;
+      if (kw.includes(" ")) {
+        if (joined.includes(` ${kw} `)) score += 3;
+      } else if (tokens.includes(kw)) {
+        score += 2;
+      } else if (kw.length >= 4 && tokens.some((t) => t.startsWith(kw))) {
+        score += 1;
+      }
+    }
+    return score;
+  };
+
+  const findIntent = (query: string): Intent | null => {
+    const tokens = tokenize(normalize(query));
+    if (!tokens.length) return null;
+    const joined = ` ${tokens.join(" ")} `;
+    let best: Intent | null = null;
+    let bestScore = 0;
+    for (const intent of INTENTS) {
+      if (intent.quickOnly) continue;
+      const score = scoreIntent(joined, tokens, intent);
+      if (score > bestScore) {
+        bestScore = score;
+        best = intent;
+      }
+    }
+    return bestScore > 0 ? best : null;
+  };
+
+  const findIntentById = (id: string) => INTENTS.find((i) => i.id === id) ?? null;
+
+  // --- Contexto para el mensaje de WhatsApp --------------------------------
+  const context = {
+    history: [] as { topic: string; question: string }[],
+  };
+
+  const pageLabel = () => {
+    const title = document.title.replace(/\s*[|—-]\s*Cuadre.*$/i, "").trim();
+    const path = window.location.pathname + window.location.search;
+    return title ? `${title} — ${path}` : path;
+  };
+
+  const clip = (text: string, max: number) =>
+    text.length > max ? `${text.slice(0, max - 1)}…` : text;
+
+  const buildWaMessage = (topic: string, question: string) => {
+    const lines = ["Hola, vengo de la web de Cuadre.", `Página: ${pageLabel()}`];
+    if (topic) lines.push(`Tema: ${topic}`);
+    if (question) lines.push(`Consulta: ${question}`);
+    const previous = context.history.slice(-3);
+    if (previous.length) {
+      lines.push("Consultas previas:");
+      for (const item of previous) {
+        const q = clip(item.question, 140);
+        lines.push(`• ${q}${item.topic && item.topic !== topic ? ` (${item.topic})` : ""}`);
+      }
+    }
+    return clip(lines.join("\n"), 1400);
+  };
 
   const widget = document.querySelector<HTMLElement>("[data-wa-widget]");
   if (widget) {
     const toggle = widget.querySelector<HTMLButtonElement>("[data-wa-toggle]")!;
     const panel = widget.querySelector<HTMLElement>("[data-wa-panel]")!;
     const closeBtn = widget.querySelector<HTMLButtonElement>("[data-wa-close]")!;
-    const messages = widget.querySelector<HTMLElement>("[data-wa-messages]")!;
+    const messagesEl = widget.querySelector<HTMLElement>("[data-wa-messages]")!;
     const chips = widget.querySelector<HTMLElement>("[data-wa-chips]")!;
     const typing = widget.querySelector<HTMLElement>("[data-wa-typing]")!;
     const form = widget.querySelector<HTMLFormElement>("[data-wa-form]")!;
@@ -282,8 +667,8 @@ const chipClass =
     // queda a la vista aunque el historial crezca.
     const scrollBottom = (smooth = false) => {
       requestAnimationFrame(() => {
-        messages.scrollTo({
-          top: messages.scrollHeight,
+        messagesEl.scrollTo({
+          top: messagesEl.scrollHeight,
           behavior: smooth && !prefersReduce.matches ? "smooth" : "auto",
         });
       });
@@ -300,17 +685,26 @@ const chipClass =
       scrollBottom(false);
     };
 
-    const closeChat = () => {
+    const closeChat = (restoreFocus = true) => {
       panel.dataset.open = "false";
       panel.setAttribute("aria-hidden", "true");
       toggle.setAttribute("aria-expanded", "false");
-      toggle.focus({ preventScroll: true });
+      if (restoreFocus) toggle.focus({ preventScroll: true });
     };
 
     toggle.addEventListener("click", () => (isOpen() ? closeChat() : openChat()));
-    closeBtn.addEventListener("click", closeChat);
+    closeBtn.addEventListener("click", () => closeChat());
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape" && isOpen()) closeChat();
+    });
+
+    // Clic (o toque) fuera del chat: se cierra sin mover el foco ni el scroll.
+    document.addEventListener("pointerdown", (e) => {
+      if (!isOpen()) return;
+      const target = e.target as Node | null;
+      if (!target) return;
+      if (panel.contains(target) || toggle.contains(target)) return;
+      closeChat(false);
     });
 
     const addUserMsg = (text: string) => {
@@ -318,16 +712,16 @@ const chipClass =
       div.className =
         "max-w-[85%] self-end rounded-2xl rounded-br-md bg-primary px-3.5 py-2.5 text-[13px] leading-relaxed text-white shadow-md shadow-primary/25 dark:bg-blue-600";
       div.textContent = text;
-      messages.appendChild(div);
+      messagesEl.appendChild(div);
       scrollBottom(false);
     };
 
-    const addBotMsg = (html: string, waHref?: string) => {
+    const addBotMsg = (html: string, waHref?: string, waLabel = "Enviar por WhatsApp") => {
       const wrap = document.createElement("div");
       wrap.className = "flex max-w-[92%] flex-col items-start gap-2 self-start";
       const bubble = document.createElement("div");
       bubble.className =
-        "rounded-2xl rounded-bl-md border border-box-border bg-white px-3.5 py-2.5 text-[13px] leading-relaxed text-heading-2 shadow-sm dark:border-white/10 dark:bg-white/10 dark:text-gray-100";
+        "rounded-2xl rounded-bl-md border border-box-border bg-white px-3.5 py-2.5 text-[13px] leading-relaxed text-heading-2 shadow-sm dark:border-white/10 dark:bg-white/10 dark:text-gray-100 [&_a]:break-words";
       bubble.innerHTML = html; // Solo plantillas internas controladas
       wrap.appendChild(bubble);
       if (waHref) {
@@ -337,42 +731,62 @@ const chipClass =
         a.rel = "noopener noreferrer";
         a.className =
           "inline-flex items-center gap-2 rounded-full bg-[#25D366] px-4 py-2.5 text-[13px] font-bold text-white shadow-md shadow-[#25D366]/25 transition-all duration-150 hover:bg-[#1EBE57] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#25D366]";
-        a.innerHTML = `${WA_SVG}<span>Enviar por WhatsApp</span>`;
+        a.innerHTML = `${WA_SVG}<span>${waLabel}</span>`;
         wrap.appendChild(a);
       }
-      messages.appendChild(wrap);
+      messagesEl.appendChild(wrap);
       scrollBottom(true);
     };
 
     // Evita intercambios duplicados mientras el bot está "escribiendo…"
     let awaitingReply = false;
 
-    const botReply = (html: string, waHref?: string) => {
+    const botReply = (
+      html: string,
+      waHref?: string,
+      waLabel?: string,
+    ) => {
       typing.hidden = false;
       scrollBottom(false);
       awaitingReply = true;
       window.setTimeout(
         () => {
           typing.hidden = true;
-          addBotMsg(html, waHref);
+          addBotMsg(html, waHref, waLabel);
           awaitingReply = false;
         },
         650 + Math.random() * 350,
       );
     };
 
+    // Responde una consulta y prepara el enlace de WhatsApp con todo el
+    // contexto (página, tema, consulta y preguntas previas de la sesión).
+    const respond = (topic: string, question: string, intent: Intent | null) => {
+      const waHref = waUrl(buildWaMessage(topic, question));
+      context.history.push({ topic, question });
+      if (context.history.length > 6) context.history.shift();
+      if (intent) {
+        botReply(intent.answer, waHref);
+      } else {
+        botReply(DEFAULT_FALLBACK, waHref, "Enviar mi consulta por WhatsApp");
+      }
+    };
+
     chips.addEventListener("click", (e) => {
       if (awaitingReply) return;
       const btn = (e.target as HTMLElement).closest<HTMLElement>("[data-wa-option]");
       if (!btn) return;
-      const topic = btn.getAttribute("data-wa-option") ?? "";
-      addUserMsg(topic);
-      const msg = `${MSG_PREFIX} Me interesa información sobre: ${topic}.`;
-      botReply(ANSWERS[topic] ?? DEFAULT_ANSWER, waUrl(msg));
+      const label = btn.getAttribute("data-wa-option") ?? "";
+      const id = btn.getAttribute("data-wa-intent") ?? "";
+      if (!label) return;
+      addUserMsg(label);
+      const intent = findIntentById(id) ?? findIntent(label);
+      respond(intent?.topic ?? "Consulta general", label, intent);
     });
 
     form.addEventListener("submit", (e) => {
       e.preventDefault();
+      if (awaitingReply) return;
       const raw = input.value.trim();
       if (!raw) {
         input.focus();
@@ -382,14 +796,10 @@ const chipClass =
         .replace(/\s+/g, " ")
         .replace(/[.,;\s]+$/, "")
         .slice(0, 500);
-      // No duplicar puntuación final: si ya termina en ., ? o !, no añadimos el punto
-      const tail = /[.?!…]$/.test(clean) ? "" : ".";
-      const msg = `${MSG_PREFIX} Mi consulta es: ${clean}${tail}`;
       addUserMsg(clean);
       input.value = "";
-      // Abre WhatsApp de inmediato (gesto de usuario: sin bloqueo de pop-ups).
-      window.open(waUrl(msg), "_blank", "noopener,noreferrer");
-      botReply(SENT_FALLBACK, waUrl(msg));
+      const intent = findIntent(clean);
+      respond(intent?.topic ?? "Consulta general", clean, intent);
     });
   }
 </script>
