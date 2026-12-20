@@ -663,11 +663,57 @@ const chipClass =
       isSmalltalk: true,
       keywords: [
         "hola", "ola", "alo", "hey", "epale", "buenas", "buen dia",
-        "buenos dias", "buenas tardes", "buenas noches", "saludos",
-        "como estas", "como estan", "que tal", "todo bien", "como te va",
-        "como les va", "como andas",
+        "buenos dias", "buenas tardes", "buenas noches", "feliz dia",
+        "feliz tarde", "feliz noche", "saludos", "como estas", "como estan",
+        "como te encuentras", "como va todo", "que tal", "que mas", "que hay",
+        "que cuentas", "todo bien", "como te va", "como les va", "como andas",
       ],
-      answer: `¡Hola! Todo excelente por aquí, listo para ayudarte. 😊 Cuéntame qué te gustaría saber sobre Cuadre: precios, módulos, SENIAT, nómina, tasa BCV, demo en vivo o cómo empezar.`,
+      answer: `¡Hola! Todo súper bien por aquí, listo para echarte una mano. 😊 Cuéntame, ¿qué te gustaría saber sobre Cuadre? Puedes preguntarme con confianza sobre precios, módulos, SENIAT, nómina, tasa BCV o probar el demo.`,
+    },
+    {
+      id: "identidad",
+      topic: "Asistente Cuadre",
+      keywords: [
+        "que haces", "que sabes hacer", "que puedes hacer", "para que sirves",
+        "en que me ayudas", "en que me puedes ayudar", "como me ayudas",
+        "quien eres", "como te llamas", "cual es tu nombre", "eres un bot",
+        "eres un robot", "eres bot", "eres robot", "eres ia",
+        "eres inteligencia artificial", "eres humano", "eres real",
+        "eres una persona", "hablo con un humano",
+      ],
+      answer: `¡Hola! Soy el asistente virtual de Cuadre 😊 Estoy aquí para conversar contigo y sacarte cualquier duda al instante: precios, módulos (contabilidad VEN-NIF, SENIAT, IVA, ISLR, nómina, tasa BCV), demo gratis o cómo empezar. Y si prefieres hablar con una persona del equipo, con el botón verde te conecto directo por WhatsApp.`,
+    },
+    {
+      id: "objecion-precio",
+      topic: "Planes y precios",
+      keywords: [
+        "muy caro", "esta caro", "caro", "costoso", "muy costoso",
+        "no me alcanza", "no tengo plata", "algo mas barato",
+      ],
+      answer: `Te entiendo perfectamente. Lo bueno de Cuadre es que con <strong>$75/mes</strong> (en Bs a tasa BCV) tienes <strong>empresas y usuarios ilimitados</strong>: si llevas varios clientes o trabajas con tu equipo, no pagas licencias extra por cada RIF ni por cada PC. Además, con el plan anual ($750) te ahorras 2 meses. Si quieres, prueba primero el ${link(DEMO_URL, "demo en vivo gratis", true)} sin compromiso.`,
+    },
+    {
+      id: "interes",
+      topic: "Consulta general",
+      isSmalltalk: true,
+      keywords: [
+        "me interesa", "suena bien", "me gusta", "esta bueno",
+        "me llama la atencion", "quiero saber mas", "mas informacion",
+        "cuentame mas", "dime mas",
+      ],
+      answer: `¡Qué bueno! 😊 Si quieres verlo por dentro ahorita mismo, entra al ${link(DEMO_URL, "demo en vivo", true)}, o dime qué parte te interesa más (precios, SENIAT, nómina, facturación BCV) y te explico con calma. También puedes escribirnos directo por WhatsApp.`,
+    },
+    {
+      id: "pensando",
+      topic: "Consulta general",
+      isSmalltalk: true,
+      keywords: [
+        "lo voy a pensar", "estoy viendo", "solo estoy mirando", "curioseando",
+        "despues", "luego", "mas tarde", "tal vez", "quizas",
+        "no estoy seguro", "no estoy segura", "aja", "ajam", "bueno",
+        "jaja", "jajaja", "jeje", "xd",
+      ],
+      answer: `¡Tranquilo, tómate tu tiempo! 😊 Si quieres curiosear el sistema sin compromiso, puedes entrar al ${link(DEMO_URL, "demo en vivo gratis", true)}. Y cuando te surja cualquier duda, aquí estoy.`,
     },
     {
       id: "agradecimiento",
@@ -679,7 +725,7 @@ const chipClass =
         "fino", "listo", "entiendo", "entendido", "de acuerdo", "vale", "dale",
         "chao", "hasta luego", "nos vemos", "adios",
       ],
-      answer: `¡A la orden! Si te surge otra duda sobre Cuadre, escríbeme por aquí o pulsa el botón para hablar directo con un asesor por WhatsApp.`,
+      answer: `¡A la orden, siempre! 😊 Si te surge otra duda sobre Cuadre, escríbeme por aquí o pulsa el botón para hablar directo con un asesor por WhatsApp.`,
     },
     {
       id: "que-es",
@@ -718,7 +764,7 @@ const chipClass =
   ];
 
   const DEFAULT_FALLBACK =
-    "Cuéntame un poco más y te oriento. Puedo ayudarte con precios, módulos (contabilidad, SENIAT, IVA, ISLR, nómina, libros), demo en vivo, seguridad, migración desde Excel y cómo empezar. Si tu duda es muy específica, pulsa el botón y un asesor de Cuadre te responde por WhatsApp.";
+    "¡Con gusto te ayudo! 😊 No estoy 100% seguro de haberte entendido bien, pero cuéntame con tus palabras qué necesitas (por ejemplo: precios, cómo funciona la nómina, SENIAT, facturación con tasa BCV o probar el demo). Si prefieres conversar directo con alguien del equipo, pulsa el botón verde de WhatsApp.";
 
   // Frases de confusión: el usuario no entendió y conviene responder con
   // contexto de lo último que se habló, sin soltarle una respuesta genérica.
