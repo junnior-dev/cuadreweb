@@ -97,7 +97,7 @@ const waMsg = waLink(
         <div class="grid gap-6 md:grid-cols-2 lg:gap-8" data-reveal-group>
           {
             problems.map((problem) => (
-              <div class="rounded-3xl border border-box-border bg-box-bg p-5 shadow-lg shadow-box-shadow sm:p-6 lg:p-8" data-spotlight>
+              <div class="rounded-3xl border border-box-border bg-box-bg p-5 shadow-lg shadow-box-shadow sm:p-6 lg:p-8">
                 <div class="flex items-start gap-4">
                   <span class="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-red-100 text-red-600 dark:bg-red-950 dark:text-red-400" aria-hidden="true">
                     <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="h-4 w-4">
@@ -130,7 +130,7 @@ const waMsg = waLink(
         <div class="grid gap-6 sm:grid-cols-2 lg:gap-8" data-reveal-group>
           {
             features.map((feature) => (
-              <div class="relative overflow-hidden rounded-3xl border border-box-border bg-box-bg p-5 shadow-sm sm:p-6" data-spotlight>
+              <div class="relative overflow-hidden rounded-3xl border border-box-border bg-box-bg p-5 shadow-sm sm:p-6">
                 <span class="mb-3 flex h-9 w-9 items-center justify-center rounded-full bg-box-bg font-bold text-primary" aria-hidden="true">
                   <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="h-5 w-5">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
@@ -138,7 +138,6 @@ const waMsg = waLink(
                 </span>
                 <span class="mb-1 block font-bold text-heading-2">{feature.title}</span>
                 <p class="font-medium text-heading-3">{feature.text}</p>
-                <span class="absolute -bottom-16 -right-16 h-32 w-32 rounded-full bg-blue-500/15" aria-hidden="true" />
               </div>
             ))
           }

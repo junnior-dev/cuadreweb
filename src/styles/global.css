@@ -214,41 +214,6 @@ div[id] {
   scroll-margin-top: 96px;
 }
 
-/* --- F · Bento Spotlight: gradiente radial que sigue al cursor --- */
-[data-spotlight] {
-  position: relative;
-}
-[data-spotlight]::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: radial-gradient(
-    260px circle at var(--mx, -200px) var(--my, -200px),
-    rgb(59 130 246 / 0.16),
-    transparent 65%
-  );
-  opacity: 0;
-  transition: opacity 0.35s ease;
-  pointer-events: none;
-  z-index: 1;
-}
-[data-spotlight]:hover::after {
-  opacity: 1;
-}
-.dark [data-spotlight]::after {
-  background: radial-gradient(
-    260px circle at var(--mx, -200px) var(--my, -200px),
-    rgb(96 165 250 / 0.18),
-    transparent 65%
-  );
-}
-@media (hover: none) {
-  [data-spotlight]::after {
-    display: none;
-  }
-}
-
 /* --- Botones redondeados: hover sutil, sin salto ni sobre-elevación --- */
 a.rounded-full,
 button.rounded-full {

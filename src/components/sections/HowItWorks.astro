@@ -26,7 +26,6 @@ const stepIcons = [
       {steps.map((step, i) => (
         <div
           class="relative overflow-hidden rounded-3xl border border-box-border bg-box-bg p-5 shadow-lg shadow-box-shadow sm:p-6 lg:p-8"
-          data-spotlight
         >
           <div
             class="step-icon w-max rounded-xl bg-gray-300 p-3 text-heading-1 dark:bg-gray-950 transition-colors duration-300"
@@ -36,9 +35,6 @@ const stepIcons = [
             {step.title}
           </h2>
           <Paragraph>{step.text}</Paragraph>
-          <span
-            class="absolute -bottom-16 -right-16 h-32 w-32 aspect-square rounded-full bg-blue-500/15"
-          ></span>
         </div>
       ))}
     </div>

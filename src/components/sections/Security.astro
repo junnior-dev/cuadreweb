@@ -6,7 +6,6 @@
 // auditoría, acceso 24/7 desde el navegador, actualizaciones incluidas y
 // propiedad de los datos por el usuario profesional.
 // Reutiliza: Container, Title, Paragraph, chips con degradado, glass,
-// data-spotlight (brillo que sigue al cursor) y data-reveal-group.
 // ==========================================================================
 import Container from "../shared/Container.astro";
 import Paragraph from "../shared/Paragraph.astro";
@@ -62,7 +61,6 @@ const items = [
       {items.map((item) => (
         <div
           class="group relative overflow-hidden rounded-3xl border border-box-border bg-box-bg/60 p-6 backdrop-blur-md duration-300 hover:border-primary/40"
-          data-spotlight
         >
           <span
             class="relative z-10 flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-primary/15 via-primary/10 to-blue-500/10 text-primary ring-1 ring-inset ring-white/50 dark:ring-white/10"

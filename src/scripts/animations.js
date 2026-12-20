@@ -315,25 +315,6 @@ function initParallax() {
 }
 
 // --------------------------------------------------------------------------
-// F · BENTO SPOTLIGHT: gradiente radial que sigue al cursor (delegado)
-// --------------------------------------------------------------------------
-function initSpotlight() {
-  if (window.matchMedia("(hover: none)").matches) return;
-  const onMove = (e) => {
-    if (!(e.target instanceof Element)) return;
-    const card = e.target.closest("[data-spotlight]");
-    if (!card) return;
-    const rect = card.getBoundingClientRect();
-    card.style.setProperty("--mx", `${e.clientX - rect.left}px`);
-    card.style.setProperty("--my", `${e.clientY - rect.top}px`);
-  };
-  document.addEventListener("pointermove", onMove, { passive: true });
-  extraCleanups.push(() =>
-    document.removeEventListener("pointermove", onMove),
-  );
-}
-
-// --------------------------------------------------------------------------
 // G · GLASSMORPHISM: barra de navegación flotante al hacer scroll
 // --------------------------------------------------------------------------
 function initGlassHeader() {
@@ -441,9 +422,8 @@ function bootPage() {
       },
     );
 
-    // Spotlight y glass header son micro-interacciones (no movimiento
-    // continuo): corren incluso si el SO no reporta preferencia de movimiento.
-    initSpotlight();
+    // El efecto glass del encabezado es una micro-interacción independiente
+    // de las tarjetas.
     initGlassHeader();
   } catch {
     // Si algo falla, la página se muestra estática y completa
