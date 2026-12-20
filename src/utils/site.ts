@@ -37,7 +37,9 @@ export const SITE = {
   tiktokHandle: "@cuadrecontable",
 
   // Demo en vivo del sistema (actualízalo si cambias el enlace)
+  // La raíz redirige a /login; demoLoginUrl apunta directo al inicio de sesión.
   demoUrl: "https://cuadre-x1du.onrender.com",
+  demoLoginUrl: "https://cuadre-x1du.onrender.com/login",
 
   // Imagen para Open Graph (1200x630 en public/og-default.png):
   // aparece al compartir el sitio por WhatsApp, Telegram, redes, etc.

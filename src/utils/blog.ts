@@ -8,10 +8,14 @@
 // cambia con frecuencia; se explica el método y se remite a la norma vigente.
 // ==========================================================================
 
+import { SITE } from "./site";
+
 export interface BlogSection {
   h2: string;
   paragraphs?: string[];
   bullets?: string[];
+  /** Bloque HTML opcional (enlaces internos, tablas). Contenido controlado del repo. */
+  html?: string;
 }
 
 export interface BlogPost {
@@ -24,6 +28,10 @@ export interface BlogPost {
   published: string;
   updated: string;
   minutes: number;
+  /** Autor visible y en JSON-LD (por defecto "Equipo Cuadre") */
+  author?: string;
+  /** Etiquetas temáticas del artículo */
+  tags?: string[];
   intro: string;
   sections: BlogSection[];
   /** Módulo relacionado: se enlaza dentro del artículo */
@@ -316,6 +324,214 @@ export const posts: BlogPost[] = [
     moduleLabel: "Nómina Venezuela",
     closing:
       "Usa esta lista como control: si tu método actual no cubre alguno de estos puntos, ahí hay un riesgo.",
+  },
+  {
+    slug: "planilla-arc-xml-retenciones-islr-seniat",
+    title: "Generar Planilla ARC y XML ISLR SENIAT | Cuadre",
+    h1: "Cómo generar la Planilla ARC y el XML de retenciones de ISLR para el SENIAT sin errores",
+    description:
+      "Qué es la Planilla ARC (Decreto 1.808), qué datos exige el XML de retenciones de ISLR y cómo evitar los errores más comunes al armarlo en Excel.",
+    published: "2026-12-20",
+    updated: "2026-12-20",
+    minutes: 6,
+    author: "Equipo Cuadre",
+    tags: ["Retenciones ISLR", "Planilla ARC", "XML SENIAT", "Decreto 1.808", "ISLR Venezuela"],
+    intro:
+      "La Planilla ARC y el XML de retenciones de ISLR son el entregable que todo agente de retención debe tener listo al declarar. Cuando se arman a mano en Excel, el formato es tan estricto que un dígito fuera de lugar hace que el portal rechace el archivo. Esta guía repasa qué exige el SENIAT, dónde fallan las planillas hechas a mano y cómo generar el paquete completo sin errores.",
+    sections: [
+      {
+        h2: "Qué es la Planilla ARC y qué papel juega el Decreto 1.808",
+        paragraphs: [
+          "El ISLR venezolano se recauda por adelantado a través de agentes de retención. El Decreto 1.808, reglamento de la Ley de Impuesto sobre la Renta en materia de retenciones, fija quién retiene, sobre qué conceptos y qué información debe reportar el agente al SENIAT en cada período.",
+          "La Planilla ARC es el reporte de apoyo que relaciona las retenciones practicadas: agente, período, sujetos retenidos, conceptos, bases y montos retenidos. El XML es el archivo estructurado que se entrega al SENIAT y que alimenta la declaración. Ambos deben contar exactamente la misma historia: si el XML y la ARC no coinciden, el problema aparece tarde, cuando la declaración ya fue presentada.",
+        ],
+      },
+      {
+        h2: "Qué datos exige el XML de retenciones de ISLR",
+        paragraphs: [
+          "Aunque cada versión del formato puede ajustar detalles, la estructura siempre exige la misma información de fondo. Antes de abrir Excel, confirma que tienes estos datos completos y validados:",
+        ],
+        bullets: [
+          "RIF del agente de retención y período declarado.",
+          "Tipo de sujeto retenido: persona natural o jurídica, domiciliada o no en Venezuela.",
+          "Concepto de la retención y código correspondiente según el Decreto 1.808.",
+          "Base imponible, porcentaje aplicado y monto retenido por cada sujeto.",
+          "Totales por concepto y total general del período, expresados en la moneda legal.",
+          "Correlación con los comprobantes de retención entregados a cada proveedor.",
+        ],
+      },
+      {
+        h2: "Los errores más comunes al armar el XML en Excel",
+        paragraphs: [
+          "La mayoría de los rechazos del portal no vienen de un error contable sino de un problema de formato. Estos son los que más se repiten cuando la planilla se construye a mano:",
+        ],
+        bullets: [
+          "RIF con letra equivocada o dígito verificador mal copiado.",
+          "Montos con separadores de miles, comas decimales o celdas de texto que rompen la estructura.",
+          "Conceptos repetidos o con códigos que no corresponden al tipo de sujeto retenido.",
+          "Totales que no cuadran con el detalle por una fila oculta o una fórmula rota.",
+          "Retenciones en divisas convertidas con tasas distintas a la fecha de la operación.",
+          "Razón social escrita de forma distinta a como aparece en la factura.",
+          "Período mal asignado en retenciones registradas a destiempo.",
+        ],
+      },
+      {
+        h2: "Cómo revisar el XML y la ARC antes de declarar",
+        paragraphs: [
+          "Antes de cargar cualquier archivo al portal, haz una revisión cruzada de tres vías: comprobantes de retención, XML y declaración. Si los tres totales coinciden y cada RIF es válido, la probabilidad de rechazo baja drásticamente.",
+        ],
+        bullets: [
+          "Valida el RIF de cada sujeto retenido con su dígito verificador.",
+          "Cuadra el total retenido del XML contra el libro de compras y contra el asiento contable.",
+          "Confirma que las retenciones anuladas o corregidas no queden dentro del XML.",
+          "Guarda una copia del XML, la ARC y los comprobantes en el expediente del cliente.",
+        ],
+      },
+      {
+        h2: "Cómo automatizar la Planilla ARC y el XML en minutos",
+        html: `<p>Hacer esto en Excel significa reconstruir el archivo cada período y revisar cientos de filas a mano. En Cuadre registras cada retención una sola vez, vinculada a su factura y a su asiento, y el sistema calcula el ISLR según el <strong>Decreto 1.808</strong> por tipo de persona y concepto. Al cerrar el período descargas el <a class="font-bold text-primary underline underline-offset-4" href="/modulos/retenciones/">XML oficial y la Planilla ARC individual y consolidada</a>, junto con el TXT de 13 columnas de IVA, desde un mismo módulo.</p>
+<p>Si quieres ver cómo se conecta con el resto del cumplimiento, revisa el módulo de <a class="font-bold text-primary underline underline-offset-4" href="/modulos/declaracion-islr/">declaración de ISLR</a> y el alcance completo en <a class="font-bold text-primary underline underline-offset-4" href="/modulos/tributario-seniat/">Tributación SENIAT</a>. También puedes comparar planes en <a class="font-bold text-primary underline underline-offset-4" href="/precios/">precios</a> o <a class="font-bold text-primary underline underline-offset-4" href="${SITE.demoLoginUrl}" target="_blank" rel="noopener">entrar al demo en vivo</a> con datos de prueba.</p>`,
+      },
+    ],
+    moduleSlug: "retenciones",
+    moduleLabel: "Retenciones de IVA e ISLR",
+    closing:
+      "Descarga el XML, la Planilla ARC y los comprobantes del período desde el mismo lugar donde registraste las retenciones: sin reconstruir archivos en Excel.",
+  },
+  {
+    slug: "calcular-prestaciones-sociales-lottt-142-venezuela",
+    title: "Cálculo prestaciones sociales LOTTT art. 142 | Cuadre",
+    h1: "Cómo calcular la garantía de prestaciones sociales en Venezuela según el Art. 142 de la LOTTT",
+    description:
+      "Cómo calcular la garantía de prestaciones sociales (LOTTT art. 142): depósito trimestral de 15 días, días adicionales y retroactivo al egresar.",
+    published: "2026-12-20",
+    updated: "2026-12-20",
+    minutes: 6,
+    author: "Equipo Cuadre",
+    tags: ["Prestaciones sociales", "LOTTT art. 142", "Nómina Venezuela", "Garantía de prestaciones"],
+    intro:
+      "La garantía de prestaciones sociales es uno de los cálculos que más consultas genera entre contadores y empleadores. La LOTTT no pide una sola cuenta: exige depósitos trimestrales, días adicionales por antigüedad y, al terminar la relación laboral, comparar dos vías y pagar la mayor. Aquí está el método completo y cómo automatizarlo sin perder el asiento contable.",
+    sections: [
+      {
+        h2: "Qué es la garantía de prestaciones sociales (Art. 142 LOTTT)",
+        paragraphs: [
+          "El artículo 142 de la Ley Orgánica del Trabajo, los Trabajadores y las Trabajadoras (LOTTT) creó la garantía de prestaciones sociales: una cuenta a nombre del trabajador donde el patrono deposita trimestralmente lo que corresponda, con sus intereses, y que se entrega al finalizar la relación laboral.",
+          "La base de cálculo no es el sueldo básico: es el salario integral, compuesto por el salario normal más la alícuota de bono vacacional y la alícuota de utilidades. Usar solo el sueldo básico subestima la garantía y genera diferencias que luego hay que pagar con recargos.",
+        ],
+      },
+      {
+        h2: "Depósito trimestral: 15 días cada tres meses",
+        paragraphs: [
+          "Cada trimestre, el patrono deposita el equivalente a 15 días de salario integral en la institución financiera que elija el trabajador. El depósito se hace al cierre del trimestre, según el calendario que fija la ley y su reglamento.",
+          "Además de la garantía, el trabajador genera intereses sobre el saldo acumulado. Esos intereses se calculan con la tasa promedio del Banco Central de Venezuela y deben quedar registrados y reflejados en la contabilidad.",
+        ],
+      },
+      {
+        h2: "Días adicionales por antigüedad",
+        paragraphs: [
+          "Después del primer año de servicio, la garantía aumenta con días adicionales: dos días de salario integral por cada año de antigüedad, acumulativos, con un tope de 30 días. Es decir, a partir del segundo año el cálculo deja de ser únicamente el depósito trimestral de 15 días.",
+          "La antigüedad se mide por años de servicio continuos o discontinuos, y para calcularla necesitas la fecha de ingreso, el salario integral de cada trimestre y el saldo acumulado con intereses. Ahí es donde las hojas de cálculo suelen quedar desfasadas.",
+        ],
+      },
+      {
+        h2: "Cálculo retroactivo al terminar la relación laboral",
+        paragraphs: [
+          "Cuando el trabajador renuncia o es despedido, la LOTTT obliga a comparar dos vías y pagar la que resulte mayor:",
+        ],
+        bullets: [
+          "Opción A: el total de la garantía depositada más sus intereses.",
+          "Opción B: 30 días de salario integral por cada año de servicio, o por fracción superior a seis meses.",
+          "Si la opción B supera lo acumulado en la garantía, la diferencia se paga como ajuste retroactivo.",
+        ],
+        html: `<p>A eso se suman los conceptos de la liquidación que correspondan (vacaciones pendientes, bono vacacional, utilidades fraccionadas, entre otros), que son distintos de las prestaciones sociales y se calculan por separado. El ajuste retroactivo tiene efecto contable: no es solo un pago, es un gasto del período que debe quedar con su asiento y su soporte.</p>`,
+      },
+      {
+        h2: "Ejemplo ilustrativo del depósito trimestral",
+        paragraphs: [
+          "Supongamos un trabajador con salario integral de US$ 600 mensuales, es decir, US$ 20 diarios. El depósito del trimestre equivale a 15 días: 15 × US$ 20 = US$ 300. Si tiene más de un año de antigüedad, se agregan los días adicionales que le correspondan según los años de servicio acumulados.",
+          "Al egreso, el sistema debe comparar el saldo de la garantía con intereses contra el cálculo de 30 días por año al último salario integral y pagar la diferencia si esta última vía resulta mayor. Es un cálculo de prueba y error que en Excel se rompe con cada aumento de sueldo.",
+        ],
+      },
+      {
+        h2: "Cómo Cuadre lo automatiza junto con los asientos contables",
+        html: `<p>En Cuadre la nómina se corre mensual o quincenal y el sistema acumula la <a class="font-bold text-primary underline underline-offset-4" href="/modulos/nomina/">garantía de prestaciones sociales por trimestre</a> según el art. 142 de la LOTTT, calcula los días adicionales por antigüedad y los intereses a tasa promedio BCV. Al liquidar, muestra la opción A y la opción B con el monto mayor y permite previsualizar antes de confirmar.</p>
+<p>Cada corrida genera su asiento contable con las provisiones laborales, de modo que el gasto, el pasivo y los intereses quedan cuadrados en la misma base de datos. Puedes ver la contabilidad asociada en <a class="font-bold text-primary underline underline-offset-4" href="/modulos/contabilidad-general/">Contabilidad General</a>. Si estás comparando herramientas, revisa <a class="font-bold text-primary underline underline-offset-4" href="/precios/">precios</a> o <a class="font-bold text-primary underline underline-offset-4" href="${SITE.demoLoginUrl}" target="_blank" rel="noopener">prueba el demo en vivo</a> y corre una nómina de prueba.</p>`,
+      },
+    ],
+    moduleSlug: "nomina",
+    moduleLabel: "Nómina Venezuela",
+    closing:
+      "Calcular prestaciones no debería depender de una hoja de cálculo que nadie recuerda cómo funciona. Prueba el demo y revisa el cálculo trimestre por trimestre.",
+  },
+  {
+    slug: "validar-rif-seniat-libros-compras-ventas",
+    title: "Validar RIF SENIAT y libros de compras y ventas | Cuadre",
+    h1: "Cómo validar el RIF ante el SENIAT y automatizar tus Libros de Compras y Ventas en Venezuela",
+    description:
+      "Cómo validar el RIF ante el SENIAT, evitar multas por datos errados de proveedores y clientes y automatizar tus libros de compras y ventas con tasa BCV.",
+    published: "2026-12-20",
+    updated: "2026-12-20",
+    minutes: 6,
+    author: "Equipo Cuadre",
+    tags: ["RIF SENIAT", "Libros de Compras y Ventas", "Facturación", "Tasa BCV", "IVA Venezuela"],
+    intro:
+      "Un RIF mal digitado no es un detalle: contamina la factura, los libros de compras y ventas, las retenciones y la declaración de IVA. Para un despacho que carga decenas de documentos al mes, la validación de RIF y la carga masiva multimoneda son los dos controles que más tiempo y molestias ahorran. Esta guía explica cómo ordenarlos.",
+    sections: [
+      {
+        h2: "Por qué validar el RIF es el primer control frente al SENIAT",
+        paragraphs: [
+          "El RIF identifica al contribuyente ante el SENIAT y aparece en cada factura, comprobante de retención y libro fiscal. Si el RIF de un proveedor está mal escrito, el crédito fiscal de esa factura queda en riesgo, la retención se reporta a un sujeto que no existe y el libro de compras no cuadra con la declaración de IVA.",
+          "Lo mismo ocurre del lado de las ventas: un RIF inválido en la factura emitida puede hacer que tu cliente no pueda deducir el gasto ni usar el crédito fiscal, y eso se convierte en un reclamo que llega a tu despacho. Validar antes de guardar es más barato que corregir después.",
+        ],
+      },
+      {
+        h2: "Cómo se compone el RIF y cómo validarlo",
+        paragraphs: [
+          "El RIF tiene una letra que identifica el tipo de contribuyente (por ejemplo, J para personas jurídicas, V para naturales, E para extranjeros y G para entes gubernamentales), ocho dígitos y un dígito verificador.",
+          "La validación no es solo revisar que tenga nueve caracteres: hay que confirmar la letra, la longitud y el dígito verificador mediante el algoritmo módulo 11 que usa el SENIAT. Un RIF que pasa la vista pero falla el dígito verificador es un error que el sistema debe detener antes de guardar el contacto.",
+          "Además, conviene verificar que la razón social coincida con la del RIF y con la factura recibida. La consulta en línea en el portal del SENIAT es el complemento ideal cuando el cliente es nuevo o cambió de datos.",
+        ],
+      },
+      {
+        h2: "Errores que más se repiten con proveedores y clientes",
+        bullets: [
+          "RIF con la letra cambiada (J por G, V por E) o con ceros iniciales de más.",
+          "Dígito verificador copiado mal desde una factura manuscrita o escaneada.",
+          "Contactos duplicados: el mismo proveedor creado dos veces con RIF distintos.",
+          "Facturas de compras sin RIF o con RIF de persona natural cuando el proveedor es una empresa.",
+          "Montos en dólares o euros registrados sin convertir a bolívares a la tasa BCV de la fecha.",
+          "Notas de crédito y débito sin vincular a la factura original, lo que descuadra los libros.",
+        ],
+      },
+      {
+        h2: "Qué revisa el SENIAT en los Libros de Compras y Ventas",
+        paragraphs: [
+          "Los libros fiscales son el espejo de la declaración de IVA. El libro de ventas resume las facturas emitidas con su base imponible, IVA y número de comprobante; el libro de compras hace lo propio con las facturas recibidas y sustenta el crédito fiscal.",
+          "Cuando el libro no coincide con la declaración, aparecen las diferencias que el SENIAT detecta en los cruces de información. Por eso el libro debe salir del mismo registro que alimenta la facturación y la contabilidad, en bolívares y a tasa BCV, no de una transcripción posterior en Excel.",
+          "La vigencia fiscal importa: un período ya declarado no debería cambiar sin control. Cualquier corrección debe quedar documentada y trazable.",
+        ],
+      },
+      {
+        h2: "Cómo agilizar la carga masiva de facturas multimoneda",
+        html: `<p>En un despacho contable la carga de facturas es el cuello de botella. Cuadre incluye la <a class="font-bold text-primary underline underline-offset-4" href="/modulos/facturacion-pagos/">Carga Rápida Modo Despacho</a>: una grilla tipo hoja de cálculo donde registras muchas facturas de compras y ventas seguidas, buscas o creas el contacto al vuelo y el sistema valida el RIF antes de guardar.</p>
+<p>Cada factura en USD o EUR se convierte a bolívares con la <a class="font-bold text-primary underline underline-offset-4" href="/modulos/tasas-bcv-multimoneda/">tasa BCV automática</a>, con su historial documentado. Al confirmar el lote, las facturas alimentan el <a class="font-bold text-primary underline underline-offset-4" href="/modulos/libros-reportes/">Libro de Compras y el Libro de Ventas</a> en bolívares y la declaración de IVA del período, sin volver a transcribir nada. Compara el alcance en <a class="font-bold text-primary underline underline-offset-4" href="/precios/">precios</a> o <a class="font-bold text-primary underline underline-offset-4" href="${SITE.demoLoginUrl}" target="_blank" rel="noopener">abre el demo en vivo</a> con tus propios casos.</p>`,
+      },
+      {
+        h2: "Checklist antes de cerrar el período",
+        bullets: [
+          "RIF válidos en todos los contactos nuevos y recurrencia revisada.",
+          "Facturas en divisas convertidas con la tasa BCV de su fecha.",
+          "Notas de crédito y débito vinculadas a su factura original.",
+          "Libro de compras y libro de ventas cuadrados contra la contabilidad.",
+          "Retenciones de IVA e ISLR incluidas en el libro y en la declaración.",
+          "Respaldo del período y de los soportes descargados.",
+        ],
+      },
+    ],
+    moduleSlug: "libros-reportes",
+    moduleLabel: "Libros y Reportes",
+    closing:
+      "Validar el RIF y automatizar la carga no es un lujo: es la diferencia entre cerrar el mes en horas o en días. Prueba el demo con tus propios casos.",
   },
 ];
 

@@ -5,18 +5,27 @@ import Title from "../shared/Title.astro";
 import Icon from "../shared/Icon.astro";
 import { faqs } from "../../utils/data";
 import { waLink } from "../../utils/site";
+
+export interface Props {
+  /** En /faq el PageHero ya muestra el H1 y el subtítulo; se oculta la cabecera para no duplicarla */
+  showHeader?: boolean;
+}
+
+const { showHeader = true } = Astro.props;
 ---
 
 <section id="faq">
   <Container className="space-y-10">
-    <div class="mx-auto max-w-3xl space-y-4 text-center" data-reveal="fade-up">
-      <Title>Preguntas frecuentes</Title>
-      <Paragraph>
-        Lo que más nos preguntan los contadores antes de activar su cuenta.
-        ¿Tu duda no está aquí? Escríbenos por WhatsApp y te respondemos
-        directamente.
-      </Paragraph>
-    </div>
+    {showHeader && (
+      <div class="mx-auto max-w-3xl space-y-4 text-center" data-reveal="fade-up">
+        <Title>Preguntas frecuentes</Title>
+        <Paragraph>
+          Lo que más nos preguntan los contadores antes de activar su cuenta.
+          ¿Tu duda no está aquí? Escríbenos por WhatsApp y te respondemos
+          directamente.
+        </Paragraph>
+      </div>
+    )}
 
     <div class="mx-auto max-w-3xl space-y-4" data-reveal-group>
       {faqs.map((faq) => (

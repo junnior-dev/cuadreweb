@@ -24,6 +24,9 @@ const crumbsJsonLd = {
 const faqJsonLd = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
+  "@id": `${pageUrl("/faq")}#faq`,
+  url: pageUrl("/faq"),
+  inLanguage: "es-VE",
   mainEntity: faqs.map((faq) => ({
     "@type": "Question",
     name: faq.q,
@@ -46,7 +49,7 @@ const faqJsonLd = {
 
   <main id="contenido" class="flex flex-col gap-y-20 overflow-hidden md:gap-y-32">
     <section class="pt-16">
-      <FAQ />
+      <FAQ showHeader={false} />
     </section>
     <CTA />
   </main>
