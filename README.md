@@ -4,7 +4,7 @@ Sitio web de alta conversión para el **Sistema Contable Cuadre (Venezuela)**,
 construido con **Astro + Tailwind CSS** sobre la plantilla AgenceX (diseño y
 colores originales de la plantilla intactos).
 
-- 15 páginas estáticas listas para indexar en Google
+- 23 páginas estáticas listas para indexar en Google
 - SEO técnico completo: canonical, Open Graph, Twitter Card, sitemap.xml,
   robots.txt y datos estructurados JSON-LD (Organization, WebSite,
   SoftwareApplication, FAQPage, BreadcrumbList, ItemList)
@@ -23,12 +23,12 @@ colores originales de la plantilla intactos).
 Abre `src/utils/site.ts` y reemplaza:
 
 ```ts
-url: "https://www.cuadrecontable.com",
+url: "https://cuadreweb.vercel.app",
 ```
 
-por tu dominio real (sin "/" al final). Luego abre `public/sitemap.xml` y
-`public/robots.txt` y reemplaza allí también
-`https://www.cuadrecontable.com` por tu dominio (están escritos a mano).
+por tu dominio real (sin "/" al final). Mientras uses la URL de Vercel, deja
+esta configuración. Cuando compres un dominio propio, reemplázala también en
+`public/sitemap.xml` y `public/robots.txt`.
 
 ### b) WhatsApp (ya configurado)
 
@@ -48,31 +48,34 @@ comercial (`https://cuadre-x1du.onrender.com`). Actualízalo si cambias de URL.
 
 ## 2. Colocar tus capturas reales del sistema
 
-El sitio **NO trae mockups inventados**: donde van las imágenes hay marcos en
-blanco con una etiqueta que indica qué captura colocar.
+Las capturas reales del sistema se guardan en `public/assets/`.
 
 Para colocar cada captura:
 
-1. Copia tu imagen a `public/images/` (ejemplo: `public/images/dashboard.webp`)
-2. Busca en la página correspondiente el componente `ImagePlaceholder` y
-   reemplázalo por tu imagen, por ejemplo:
+1. Copia la captura a `public/assets/`.
+2. Agrega o modifica la ruta en `src/utils/capturas.ts`.
+3. Usa rutas públicas que comiencen con `/assets/`, por ejemplo
+   `/assets/contabilidad-general.png`.
 
-```html
-<img
-  src="/images/dashboard.webp"
-  alt="Dashboard del sistema Cuadre"
-  class="w-full h-full rounded-3xl object-cover"
-/>
-```
+Las capturas principales disponibles son:
 
-Los lugares donde hay espacios en blanco para tus capturas:
-
-| Página | Espacio |
+| Archivo | Uso |
 |---|---|
-| Inicio (héroe) | Captura del dashboard |
-| Inicio (sobre Cuadre) | Carga rápida de facturas |
-| Inicio (por qué Cuadre) | Módulo de declaraciones SENIAT |
-| Cada página de módulo | Captura del propio módulo |
+| `imagendasboard.webp` | Dashboard principal del inicio |
+| `cargarapida.png` | Facturación y carga rápida |
+| `declaracioniva.png` | Declaración de IVA |
+| `contabilidad-general.png` | Contabilidad general |
+| `tasas-bcv-multimoneda.png` | Tasas BCV y multimoneda |
+| `ajuste-inflacion.png` | Ajuste por inflación NIC 29 |
+| `tributario-seniat.png` | Tributación SENIAT |
+| `retenciones-iva-islr.png` | Retenciones de IVA e ISLR |
+| `declaracion-islr.png` | Declaración de ISLR |
+| `igtf.png` | IGTF |
+| `impuestos-municipales.png` | Impuestos municipales |
+| `nomina.png` | Nómina venezolana |
+| `libros-reportes.png` | Libros y reportes |
+| `estados-financieros.png` | Estados financieros |
+| `nube-seguridad.png` | Nube y seguridad |
 
 Las miniaturas de los videos de TikTok se cargan automáticamente (ver abajo).
 
@@ -160,16 +163,122 @@ npm run build   # generar el sitio en dist/
 npm run preview # previsualizar la build
 ```
 
-## 7. Para indexar rápido en Google
+## 7. Checklist para indexar en buscadores
 
-1. Publica el sitio con tu dominio real (paso 1a).
-2. Entra a [Google Search Console](https://search.google.com/search-console),
-   agrega tu dominio y verifica la propiedad.
-3. Envía el sitemap: `https://tudominio.com/sitemap.xml`.
-4. Usa "Inspección de URL → Solicitar indexación" para la portada y las
-   páginas de módulos.
-5. Enlaza la web desde tu perfil de TikTok (@cuadrecontable) y del demo:
-   los enlaces sociales aceleran el descubrimiento del sitio.
+### Antes de enviar URLs
+
+- [ ] Confirmar que `src/utils/site.ts` usa el dominio definitivo.
+- [ ] Ejecutar `npm run build` sin errores.
+- [ ] Verificar que `public/sitemap.xml` usa el mismo dominio.
+- [ ] Verificar que `public/robots.txt` permite rastreo y contiene el sitemap.
+- [ ] Comprobar que todas las páginas tienen título, descripción y canonical.
+- [ ] Publicar el sitio nuevo o los cambios en producción.
+
+Sitemap actual:
+
+```text
+https://cuadreweb.vercel.app/sitemap.xml
+```
+
+### Google Search Console
+
+1. Entra a [Google Search Console](https://search.google.com/search-console).
+2. Agrega la propiedad del dominio actual:
+   ```text
+   https://cuadreweb.vercel.app
+   ```
+3. Verifica la propiedad con el método que Google indique.
+4. Abre **Sitemaps** y envía:
+   ```text
+   sitemap.xml
+   ```
+5. Revisa **Inspección de URL** para probar las rutas importantes.
+6. Usa **Prueba de URL activa** y luego **Solicitar indexación**.
+7. Comprueba el estado con:
+   ```text
+   site:cuadreweb.vercel.app
+   ```
+
+Solicitar indexación no garantiza publicación inmediata ni posicionamiento.
+Google puede tardar varios días o semanas.
+
+Páginas que conviene solicitar primero:
+
+1. `https://cuadreweb.vercel.app/`
+2. `https://cuadreweb.vercel.app/modulos/`
+3. `https://cuadreweb.vercel.app/modulos/contabilidad-general/`
+4. `https://cuadreweb.vercel.app/modulos/facturacion-pagos/`
+5. `https://cuadreweb.vercel.app/modulos/declaracion-iva/`
+6. `https://cuadreweb.vercel.app/modulos/retenciones/`
+7. `https://cuadreweb.vercel.app/modulos/declaracion-islr/`
+8. `https://cuadreweb.vercel.app/modulos/nomina/`
+9. `https://cuadreweb.vercel.app/modulos/tributario-seniat/`
+10. `https://cuadreweb.vercel.app/modulos/igtf/`
+11. `https://cuadreweb.vercel.app/precios/`
+12. `https://cuadreweb.vercel.app/contacto/`
+13. `https://cuadreweb.vercel.app/faq/`
+14. `https://cuadreweb.vercel.app/videos/`
+
+### Bing Webmaster Tools
+
+1. Entra a [Bing Webmaster Tools](https://www.bing.com/webmasters/).
+2. Registra `https://cuadreweb.vercel.app`.
+3. Verifica la propiedad.
+4. En **Sitemaps**, envía:
+   ```text
+   https://cuadreweb.vercel.app/sitemap.xml
+   ```
+5. Usa la inspección de URLs para probar las páginas principales.
+
+Bing puede ayudar a distribuir resultados hacia otros servicios de Microsoft.
+
+### IndexNow
+
+[IndexNow](https://www.indexnow.org/) permite informar cambios rápidamente a
+Bing, Yandex y otros participantes.
+
+1. Genera una clave de IndexNow.
+2. Publica `CLAVE.txt` en la raíz del sitio.
+3. Envía solo URLs nuevas, modificadas o eliminadas.
+4. Para automatizarlo, agrega el envío de URLs al proceso de despliegue.
+
+IndexNow ayuda al descubrimiento de cambios, pero no garantiza que una página
+aparezca en los resultados.
+
+### Yandex Webmaster
+
+Este motor es opcional para el mercado venezolano:
+
+- [Yandex Webmaster](https://webmaster.yandex.com/)
+- [Documentación IndexNow de Yandex](https://yandex.com/support/webmaster/indexing-options/index-now.html)
+
+### Google Perfil de Empresa
+
+Si tienes atención presencial o una dirección física, registra el negocio en:
+
+- [Google Perfil de Empresa](https://www.google.com/business/)
+- [Google Maps](https://www.google.com/maps)
+
+Esto permite aparecer en búsquedas locales. No reemplaza a Search Console.
+
+### Pruebas recomendadas
+
+- [PageSpeed Insights](https://pagespeed.web.dev/)
+- [Prueba de resultados enriquecidos](https://search.google.com/test/rich-results)
+- [Validador de datos estructurados](https://validator.schema.org/)
+- [Inspección de URLs de Google](https://search.google.com/search-console)
+
+### Nombre de dominio propio
+
+Mientras uses `cuadreweb.vercel.app`, puedes indexar sin problema. Para una
+marca más profesional, compra un dominio como `cuadrecontable.com` y después:
+
+1. Configura el dominio en Vercel.
+2. Cambia `SITE.url` en `src/utils/site.ts`.
+3. Actualiza `public/sitemap.xml` y `public/robots.txt`.
+4. Redirecciona permanentemente el dominio anterior al nuevo.
+5. Agrega ambos dominios a Search Console durante la migración.
+6. Solicita indexación de las páginas más importantes del dominio nuevo.
 
 ## 8. Estructura del proyecto
 
