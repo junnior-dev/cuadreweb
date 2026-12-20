@@ -1,13 +1,12 @@
 ---
 // ==========================================================================
-// IMAGEPLACEHOLDER — Espacio en blanco para tus capturas reales del sistema.
-// NO muestra mockups inventados: solo un marco guiado donde luego colocarás
-// tu captura con una etiqueta <img>.
+// IMAGEPLACEHOLDER — Espacio para las capturas reales del sistema.
 //
-// Para colocar tu imagen real, reemplaza el contenido de este componente en
-// la página donde aparezca por, por ejemplo:
-//   <img src="/images/tu-captura.webp" alt="Dashboard de Cuadre" class="rounded-3xl object-cover w-full h-full" />
-// (sube el archivo a public/images/)
+// Sin `src`: muestra un marco punteado guiado (espacio pendiente).
+// Con `src`: muestra la captura real con borde sólido, esquinas
+// redondeadas y sombra. Las capturas del sistema son más altas que el
+// marco, por defecto se anclan arriba (object-top) para que siempre se
+// vea el encabezado del módulo.
 // ==========================================================================
 export interface Props {
   label: string;
@@ -16,6 +15,7 @@ export interface Props {
   src?: string;
   alt?: string;
   loading?: "eager" | "lazy";
+  imgClass?: string; // posición del recorte, ej. "object-top"
 }
 
 const {
@@ -25,11 +25,12 @@ const {
   src,
   alt = label,
   loading = "lazy",
+  imgClass = "object-top",
 } = Astro.props;
 ---
 
 <div
-  class={`relative flex w-full ${aspect} items-center justify-center rounded-3xl border-2 border-dashed border-box-border bg-box-bg shadow-lg shadow-box-shadow ${className}`}
+  class={`relative flex w-full ${aspect} items-center justify-center rounded-3xl ${src ? "border border-box-border" : "border-2 border-dashed border-box-border"} bg-box-bg shadow-lg shadow-box-shadow ${className}`}
 >
   {src ? (
     <img
@@ -37,7 +38,7 @@ const {
       alt={alt}
       loading={loading}
       decoding="async"
-      class="h-full w-full rounded-3xl object-cover"
+      class={`h-full w-full rounded-3xl object-cover ${imgClass}`}
     />
   ) : (
     <>
