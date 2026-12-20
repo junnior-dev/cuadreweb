@@ -273,9 +273,18 @@ export const faqs = [
 //    de TikTok. Mientras "url" esté vacío, se muestra una tarjeta en blanco
 //    lista para que coloques tus propias miniaturas.
 export const tiktokVideos: { url: string; caption: string; thumbnail?: string }[] = [
-  { url: "", caption: "Declaración jurada de ISLR anual en Cuadre" },
-  { url: "", caption: "Módulo de nómina: corridas, recibos y TXT bancario" },
-  { url: "", caption: "Funciones del sistema contable Cuadre para Venezuela" },
+  {
+    url: "https://www.tiktok.com/@cuadrecontable/video/7719160754099850548",
+    caption: "Declaración jurada de ISLR anual en Cuadre",
+  },
+  {
+    url: "https://www.tiktok.com/@cuadrecontable/video/7720458491403488518",
+    caption: "Módulo de nómina: corridas, recibos y TXT bancario",
+  },
+  {
+    url: "https://www.tiktok.com/@cuadrecontable/video/7719355211730439445",
+    caption: "Funciones del sistema contable Cuadre para Venezuela",
+  },
 ];
 
 // --------------------------------------------------------------------------
