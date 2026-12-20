@@ -639,12 +639,58 @@ const chipClass =
     },
     {
       id: "contrato",
-      topic: "Sin permanencia forzosa",
+      topic: "Retiro, cancelación y datos",
       keywords: [
         "contrato", "permanencia", "clausula", "dar de baja", "me puedo salir",
-        "sin permanencia", "mes a mes", "compromiso", "obligacion", "cancelar suscripcion",
+        "salirme", "retirar", "retirarme", "dejar de usar", "ya no quiera usar",
+        "no quiero usar", "no seguir", "cerrar cuenta", "eliminar cuenta",
+        "suspender", "pausar", "pausa", "penalidad", "multa por cancelar",
+        "sin permanencia", "mes a mes", "compromiso", "obligacion",
+        "cancelar suscripcion", "reembolso", "devolucion", "dejar de pagar",
+        "que pasa con mis datos", "me llevo mis datos", "respaldo de mis datos",
       ],
-      answer: `En Cuadre no tienes ataduras de permanencia forzosa: puedes pagar mes a mes o elegir el plan anual para ahorrar 2 meses. Si deseas revisar las condiciones del servicio, consulta ${link("/terminos/", "Términos y condiciones")}.`,
+      answer: `En Cuadre <strong>no hay contratos de permanencia ni penalidades por retirarte</strong>: puedes dejar de renovar cuando quieras, sin ataduras. Antes de cerrar tu cuenta puedes exportar tus libros, reportes y estados financieros en PDF para conservar tu respaldo. Si necesitas una pausa temporal o tienes dudas, consúltalo por WhatsApp o revisa ${link("/terminos/", "Términos y condiciones")}.`,
+    },
+    {
+      id: "permisos",
+      topic: "Roles, permisos y confidencialidad",
+      keywords: [
+        "permiso", "permisos", "rol", "roles", "restringir", "solo lectura",
+        "auxiliar", "auditoria", "bitacora", "quien hizo", "quien borro",
+        "quien modifico", "confidencial", "privacidad", "otros ven mis datos",
+        "quien ve mis datos", "acceso por usuario",
+      ],
+      answer: `Cada cuenta maneja <strong>usuarios ilimitados con roles y permisos</strong>, además de una <strong>bitácora de auditoría</strong> que registra quién creó o modificó cada movimiento. Tus empresas están aisladas y respaldadas en PostgreSQL con conexión SSL. ${link("/modulos/nube-seguridad/", "Ver Nube y Seguridad")}`,
+    },
+    {
+      id: "fiscal-homologacion",
+      topic: "Máquina fiscal e imprenta digital",
+      keywords: [
+        "maquina fiscal", "impresora fiscal", "imprenta digital", "homologado",
+        "homologada", "certificado seniat", "forma libre", "imprimir factura",
+        "sustituye maquina", "facturacion electronica",
+      ],
+      answer: `Cuadre registra y controla tu facturación (Bs, USD y EUR a tasa BCV), cobranzas, IGTF 3% y genera automáticamente los Libros de Compras y Ventas y declaraciones del SENIAT. Si necesitas validar cómo trabajar junto a tu máquina fiscal o imprenta digital, pulsa el botón de WhatsApp y un asesor revisa tu caso exacto. ${link("/modulos/facturacion-pagos/", "Ver Facturación y Pagos")}`,
+    },
+    {
+      id: "bancos-conciliacion",
+      topic: "Bancos, cobranzas y saldos",
+      keywords: [
+        "banco", "bancos", "conciliacion", "conciliacion bancaria", "extracto",
+        "estado de cuenta", "caja chica", "cuentas por pagar",
+        "antiguedad de saldos", "proveedores",
+      ],
+      answer: `Cuadre incluye control de cobranzas, antigüedad de saldos de cuentas por cobrar y por pagar con estados de cuenta en PDF por cliente o proveedor, y reportes contables para tus conciliaciones. ${link("/modulos/libros-reportes/", "Ver Libros y Reportes")}`,
+    },
+    {
+      id: "capacidad-limites",
+      topic: "Capacidad, dispositivos y conexión",
+      keywords: [
+        "limite", "limites", "cuantas facturas", "cuantos asientos", "espacio",
+        "almacenamiento", "se cae internet", "sin internet", "funciona offline",
+        "mac", "iphone", "android", "ios", "linux",
+      ],
+      answer: `Cuadre funciona desde cualquier navegador (Windows, Mac, Linux, Android o iPhone) sin instalar nada y sin cobrar por espacio o cantidad de empresas/usuarios. Al ser 100% en la nube requiere conexión a internet; si se corta la luz o se daña tu PC, tu información queda intacta con respaldos diarios automáticos. ${link("/modulos/nube-seguridad/", "Ver Nube y Seguridad")}`,
     },
     {
       id: "soporte",
