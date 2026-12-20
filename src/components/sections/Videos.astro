@@ -1,7 +1,7 @@
 ---
 // ==========================================================================
 // VIDEOS DE TIKTOK — reproducción integrada en la tarjeta (sin modal)
-// - Tarjetas uniformes con miniatura real (oEmbed de TikTok) + botón de play.
+// - Tarjetas uniformes con miniatura real (descargada al compilar el sitio) + play.
 // - Al tocar el play, el reproductor oficial de TikTok (iframe embed/v2) se
 //   carga dentro de la propia tarjeta y el video se reproduce AHÍ MISMO:
 //   sin ventanas emergentes y sin depender del script embed.js (que era la
@@ -23,9 +23,85 @@ function tiktokId(url: string): string | null {
   return m ? m[1] : null;
 }
 
-const videos = tiktokVideos
-  .map((v, i) => ({ ...v, id: tiktokId(v.url), index: i }))
-  .filter((v) => v.id);
+/* --------------------------------------------------------------------------
+   Miniatura del video, resuelta AL COMPILAR (en el servidor de build) y no en
+   el navegador: la API oEmbed de TikTok no permite fetch desde el navegador
+   (bloqueo de CORS) y por eso las tarjetas quedaban en azul. Aquí el servidor
+   descarga la portada real y la incrusta en el HTML como imagen inline (data
+   URI): el visitante SIEMPRE ve la portada al instante y el navegador no
+   depende de TikTok. Orden: 1) campo "thumbnail" del video (si existe),
+   2) tikwm.com (portada vertical completa), 3) oEmbed oficial de TikTok.
+   Si nada responde, la tarjeta muestra su fondo de marca (nunca se rompe).
+   -------------------------------------------------------------------------- */
+function fetchWithTimeout(url: string, ms = 8000): Promise<Response> {
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), ms);
+  return fetch(url, {
+    signal: ctrl.signal,
+    headers: {
+      "User-Agent":
+        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36",
+    },
+  }).finally(() => clearTimeout(timer));
+}
+
+async function bytesToDataUri(url: string): Promise<string | null> {
+  const res = await fetchWithTimeout(url);
+  if (!res.ok) return null;
+  const buf = Buffer.from(await res.arrayBuffer());
+  if (buf.length < 1000) return null; /* respuesta vacía o de error */
+  const type = (res.headers.get("content-type") || "image/webp").split(";")[0];
+  return `data:${type};base64,${buf.toString("base64")}`;
+}
+
+async function fetchThumbDataUri(id: string): Promise<string | null> {
+  const videoUrl = `https://www.tiktok.com/@cuadrecontable/video/${id}`;
+  /* Fuente 1: tikwm (devuelve la portada vertical completa del video) */
+  try {
+    const res = await fetchWithTimeout(
+      `https://www.tikwm.com/api/?url=${encodeURIComponent(videoUrl)}`,
+    );
+    if (res.ok) {
+      const json = (await res.json()) as any;
+      let cover: string | undefined =
+        json?.data?.origin_cover || json?.data?.cover;
+      if (cover && cover.startsWith("//")) cover = "https:" + cover;
+      if (cover) {
+        const uri = await bytesToDataUri(cover);
+        if (uri) return uri;
+      }
+    }
+  } catch {
+    /* sigue con la siguiente fuente */
+  }
+  /* Fuente 2: oEmbed oficial de TikTok (al compilar sí permite el fetch) */
+  try {
+    const res = await fetchWithTimeout(
+      `https://www.tiktok.com/oembed?url=${encodeURIComponent(videoUrl)}`,
+    );
+    if (res.ok) {
+      const json = (await res.json()) as any;
+      if (json?.thumbnail_url) {
+        const uri = await bytesToDataUri(json.thumbnail_url as string);
+        if (uri) return uri;
+      }
+    }
+  } catch {
+    /* sin miniatura: la tarjeta usa su fondo de marca */
+  }
+  return null;
+}
+
+const videos = (
+  await Promise.all(
+    tiktokVideos.map(async (v, i) => {
+      const id = tiktokId(v.url);
+      const thumb =
+        (v.thumbnail || (id ? await fetchThumbDataUri(id) : null)) || null;
+      return { ...v, id, index: i, thumb };
+    }),
+  )
+).filter((v) => v.id);
 const hasVideos = videos.length > 0;
 ---
 
@@ -62,17 +138,16 @@ const hasVideos = videos.length > 0;
                 data-play-btn
                 aria-label={`Reproducir aquí mismo: ${video.caption}`}
               >
-                <img
-                  src=""
-                  alt=""
-                  class="absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-500"
-                  data-tiktok-thumb
-                  data-tiktok-url={video.url}
-                  loading="lazy"
-                  decoding="async"
-                  referrerpolicy="no-referrer"
-                  aria-hidden="true"
-                />
+                {video.thumb && (
+                  <img
+                    src={video.thumb}
+                    alt=""
+                    class="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    loading="lazy"
+                    decoding="async"
+                    aria-hidden="true"
+                  />
+                )}
                 <!-- Overlay inferior con la cuenta -->
                 <span
                   class="absolute inset-x-0 bottom-0 flex items-center gap-2 bg-gradient-to-t from-black/75 via-black/35 to-transparent px-4 pb-3 pt-10"
@@ -140,41 +215,6 @@ const hasVideos = videos.length > 0;
     (function () {
       var cards = document.querySelectorAll("[data-video-card]");
       if (!cards.length) return;
-
-      /* ---------- Miniaturas profesionales (oEmbed de TikTok) ---------- */
-      function loadThumb(img) {
-        var url = img.getAttribute("data-tiktok-url");
-        if (!url) return;
-        var ctrl = new AbortController();
-        var timer = setTimeout(function () {
-          ctrl.abort();
-        }, 7000);
-        fetch("https://www.tiktok.com/oembed?url=" + encodeURIComponent(url), {
-          signal: ctrl.signal,
-        })
-          .then(function (r) {
-            if (!r.ok) throw new Error("oembed " + r.status);
-            return r.json();
-          })
-          .then(function (data) {
-            if (!data || !data.thumbnail_url) return;
-            img.onload = function () {
-              img.classList.remove("opacity-0");
-            };
-            img.src = data.thumbnail_url;
-          })
-          .catch(function () {
-            /* Sin miniatura: queda el fondo de marca de la tarjeta */
-          })
-          .finally(function () {
-            clearTimeout(timer);
-          });
-      }
-      document
-        .querySelectorAll("img[data-tiktok-thumb]")
-        .forEach(function (img) {
-          loadThumb(img);
-        });
 
       /* ---------- Reproducción integrada: la tarjeta se convierte en el reproductor ---------- */
       function stopCard(card) {
