@@ -1174,9 +1174,12 @@ const chipClass =
     ],
   };
 
-  // --- Memoria local (localStorage) + contexto para WhatsApp ---------------
-  const STORAGE_KEY = "cuadre_chat_profile_v2";
-  const MEMORY_TTL_MS = 7 * 24 * 60 * 60 * 1000;
+  // --- Memoria de sesión (sessionStorage) + contexto para WhatsApp ----------
+  // Se usa sessionStorage (y no localStorage) por seguridad y privacidad:
+  // los datos viven solo en la pestaña actual mientras navega por el sitio
+  // y se borran automáticamente al cerrar la pestaña o tras 30 min inactivo.
+  const STORAGE_KEY = "cuadre_chat_session_v1";
+  const MEMORY_TTL_MS = 30 * 60 * 1000;
 
   type ChatMessage = {
     sender: "user" | "bot";
@@ -1199,20 +1202,19 @@ const chipClass =
 
   const loadProfile = (): UserProfile => {
     try {
-      const raw =
-        window.localStorage.getItem(STORAGE_KEY) ??
-        window.localStorage.getItem("cuadre_chat_profile_v1");
+      // Limpiar restos previos en localStorage para no dejar datos en equipos compartidos
+      window.localStorage.removeItem("cuadre_chat_profile_v1");
+      window.localStorage.removeItem("cuadre_chat_profile_v2");
+
+      const raw = window.sessionStorage.getItem(STORAGE_KEY);
       if (raw) {
         const parsed = JSON.parse(raw) as Partial<UserProfile>;
         const expired =
           typeof parsed.updatedAt === "number" &&
           Date.now() - parsed.updatedAt > MEMORY_TTL_MS;
         if (expired) {
-          return {
-            name: typeof parsed.name === "string" ? parsed.name : undefined,
-            history: [],
-            messages: [],
-          };
+          window.sessionStorage.removeItem(STORAGE_KEY);
+          return { history: [], messages: [] };
         }
         return {
           name: typeof parsed.name === "string" ? parsed.name : undefined,
@@ -1237,9 +1239,17 @@ const chipClass =
   const saveProfile = (p: UserProfile) => {
     try {
       p.updatedAt = Date.now();
-      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(p));
+      window.sessionStorage.setItem(STORAGE_KEY, JSON.stringify(p));
     } catch {
-      // Ignorar si localStorage no está disponible
+      // Ignorar si sessionStorage no está disponible
+    }
+  };
+
+  const clearProfileStorage = () => {
+    try {
+      window.sessionStorage.removeItem(STORAGE_KEY);
+    } catch {
+      // Ignorar
     }
   };
 
@@ -1499,7 +1509,7 @@ const chipClass =
       chips.scrollLeft = 0;
     };
 
-    // Hidratar conversación previa guardada en localStorage al cambiar de página
+    // Hidratar conversación previa de la sesión actual al navegar entre páginas
     if (profile.messages.length) {
       for (const m of profile.messages) {
         if (m.sender === "user") addUserMsg(m.text);
@@ -1510,10 +1520,17 @@ const chipClass =
 
     resetBtn.addEventListener("click", () => {
       if (awaitingReply) return;
+      profile.name = undefined;
+      profile.role = undefined;
+      profile.volume = undefined;
+      profile.currentSystem = undefined;
+      profile.askedName = false;
+      profile.lastIntentId = undefined;
       profile.history = [];
       profile.messages = [];
-      profile.lastIntentId = undefined;
-      saveProfile(profile);
+      lastIntent = null;
+      justAskedName = false;
+      clearProfileStorage();
       messagesEl.querySelectorAll("[data-wa-msg]").forEach((el) => el.remove());
       renderWelcome();
       renderChips();
