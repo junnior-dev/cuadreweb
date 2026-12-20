@@ -32,7 +32,7 @@ export const stats = [
   {
     value: "0",
     label: "Instalaciones, servidores o licencias por PC",
-    icon: `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6"><path stroke-linecap="round" stroke-linejoin="round" d="M5.25 14.25h13.5m-13.5 0a3 3 0 01-3-3m3 3a3 3 0 100 6h13.5a3 3 0 100-6m-16.5-3a3 3 0 013-3h13.5a3 3 0 013 3m-19.5 0a4.5 4.5 0 01.9-2.7L5.737 5.1a3.375 3.375 0 012.7-1.35h7.126c1.062 0 2.062.5 2.7 1.35l2.587 3.45a4.5 4.5 0 01.9 2.7m0 0a3 3 0 01-3 3m0 3h.008v.008h-.008v-.008zm0-6h.008v.008h-.008v-.008zm-3 6h.008v.008h-.008v-.008zm0-6h.008v.008h-.008v-.008z" /></svg>`,
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6"><path stroke-linecap="round" stroke-linejoin="round" d="M5.25 14.25h13.5m-13.5 0a3 3 0 01-3-3m3 3a3 3 0 100 6h13.5a3 3 0 100-6m-16.5-3a3 3 0 01.9-2.7L5.737 5.1a3.375 3.375 0 012.7-1.35h7.126c1.062 0 2.062.5 2.7 1.35l2.587 3.45a4.5 4.5 0 01.9 2.7m0 0a3 3 0 01-3 3m0 3h.008v.008h-.008v-.008zm0-6h.008v.008h-.008v-.008zm-3 6h.008v.008h-.008v-.008zm0-6h.008v.008h-.008v-.008z" /></svg>`,
   },
 ];
 
@@ -124,7 +124,7 @@ export const benefits = [
   {
     title: "Todos tus clientes en una cuenta",
     text: "Empresas y usuarios ilimitados sin recargos: mientras otros cobran por cada RIF, tu cartera completa trabaja con la misma mensualidad.",
-    icon: `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 21h19.5m-18-18v18m10.5-18v18m6-13.5V21M6.75 6.75h.75m-.75 3h.75m-.75 3h.75m3-6h.75m-.75 3h.75m-.75 3h.75M6.75 21v-3.375c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21" /></svg>`,
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 21h19.5m-18-18v18m10.5-18v18m6-13.5V21M6.75 6.75h.75m-.75 3h.75m-.75 3h.75m3-6h.75m-.75 3h.75m-.75 3h.75M6.75 21v-3.375c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125 1.125 1.125 1.125V21" /></svg>`,
   },
   {
     title: "Tasa BCV automática todo el día",
@@ -192,11 +192,11 @@ export const complianceBadges = [
 // PRECIOS (según la propuesta comercial del sistema)
 // --------------------------------------------------------------------------
 export const pricing = {
-  activation: "$300",
-  activationFull: "$375",
+  activation: "$150",
+  activationFull: "$225",
   monthly: "$75",
   annual: "$750",
-  annualFirstDay: "$1.050",
+  annualFirstDay: "$900",
   included: [
     "Empresas y usuarios ilimitados",
     "Hosting en la nube 24/7 con SSL",
@@ -250,7 +250,7 @@ export const faqs = [
   },
   {
     q: "¿Cuánto cuesta Cuadre?",
-    a: "El Plan Nube Cuadre incluye empresas y usuarios ilimitados: activación con parametrización y capacitación por $300 más el primer mes de $75 (total día 1: $375), y $75/mes a partir del mes 2. Con pago anual ($750) ahorras 2 meses. Se factura en bolívares a la tasa oficial BCV del día.",
+    a: "El Plan Nube Cuadre incluye empresas y usuarios ilimitados: activación con parametrización y capacitación por $150 más el primer mes de $75 (total día 1: $225), y $75/mes a partir del mes 2. Con pago anual ($750) ahorras 2 meses. Se factura en bolívares a la tasa oficial BCV del día.",
   },
   {
     q: "¿Cómo se paga en Venezuela?",
@@ -269,9 +269,9 @@ export const faqs = [
 // 1) Abre tu perfil de TikTok y copia el enlace del video (Compartir → Copiar enlace).
 //    Ejemplo: https://www.tiktok.com/@cuadrecontable/video/1234567890123456789
 // 2) Pega ese enlace en "url" y escribe el título en "caption".
-// 3) El sitio convierte automáticamente el enlace en un reproductor oficial
-//    de TikTok. Mientras "url" esté vacío, se muestra una tarjeta en blanco
-//    lista para que coloques tus propias miniaturas.
+// 3) El sitio convierte automáticamente el enlace en una tarjeta con miniatura
+//    y botón de play; el reproductor oficial de TikTok se abre en una ventana
+//    modal al hacer clic.
 export const tiktokVideos: { url: string; caption: string; thumbnail?: string }[] = [
   {
     url: "https://www.tiktok.com/@cuadrecontable/video/7719160754099850548",
