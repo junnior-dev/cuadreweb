@@ -8,6 +8,7 @@ import Title from "../../components/shared/Title.astro";
 import ImagePlaceholder from "../../components/shared/ImagePlaceholder.astro";
 import Service from "../../components/cards/Service.astro";
 import CTA from "../../components/sections/CTA.astro";
+import Icon from "../../components/shared/Icon.astro";
 import { modulePages, moduleShortTitles } from "../../utils/data";
 import { capturasModulo } from "../../utils/capturas";
 import { pageUrl, waLink } from "../../utils/site";
@@ -130,14 +131,14 @@ const waMsg = waLink(
         <div class="grid gap-6 sm:grid-cols-2 lg:gap-8" data-reveal-group>
           {
             features.map((feature) => (
-              <div class="relative overflow-hidden rounded-3xl border border-box-border bg-box-bg p-5 shadow-sm sm:p-6">
-                <span class="mb-3 flex h-9 w-9 items-center justify-center rounded-full bg-box-bg font-bold text-primary" aria-hidden="true">
-                  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="h-5 w-5">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
-                  </svg>
+              <div class="flex items-start gap-4 rounded-2xl border border-box-border bg-box-bg p-4 shadow-sm sm:p-5">
+                <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary text-white shadow-sm shadow-primary/20" aria-hidden="true">
+                  <Icon name="lucide:check" size={20} />
                 </span>
-                <span class="mb-1 block font-bold text-heading-2">{feature.title}</span>
-                <p class="font-medium text-heading-3">{feature.text}</p>
+                <div class="min-w-0">
+                  <h3 class="text-base font-bold leading-snug text-heading-2">{feature.title}</h3>
+                  <p class="mt-1.5 text-sm font-medium leading-relaxed text-heading-3">{feature.text}</p>
+                </div>
               </div>
             ))
           }
