@@ -114,11 +114,11 @@ export const benefits = [
   {
     title: "Declara en minutos, no en días",
     text: "Forma 30 determinada, TXT de retenciones de IVA, XML + Planilla ARC del ISLR y planillas en PDF: los formatos oficiales del SENIAT listos para cargar al portal.",
-    icon: `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>`,
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" /></svg>`,
   },
   {
     title: "Nómina calculada según la ley",
-    text: "IVSS, FAOV, INCES, LOPCYMAT y LPPSS con topes legales, prestaciones según la LOTTT art. 142 y liquidaciones con las dos opciones: la base legal ya está aplicada.",
+    text: "IVSS, paro forzoso, FAOV, INCES, LOPCYMAT y LPPSS con sus topes legales, la garantía de prestaciones según la LOTTT art. 142, vacaciones, bono de fin de año, utilidades, retención de ISLR a empleados (Decreto 1.808) y liquidaciones, con asientos contables automáticos.",
     icon: `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6"><path stroke-linecap="round" stroke-linejoin="round" d="M10.125 2.25h-4.5c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c-.504 0-1.125-.504-1.125-1.125v-9M10.125 2.25h.375a9 9 0 019 9v.375M10.125 2.25A3.375 3.375 0 0113.5 5.625v1.5c0 1.06.86 1.922 1.922 1.922h1.5A3.375 3.375 0 0120.298 10.5" /><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v3m6-3v3m-3-5.25v9.75" /></svg>`,
   },
   {
@@ -196,7 +196,6 @@ export const pricing = {
   activationFull: "$225",
   monthly: "$75",
   annual: "$750",
-  annualFirstDay: "$900",
   included: [
     "Empresas y usuarios ilimitados",
     "Hosting en la nube 24/7 con SSL",
@@ -250,7 +249,7 @@ export const faqs = [
   },
   {
     q: "¿Cuánto cuesta Cuadre?",
-    a: "El Plan Nube Cuadre incluye empresas y usuarios ilimitados: activación con parametrización y capacitación por $150 más el primer mes de $75 (total día 1: $225), y $75/mes a partir del mes 2. Con pago anual ($750) ahorras 2 meses. Se factura en bolívares a la tasa oficial BCV del día.",
+    a: "El Plan Nube Cuadre incluye empresas y usuarios ilimitados. Pago mensual: activación con parametrización y capacitación por $150 más el primer mes de $75 (total día 1: $225), y $75/mes a partir del mes 2. Pago anual: $750 al año en un solo pago; en vez de pagar la activación más $75 cada mes, te ahorras 2 meses. Se factura en bolívares a la tasa oficial BCV del día.",
   },
   {
     q: "¿Cómo se paga en Venezuela?",
@@ -269,9 +268,13 @@ export const faqs = [
 // 1) Abre tu perfil de TikTok y copia el enlace del video (Compartir → Copiar enlace).
 //    Ejemplo: https://www.tiktok.com/@cuadrecontable/video/1234567890123456789
 // 2) Pega ese enlace en "url" y escribe el título en "caption".
-// 3) El sitio convierte automáticamente el enlace en una tarjeta con miniatura
-//    y botón de play; al tocarlo, el video se reproduce ahí mismo dentro de la
-//    propia tarjeta (sin modal).
+// 3) La tarjeta muestra la portada REAL del video: al compilar el sitio, el
+//    servidor descarga la miniatura y la incrusta en el HTML (el navegador no
+//    pide nada a TikTok, porque su API oEmbed bloquea CORS y por eso antes se
+//    veían azules). Opcional: fija una miniatura manual con el campo
+//    "thumbnail" (URL de imagen). Si una miniatura no se consigue, la tarjeta
+//    muestra su fondo de marca; al tocar la tarjeta, el video se reproduce
+//    ahí mismo, sin modal.
 export const tiktokVideos: { url: string; caption: string; thumbnail?: string }[] = [
   {
     url: "https://www.tiktok.com/@cuadrecontable/video/7719160754099850548",
