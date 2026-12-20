@@ -81,7 +81,10 @@ const chipClass =
       aria-atomic="false"
     >
       <!-- Mensaje de bienvenida -->
-      <div class="max-w-[88%] self-start rounded-2xl rounded-bl-md border border-box-border bg-white px-3.5 py-2.5 text-[13px] leading-relaxed text-heading-2 shadow-sm dark:border-white/10 dark:bg-white/10 dark:text-gray-100">
+      <div
+        data-wa-welcome
+        class="max-w-[88%] self-start rounded-2xl rounded-bl-md border border-box-border bg-white px-3.5 py-2.5 text-[13px] leading-relaxed text-heading-2 shadow-sm dark:border-white/10 dark:bg-white/10 dark:text-gray-100"
+      >
         ¡Hola! Soy el asistente de Cuadre. Pregúntame lo que necesites sobre el
         sistema: precios, módulos, SENIAT, nómina, demo o migración desde Excel.
         También puedes elegir un tema abajo.
@@ -902,9 +905,103 @@ const chipClass =
 
   const MIN_SCORE = 1;
 
-  // --- Contexto para el mensaje de WhatsApp --------------------------------
-  const context = {
-    history: [] as { topic: string; question: string }[],
+  // --- Memoria local (localStorage) + contexto para WhatsApp ---------------
+  const STORAGE_KEY = "cuadre_chat_profile_v1";
+
+  type UserProfile = {
+    name?: string;
+    role?: string;
+    askedName?: boolean;
+    lastIntentId?: string;
+    history: { topic: string; question: string }[];
+  };
+
+  const loadProfile = (): UserProfile => {
+    try {
+      const raw = window.localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw) as Partial<UserProfile>;
+        return {
+          name: typeof parsed.name === "string" ? parsed.name : undefined,
+          role: typeof parsed.role === "string" ? parsed.role : undefined,
+          askedName: Boolean(parsed.askedName),
+          lastIntentId:
+            typeof parsed.lastIntentId === "string" ? parsed.lastIntentId : undefined,
+          history: Array.isArray(parsed.history) ? parsed.history.slice(-8) : [],
+        };
+      }
+    } catch {
+      // Modo privado o almacenamiento deshabilitado
+    }
+    return { history: [] };
+  };
+
+  const saveProfile = (p: UserProfile) => {
+    try {
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(p));
+    } catch {
+      // Ignorar si localStorage no está disponible
+    }
+  };
+
+  const profile = loadProfile();
+
+  const escapeHtml = (value: string) =>
+    value
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+
+  const titleCase = (value: string) =>
+    value
+      .trim()
+      .split(/\s+/)
+      .map((w) => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase())
+      .join(" ");
+
+  const NON_NAME_WORDS = new Set([
+    "contador", "contadora", "contadores", "empresa", "empresas", "cliente",
+    "clientes", "nuevo", "nueva", "contribuyente", "especial", "ordinario",
+    "venezuela", "caracas", "valencia", "maracaibo", "hola", "buenas", "si",
+    "no", "ok", "okey", "gracias", "precio", "precios", "demo", "nomina",
+    "seniat", "iva", "islr", "igtf", "ayuda", "info", "informacion", "nada",
+    "nadie", "anonimo", "un", "una", "el", "la", "de", "del", "que",
+  ]);
+
+  const extractName = (raw: string, allowBareName: boolean): string | null => {
+    const trimmed = raw.trim();
+    const explicit = trimmed.match(
+      /(?:^|[.,!?\s])(?:me llamo|mi nombre es|llamame|llámame|te habla|hablas con|habla|soy)\s+(?:el\s+|la\s+|contador(?:a)?\s+)?([a-záéíóúñü]{2,}(?:\s+[a-záéíóúñü]{2,}){0,2})/i,
+    );
+    if (explicit) {
+      const candidate = explicit[1].trim();
+      const words = candidate.split(/\s+/);
+      if (!words.some((w) => NON_NAME_WORDS.has(normalize(w)))) {
+        return titleCase(candidate);
+      }
+    }
+    if (allowBareName) {
+      const cleaned = trimmed.replace(/^(?:soy|con|es)\s+/i, "").trim();
+      if (/^[a-záéíóúñü]{2,}(?:\s+[a-záéíóúñü]{2,}){0,2}$/i.test(cleaned)) {
+        const words = cleaned.split(/\s+/);
+        if (!words.some((w) => NON_NAME_WORDS.has(normalize(w)))) {
+          return titleCase(cleaned);
+        }
+      }
+    }
+    return null;
+  };
+
+  const detectRole = (normText: string): string | null => {
+    if (/\b(?:escritorio contable|firma contable|despacho contable)\b/.test(normText))
+      return "Firma / Escritorio contable";
+    if (/\b(?:contador|contadora)\b/.test(normText)) return "Contador(a)";
+    if (/\bcontribuyente especial\b/.test(normText)) return "Contribuyente especial";
+    if (/\bfirma personal\b/.test(normText)) return "Firma personal";
+    if (/\b(?:mi empresa|tengo una empresa|mi negocio|tengo un negocio|mi tienda|farmacia|ferreteria|comercio)\b/.test(normText))
+      return "Empresa / Comercio";
+    return null;
   };
 
   const pageLabel = () => {
@@ -917,10 +1014,13 @@ const chipClass =
     text.length > max ? `${text.slice(0, max - 1)}…` : text;
 
   const buildWaMessage = (topic: string, question: string) => {
-    const lines = ["Hola, vengo de la web de Cuadre.", `Página: ${pageLabel()}`];
+    const lines = ["Hola, vengo de la web de Cuadre."];
+    if (profile.name) lines.push(`Nombre: ${profile.name}`);
+    if (profile.role) lines.push(`Perfil: ${profile.role}`);
+    lines.push(`Página: ${pageLabel()}`);
     if (topic) lines.push(`Tema: ${topic}`);
     if (question) lines.push(`Consulta: ${question}`);
-    const previous = context.history.slice(-4);
+    const previous = profile.history.slice(-4);
     if (previous.length) {
       lines.push("Consultas previas:");
       for (const item of previous) {
@@ -1024,9 +1124,17 @@ const chipClass =
       scrollBottom(true);
     };
 
+    const welcomeEl = widget.querySelector<HTMLElement>("[data-wa-welcome]");
+    if (welcomeEl && profile.name) {
+      welcomeEl.innerHTML = `¡Hola de nuevo, <strong>${escapeHtml(profile.name)}</strong>! 😊 Qué gusto verte por aquí. ¿En qué te ayudo hoy con Cuadre? (precios, SENIAT, nómina, facturación BCV o demo)`;
+    }
+
     // Evita intercambios duplicados mientras el bot está "escribiendo…"
     let awaitingReply = false;
-    let lastIntent: Intent | null = null;
+    let justAskedName = false;
+    let lastIntent: Intent | null = profile.lastIntentId
+      ? findIntentById(profile.lastIntentId)
+      : null;
 
     const botReply = (html: string, waHref?: string, waLabel?: string) => {
       typing.hidden = false;
@@ -1048,7 +1156,56 @@ const chipClass =
     // da prioridad al tema anterior en repreguntas cortas, detecta confusión
     // y deja saludos/cortesía al final para que nunca roben una duda real.
     const resolveReply = (query: string): Reply => {
-      const tokens = tokenize(normalize(query));
+      const norm = normalize(query);
+      const detectedRole = detectRole(norm);
+      if (detectedRole) {
+        profile.role = detectedRole;
+        saveProfile(profile);
+      }
+
+      const detectedName = extractName(query, justAskedName);
+      if (detectedName) {
+        profile.name = detectedName;
+        profile.askedName = true;
+        justAskedName = false;
+        saveProfile(profile);
+
+        // Si además de presentarse hizo una pregunta en el mismo mensaje,
+        // respondemos la pregunta saludándolo por su nombre.
+        const stripped = query
+          .replace(
+            /(?:^|[.,!?\s])(?:me llamo|mi nombre es|llamame|llámame|te habla|hablas con|habla|soy)\s+(?:el\s+|la\s+|contador(?:a)?\s+)?[a-záéíóúñü]{2,}(?:\s+[a-záéíóúñü]{2,}){0,2}/i,
+            " ",
+          )
+          .trim();
+        const extraTokens = tokenize(normalize(stripped));
+        if (extraTokens.length >= 2) {
+          let extraBest: { intent: Intent; score: number } | null = null;
+          for (const intent of INTENTS.filter((i) => !i.quickOnly && !i.isSmalltalk)) {
+            const s = scoreIntent(extraTokens, intent);
+            if (s > 0 && (!extraBest || s > extraBest.score)) {
+              extraBest = { intent, score: s };
+            }
+          }
+          if (extraBest && extraBest.score >= MIN_SCORE) {
+            lastIntent = extraBest.intent;
+            return {
+              topic: extraBest.intent.topic,
+              answer: `¡Mucho gusto, <strong>${escapeHtml(detectedName)}</strong>! 😊 ${extraBest.intent.answer}`,
+            };
+          }
+        }
+
+        return {
+          topic: lastIntent?.topic ?? "Saludo",
+          answer: `¡Mucho gusto, <strong>${escapeHtml(detectedName)}</strong>! 😊 Qué bueno conversar contigo. Cuéntame, ¿qué te gustaría saber sobre Cuadre? (precios, SENIAT, nómina, facturación BCV, demo o cómo empezar)`,
+          waLabel: "Hablar por WhatsApp",
+        };
+      }
+
+      justAskedName = false;
+
+      const tokens = tokenize(norm);
       const domainScores = INTENTS.filter(
         (i) => !i.quickOnly && !i.isSmalltalk,
       ).map((intent) => ({
@@ -1073,12 +1230,13 @@ const chipClass =
 
       const joined = ` ${tokens.join(" ")} `;
       const confused = CONFUSION.some((p) => joined.includes(` ${normalize(p)} `));
+      const namePrefix = profile.name ? `, <strong>${escapeHtml(profile.name)}</strong>` : "";
 
       if (best && best.score >= MIN_SCORE && !(confused && best.score < 3)) {
         lastIntent = best.intent;
         const answer =
           hasGreeting && !/^[¡!]*hola/i.test(best.intent.answer)
-            ? `¡Hola! Con gusto. ${best.intent.answer}`
+            ? `¡Hola${namePrefix}! Con gusto. ${best.intent.answer}`
             : best.intent.answer;
         return { topic: best.intent.topic, answer };
       }
@@ -1087,14 +1245,13 @@ const chipClass =
         if (lastIntent) {
           return {
             topic: lastIntent.topic,
-            answer: `Sin problema, vamos con calma. Sobre <strong>${lastIntent.topic}</strong>: ¿qué parte quieres que te aclare? Puedes preguntarme con tus palabras (aunque sea informal) o pulsar el botón para que un asesor te lo explique paso a paso por WhatsApp.`,
+            answer: `Sin problema${namePrefix}, vamos con calma. Sobre <strong>${lastIntent.topic}</strong>: ¿qué parte quieres que te aclare? Puedes preguntarme con tus palabras (aunque sea informal) o pulsar el botón para que un asesor te lo explique paso a paso por WhatsApp.`,
             waLabel: "Que me explique un asesor",
           };
         }
         return {
           topic: "Consulta general",
-          answer:
-            "Sin problema. Escríbeme tu duda con tus palabras y te oriento (precios, módulos, SENIAT, nómina, demo, migración desde Excel…). Si prefieres, un asesor de Cuadre te responde por WhatsApp.",
+          answer: `Sin problema${namePrefix}. Escríbeme tu duda con tus palabras y te oriento (precios, módulos, SENIAT, nómina, demo, migración desde Excel…). Si prefieres, un asesor de Cuadre te responde por WhatsApp.`,
           waLabel: "Hablar por WhatsApp",
         };
       }
@@ -1102,7 +1259,7 @@ const chipClass =
       if (followUp && lastIntent) {
         return {
           topic: lastIntent.topic,
-          answer: `Sobre <strong>${lastIntent.topic}</strong>: ${lastIntent.answer}`,
+          answer: `Sobre <strong>${lastIntent.topic}</strong>${namePrefix}: ${lastIntent.answer}`,
         };
       }
 
@@ -1114,9 +1271,15 @@ const chipClass =
         }
       }
       if (bestSmalltalk && bestSmalltalk.score >= MIN_SCORE) {
+        let answer = bestSmalltalk.intent.answer;
+        if (profile.name && bestSmalltalk.intent.id === "saludo") {
+          answer = `¡Hola, <strong>${escapeHtml(profile.name)}</strong>! Qué gusto saludarte. 😊 ¿En qué te ayudo hoy con Cuadre? (precios, módulos, SENIAT, nómina, tasa BCV o demo)`;
+        } else if (profile.name && bestSmalltalk.intent.id === "agradecimiento") {
+          answer = `¡A la orden, <strong>${escapeHtml(profile.name)}</strong>! 😊 Si te surge otra duda sobre Cuadre, escríbeme por aquí o pulsa el botón para hablar directo con un asesor por WhatsApp.`;
+        }
         return {
           topic: bestSmalltalk.intent.topic,
-          answer: bestSmalltalk.intent.answer,
+          answer,
           waLabel: "Hablar por WhatsApp",
         };
       }
@@ -1128,13 +1291,21 @@ const chipClass =
       };
     };
 
-    // Responde una consulta y prepara el enlace de WhatsApp con todo el
-    // contexto (página, tema, consulta y preguntas previas de la sesión).
+    // Responde una consulta, guarda el contexto en localStorage y prepara el
+    // enlace de WhatsApp con todo el historial de la conversación.
     const respond = (reply: Reply, question: string) => {
+      let answerHtml = reply.answer;
+      if (!profile.name && !profile.askedName && profile.history.length >= 1) {
+        profile.askedName = true;
+        justAskedName = true;
+        answerHtml += `<br><span class="mt-1.5 block text-[12px] text-heading-3">Por cierto, ¿con quién tengo el gusto de hablar? 😊</span>`;
+      }
       const waHref = waUrl(buildWaMessage(reply.topic, question));
-      context.history.push({ topic: reply.topic, question });
-      if (context.history.length > 8) context.history.shift();
-      botReply(reply.answer, waHref, reply.waLabel);
+      profile.history.push({ topic: reply.topic, question });
+      if (profile.history.length > 8) profile.history.shift();
+      if (lastIntent) profile.lastIntentId = lastIntent.id;
+      saveProfile(profile);
+      botReply(answerHtml, waHref, reply.waLabel);
     };
 
     chips.addEventListener("click", (e) => {
