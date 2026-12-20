@@ -25,7 +25,7 @@ const {
   src,
   alt = label,
   loading = "lazy",
-  imgClass = "object-top",
+  imgClass = "object-contain object-top",
 } = Astro.props;
 ---
 
@@ -38,7 +38,7 @@ const {
       alt={alt}
       loading={loading}
       decoding="async"
-      class={`h-full w-full rounded-3xl object-cover ${imgClass}`}
+      class={`h-full w-full rounded-3xl ${imgClass}`}
     />
   ) : (
     <>
