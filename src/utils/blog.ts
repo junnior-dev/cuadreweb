@@ -49,7 +49,7 @@ export const posts: BlogPost[] = [
     title: "Checklist de cierre contable mensual en Venezuela",
     h1: "Checklist de cierre contable mensual para contadores en Venezuela",
     description:
-      "Lista práctica para cerrar el mes contable de tus clientes en Venezuela: conciliaciones, tasa BCV, libros fiscales, retenciones, nómina y estados financieros.",
+      "Guía para cerrar el mes contable de tus clientes en Venezuela: conciliaciones, tasa BCV, libros fiscales, retenciones, nómina y estados financieros.",
     published: "2026-12-20",
     updated: "2026-12-20",
     minutes: 5,
@@ -279,7 +279,7 @@ export const posts: BlogPost[] = [
     title: "Nómina en Venezuela: qué debe calcular tu sistema",
     h1: "Nómina en Venezuela: qué debe calcular tu sistema para cumplir la ley",
     description:
-      "Conceptos que debe cubrir un sistema de nómina en Venezuela: LOTTT, IVSS, FAOV, INCES, LOPCYMAT, prestaciones sociales, utilidades, vacaciones y liquidaciones.",
+      "Lo que debe calcular un sistema de nómina en Venezuela: LOTTT, IVSS, FAOV, INCES, LOPCYMAT, prestaciones sociales, utilidades, vacaciones y liquidaciones.",
     published: "2026-12-20",
     updated: "2026-12-20",
     minutes: 5,
