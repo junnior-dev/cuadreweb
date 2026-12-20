@@ -60,7 +60,13 @@ const articleJsonLd = {
 
 const moduleHref = `/modulos/${post.moduleSlug}/`;
 const moduleName = moduleShortTitles[post.moduleSlug] ?? post.moduleLabel;
-const others = posts.filter((p) => p.slug !== post.slug).slice(0, 3);
+const relatedPosts = [
+  ...(post.related ?? [])
+    .map((slug) => posts.find((p) => p.slug === slug))
+    .filter((p): p is (typeof posts)[number] => Boolean(p && p.slug !== post.slug)),
+  ...posts.filter((p) => p.slug !== post.slug && !(post.related ?? []).includes(p.slug)),
+];
+const others = relatedPosts.slice(0, 3);
 ---
 
 <Layout

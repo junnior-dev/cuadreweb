@@ -38,6 +38,8 @@ export interface BlogPost {
   moduleSlug: string;
   moduleLabel: string;
   closing: string;
+  /** Slugs de artículos relacionados: se priorizan en "Sigue leyendo" */
+  related?: string[];
 }
 
 export const BLOG_DISCLAIMER =
@@ -73,12 +75,14 @@ export const posts: BlogPost[] = [
         paragraphs: [
           "En Venezuela casi todo cliente tiene operaciones en más de una moneda. Registra cada operación con la tasa oficial del BCV de su fecha y mantén un criterio fijo para fines de semana y feriados. Una tasa mal aplicada se arrastra a facturas, libros, retenciones y estados financieros.",
         ],
+        html: `<p>Cómo tratar fines de semana, feriados y el diferencial cambiario está explicado en la guía de <a class="font-bold text-primary underline underline-offset-4" href="/blog/tasa-bcv-en-la-contabilidad-venezuela/">tasa BCV en la contabilidad</a>.</p>`,
       },
       {
         h2: "3. Cuadra los libros fiscales contra la contabilidad",
         paragraphs: [
           "Antes de preparar cualquier declaración, el Libro de Ventas y el Libro de Compras deben coincidir con los saldos contables de ventas, compras y crédito o débito fiscal. Las diferencias que se descubren después de declarar cuestan mucho más que las que se corrigen antes.",
         ],
+        html: `<p>Si las diferencias aparecen en el <a class="font-bold text-primary underline underline-offset-4" href="/blog/validar-rif-seniat-libros-compras-ventas/">Libro de Compras y Ventas</a> o en las <a class="font-bold text-primary underline underline-offset-4" href="/blog/planilla-arc-xml-retenciones-islr-seniat/">retenciones de ISLR</a>, revisa esas guías antes de declarar. Y si estás evaluando con qué sistema cerrar el mes, compara en la guía de <a class="font-bold text-primary underline underline-offset-4" href="/blog/software-contable-venezuela-cuanto-cuesta-como-elegir/">software contable en Venezuela</a>.</p>`,
       },
       {
         h2: "4. Nómina, provisiones y ajustes",
@@ -112,6 +116,11 @@ export const posts: BlogPost[] = [
     moduleLabel: "Contabilidad General",
     closing:
       "Guarda esta lista como plantilla y úsala con cada cliente: lo que se repite se puede automatizar.",
+    related: [
+      "validar-rif-seniat-libros-compras-ventas",
+      "tasa-bcv-en-la-contabilidad-venezuela",
+      "planilla-arc-xml-retenciones-islr-seniat",
+    ],
   },
   {
     slug: "sistema-contable-nube-o-escritorio-venezuela",
@@ -148,6 +157,7 @@ export const posts: BlogPost[] = [
         paragraphs: [
           "Compara el costo total, no solo el precio de lista. Un sistema de escritorio puede sumar licencias por equipo, servidor, soporte técnico y cobros por cada empresa o RIF adicional. Antes de decidir, calcula cuántas empresas llevas hoy y cuántas llevarás en dos años.",
         ],
+        html: `<p>Los modelos de cobro, los costos que suelen quedar ocultos y una metodología para comparar proveedores están en la guía de <a class="font-bold text-primary underline underline-offset-4" href="/blog/software-contable-venezuela-cuanto-cuesta-como-elegir/">software contable en Venezuela: cuánto cuesta y cómo elegir</a>.</p>`,
       },
       {
         h2: "Dónde el escritorio todavía tiene sentido",
@@ -170,6 +180,11 @@ export const posts: BlogPost[] = [
     moduleLabel: "Nube y Seguridad",
     closing:
       "La mejor prueba sigue siendo usar el sistema con un caso real tuyo antes de comprometerte.",
+    related: [
+      "software-contable-venezuela-cuanto-cuesta-como-elegir",
+      "checklist-cierre-contable-mensual-venezuela",
+      "tasa-bcv-en-la-contabilidad-venezuela",
+    ],
   },
   {
     slug: "tasa-bcv-en-la-contabilidad-venezuela",
@@ -216,12 +231,18 @@ export const posts: BlogPost[] = [
         paragraphs: [
           "La forma más segura de evitar errores es que la tasa se aplique de forma automática en facturas, asientos y libros, con un historial que puedas imprimir como soporte. Así, la tasa deja de depender de que alguien la busque y la escriba cada día.",
         ],
+        html: `<p>Esa lógica de una sola fuente de datos es la misma que evita descuadres en los <a class="font-bold text-primary underline underline-offset-4" href="/blog/validar-rif-seniat-libros-compras-ventas/">Libros de Compras y Ventas</a> y en el <a class="font-bold text-primary underline underline-offset-4" href="/blog/checklist-cierre-contable-mensual-venezuela/">cierre contable mensual</a>. Si además estás comparando sistemas, revisa la guía de <a class="font-bold text-primary underline underline-offset-4" href="/blog/software-contable-venezuela-cuanto-cuesta-como-elegir/">software contable en Venezuela</a>.</p>`,
       },
     ],
     moduleSlug: "tasas-bcv-multimoneda",
     moduleLabel: "Tasas BCV y Multimoneda",
     closing:
       "Una tasa bien documentada es la mejor defensa ante cualquier revisión.",
+    related: [
+      "checklist-cierre-contable-mensual-venezuela",
+      "validar-rif-seniat-libros-compras-ventas",
+      "software-contable-venezuela-cuanto-cuesta-como-elegir",
+    ],
   },
   {
     slug: "ajuste-por-inflacion-nic-29-venezuela",
@@ -273,6 +294,11 @@ export const posts: BlogPost[] = [
     moduleLabel: "Ajuste por Inflación NIC 29",
     closing:
       "Antes de aplicar el ajuste a un cliente, confirma con la norma vigente si le corresponde y con qué criterio.",
+    related: [
+      "checklist-cierre-contable-mensual-venezuela",
+      "tasa-bcv-en-la-contabilidad-venezuela",
+      "software-contable-venezuela-cuanto-cuesta-como-elegir",
+    ],
   },
   {
     slug: "nomina-venezuela-que-debe-calcular-tu-sistema",
@@ -312,6 +338,7 @@ export const posts: BlogPost[] = [
           "Utilidades o bono de fin de año.",
           "Liquidación al terminar la relación de trabajo, con todos sus conceptos.",
         ],
+        html: `<p>El detalle del depósito trimestral, los días adicionales por antigüedad y el cálculo retroactivo está en la guía de <a class="font-bold text-primary underline underline-offset-4" href="/blog/calcular-prestaciones-sociales-lottt-142-venezuela/">prestaciones sociales según el art. 142 de la LOTTT</a>.</p>`,
       },
       {
         h2: "Del cálculo a la contabilidad y al banco",
@@ -324,6 +351,11 @@ export const posts: BlogPost[] = [
     moduleLabel: "Nómina Venezuela",
     closing:
       "Usa esta lista como control: si tu método actual no cubre alguno de estos puntos, ahí hay un riesgo.",
+    related: [
+      "calcular-prestaciones-sociales-lottt-142-venezuela",
+      "checklist-cierre-contable-mensual-venezuela",
+      "software-contable-venezuela-cuanto-cuesta-como-elegir",
+    ],
   },
   {
     slug: "planilla-arc-xml-retenciones-islr-seniat",
@@ -386,6 +418,7 @@ export const posts: BlogPost[] = [
           "Confirma que las retenciones anuladas o corregidas no queden dentro del XML.",
           "Guarda una copia del XML, la ARC y los comprobantes en el expediente del cliente.",
         ],
+        html: `<p>La retención también debe cuadrar con el asiento contable y con el cierre del período. Revisa el flujo completo en el <a class="font-bold text-primary underline underline-offset-4" href="/blog/checklist-cierre-contable-mensual-venezuela/">checklist de cierre contable mensual</a>.</p>`,
       },
       {
         h2: "Cómo automatizar la Planilla ARC y el XML en minutos",
@@ -397,6 +430,11 @@ export const posts: BlogPost[] = [
     moduleLabel: "Retenciones de IVA e ISLR",
     closing:
       "Descarga el XML, la Planilla ARC y los comprobantes del período desde el mismo lugar donde registraste las retenciones: sin reconstruir archivos en Excel.",
+    related: [
+      "validar-rif-seniat-libros-compras-ventas",
+      "checklist-cierre-contable-mensual-venezuela",
+      "software-contable-venezuela-cuanto-cuesta-como-elegir",
+    ],
   },
   {
     slug: "calcular-prestaciones-sociales-lottt-142-venezuela",
@@ -462,6 +500,11 @@ export const posts: BlogPost[] = [
     moduleLabel: "Nómina Venezuela",
     closing:
       "Calcular prestaciones no debería depender de una hoja de cálculo que nadie recuerda cómo funciona. Prueba el demo y revisa el cálculo trimestre por trimestre.",
+    related: [
+      "nomina-venezuela-que-debe-calcular-tu-sistema",
+      "checklist-cierre-contable-mensual-venezuela",
+      "software-contable-venezuela-cuanto-cuesta-como-elegir",
+    ],
   },
   {
     slug: "validar-rif-seniat-libros-compras-ventas",
@@ -510,6 +553,7 @@ export const posts: BlogPost[] = [
           "Cuando el libro no coincide con la declaración, aparecen las diferencias que el SENIAT detecta en los cruces de información. Por eso el libro debe salir del mismo registro que alimenta la facturación y la contabilidad, en bolívares y a tasa BCV, no de una transcripción posterior en Excel.",
           "La vigencia fiscal importa: un período ya declarado no debería cambiar sin control. Cualquier corrección debe quedar documentada y trazable.",
         ],
+        html: `<p>Para que ese cruce cierre sin diferencias, revisa la guía de <a class="font-bold text-primary underline underline-offset-4" href="/blog/tasa-bcv-en-la-contabilidad-venezuela/">tasa BCV en la contabilidad</a> y el <a class="font-bold text-primary underline underline-offset-4" href="/blog/checklist-cierre-contable-mensual-venezuela/">checklist de cierre contable mensual</a>. Y si estás eligiendo herramienta, compara en la guía de <a class="font-bold text-primary underline underline-offset-4" href="/blog/software-contable-venezuela-cuanto-cuesta-como-elegir/">software contable en Venezuela</a>.</p>`,
       },
       {
         h2: "Cómo agilizar la carga masiva de facturas multimoneda",
@@ -532,6 +576,145 @@ export const posts: BlogPost[] = [
     moduleLabel: "Libros y Reportes",
     closing:
       "Validar el RIF y automatizar la carga no es un lujo: es la diferencia entre cerrar el mes en horas o en días. Prueba el demo con tus propios casos.",
+    related: [
+      "checklist-cierre-contable-mensual-venezuela",
+      "tasa-bcv-en-la-contabilidad-venezuela",
+      "software-contable-venezuela-cuanto-cuesta-como-elegir",
+    ],
+  },
+  {
+    slug: "software-contable-venezuela-cuanto-cuesta-como-elegir",
+    title: "Software contable en Venezuela: precio y guía | Cuadre",
+    h1: "Software contable en Venezuela: cuánto cuesta y cómo elegir",
+    description:
+      "Cuánto cuesta un software contable en Venezuela: modelos de cobro, precio de Cuadre, costos ocultos y criterios para elegir el sistema de tu despacho.",
+    published: "2026-12-20",
+    updated: "2026-12-20",
+    minutes: 7,
+    author: "Equipo Cuadre",
+    tags: ["Software contable Venezuela", "Precio software contable", "Sistemas contables", "Contabilidad en la nube", "Cuadre"],
+    intro:
+      "Elegir un software contable en Venezuela no es comparar la mensualidad más baja: es estimar cuánto cuesta de verdad, qué incluye cada plan y si el sistema aguanta el cierre de tus clientes. Esta guía explica los modelos de cobro del mercado, el precio de Cuadre sin letra pequeña y los criterios que conviene exigir antes de pagar.",
+    sections: [
+      {
+        h2: "Qué debe resolver un software contable en Venezuela",
+        paragraphs: [
+          "Un software contable en Venezuela tiene que hacer mucho más que emitir facturas. El sistema debe llevar contabilidad bajo normas VEN-NIF, aplicar la tasa oficial del BCV a operaciones en bolívares, dólares y euros, y producir los formatos que exige el SENIAT sin retrabajo en Excel.",
+          "Si solo factura o solo registra gastos, no es un sistema contable: es una pieza suelta. En un despacho, la contabilidad, la facturación, las retenciones, los libros y la nómina deben salir de la misma base de datos; de lo contrario, cada cierre vuelve a convertirse en una reconciliación entre archivos.",
+        ],
+        html: `<p>Puedes ver el alcance de cada área en los <a class="font-bold text-primary underline underline-offset-4" href="/modulos/">módulos de Cuadre</a>.</p>`,
+      },
+      {
+        h2: "Cuánto cuesta un software contable en Venezuela: los modelos de cobro",
+        paragraphs: [
+          "En el mercado venezolano conviven varios modelos de precio. Comparar la cifra mensual sin entender qué cobra cada uno lleva a decisiones caras a los pocos meses.",
+        ],
+        html: `<div class="overflow-x-auto">
+<table class="w-full min-w-[560px] border-collapse text-left text-sm sm:text-base">
+  <thead>
+    <tr class="border-b border-box-border text-heading-1">
+      <th class="py-2 pr-4 font-semibold">Modelo</th>
+      <th class="py-2 pr-4 font-semibold">Cómo cobra</th>
+      <th class="py-2 font-semibold">Qué revisar</th>
+    </tr>
+  </thead>
+  <tbody class="text-heading-3">
+    <tr class="border-b border-box-border"><td class="py-2 pr-4 font-medium text-heading-2">Licencia de escritorio</td><td class="py-2 pr-4">Pago único o anual por licencia, a veces por módulo</td><td class="py-2">Instalación, servidor o VPS, soporte y actualizaciones suelen cobrarse aparte.</td></tr>
+    <tr class="border-b border-box-border"><td class="py-2 pr-4 font-medium text-heading-2">Suscripción por empresa o usuario</td><td class="py-2 pr-4">Mensualidad o anualidad según cantidad de RIF y usuarios</td><td class="py-2">Cuánto sube al sumar cada cliente, cada usuario o cada módulo fiscal.</td></tr>
+    <tr class="border-b border-box-border"><td class="py-2 pr-4 font-medium text-heading-2">Plan con empresas ilimitadas</td><td class="py-2 pr-4">Una sola mensualidad por despacho, sin límite de RIF ni de usuarios</td><td class="py-2">Qué módulos incluye y si las actualizaciones y los respaldos están incluidos.</td></tr>
+    <tr class="border-b border-box-border"><td class="py-2 pr-4 font-medium text-heading-2">Freemium o gratuito</td><td class="py-2 pr-4">$0 con límites de empresas, asientos o funciones</td><td class="py-2">Si el tope se alcanza a mitad de mes o si los reportes fiscales son de pago.</td></tr>
+    <tr><td class="py-2 pr-4 font-medium text-heading-2">A medida o ERP</td><td class="py-2 pr-4">Implementación inicial fuerte más mantenimiento mensual</td><td class="py-2">Tiempo de implantación, dependencia del proveedor y costo de cada cambio.</td></tr>
+  </tbody>
+</table>
+</div>
+<p>Sea cual sea el modelo, pide siempre el costo total de los primeros doce meses: activación, mensualidades, usuarios, empresas, módulos adicionales, capacitación y soporte. El precio real es ese, no la cuota de la portada.</p>`,
+      },
+      {
+        h2: "Cuánto cuesta Cuadre: precio del Plan Nube",
+        paragraphs: [
+          "En Cuadre hay un solo plan, el Plan Nube, con empresas y usuarios ilimitados. La activación cuesta $150 e incluye la parametrización de la empresa y la capacitación inicial. El primer mes se paga junto con la activación: $75 adicionales, para un total de $225 el primer día. A partir del mes 2, la mensualidad es de $75.",
+          "Si prefieres pago anual, son $750 al año en un solo pago: equivale a pagar 10 meses en lugar de 12, es decir, te ahorras dos mensualidades y no pagas activación. Todo se factura y se paga en bolívares a la tasa oficial del BCV del día, por Pago Móvil o transferencia bancaria nacional.",
+        ],
+        html: `<ul class="list-disc space-y-2 pl-6 marker:text-primary">
+  <li>Empresas y usuarios ilimitados dentro de tu cuenta.</li>
+  <li>Hosting en la nube 24/7 con conexión SSL.</li>
+  <li>Respaldos automáticos diarios de la base de datos.</li>
+  <li>Actualizaciones normativas del SENIAT incluidas.</li>
+  <li>Soporte técnico y capacitación inicial incluidos.</li>
+</ul>
+<p>La ventaja de una mensualidad fija se nota cuando la cartera crece:</p>
+<div class="overflow-x-auto">
+<table class="w-full min-w-[460px] border-collapse text-left text-sm sm:text-base">
+  <thead>
+    <tr class="border-b border-box-border text-heading-1">
+      <th class="py-2 pr-4 font-semibold">Empresas que llevas</th>
+      <th class="py-2 pr-4 font-semibold">Costo mensual por empresa*</th>
+      <th class="py-2 font-semibold">Mensualidad total</th>
+    </tr>
+  </thead>
+  <tbody class="text-heading-3">
+    <tr class="border-b border-box-border"><td class="py-2 pr-4">5</td><td class="py-2 pr-4">$15,00</td><td class="py-2">$75</td></tr>
+    <tr class="border-b border-box-border"><td class="py-2 pr-4">10</td><td class="py-2 pr-4">$7,50</td><td class="py-2">$75</td></tr>
+    <tr class="border-b border-box-border"><td class="py-2 pr-4">20</td><td class="py-2 pr-4">$3,75</td><td class="py-2">$75</td></tr>
+    <tr><td class="py-2 pr-4">30</td><td class="py-2 pr-4">$2,50</td><td class="py-2">$75</td></tr>
+  </tbody>
+</table>
+</div>
+<p class="text-sm text-heading-3">*Cálculo referencial sobre la mensualidad de $75; no incluye la activación única de $150.</p>
+<p>Frente a un esquema que cobra, por ejemplo, $10 al mes por cada empresa, la diferencia crece rápido: con 10 clientes serían $100 mensuales y con 30 clientes, $300. En Cuadre la mensualidad no cambia. Puedes confirmar el detalle vigente en la página de <a class="font-bold text-primary underline underline-offset-4" href="/precios/">precios</a>.</p>`,
+      },
+      {
+        h2: "8 criterios para elegir software contable en Venezuela",
+        paragraphs: [
+          "Antes de firmar con cualquier proveedor, evalúa estos puntos con un caso real de tu despacho:",
+        ],
+        bullets: [
+          "Cobertura fiscal venezolana: declaración de IVA en Forma 30, retenciones de IVA en TXT de 13 columnas, retenciones de ISLR en XML y Planilla ARC (Decreto 1.808), IGTF e impuestos municipales, actualizados a la normativa vigente.",
+          "Contabilidad VEN-NIF de verdad: plan de cuentas, asientos con partida doble validada, cierre de períodos, ajuste por inflación NIC 29 y estados financieros.",
+          "Multimoneda con tasa BCV automática: conversión desde USD y EUR con historial documentado y soporte en PDF.",
+          "Nómina venezolana: LOTTT, IVSS, FAOV, INCES, LOPCYMAT, prestaciones sociales, liquidaciones y TXT bancario.",
+          "Límites de uso claros: cuántas empresas, usuarios y asientos incluye y cuánto cuesta cada adicional.",
+          "Tus datos son tuyos: posibilidad de exportar reportes, libros y respaldos cuando lo necesites.",
+          "Seguridad y auditoría: respaldos automáticos, conexión SSL y bitácora de quién hizo cada cambio.",
+          "Soporte y actualizaciones: atención en español, capacitación inicial y cambios normativos incluidos.",
+        ],
+      },
+      {
+        h2: "Señales de alerta al comparar proveedores",
+        bullets: [
+          "No te dejan probar el sistema con datos de prueba antes de pagar.",
+          "Cobran por cada empresa, cada usuario o cada actualización normativa.",
+          "No queda claro de dónde sale la tasa BCV ni hay historial de las tasas aplicadas.",
+          "No pueden exportar tu información si decides cambiar de sistema.",
+          "El programa vive en una sola computadora y el respaldo depende de que alguien se acuerde.",
+          "El soporte responde tarde o no conoce los formatos del SENIAT.",
+        ],
+        paragraphs: [
+          "Ninguna de estas señales es un detalle menor: cada una se convierte en horas de trabajo no facturadas o en un riesgo fiscal para tus clientes.",
+        ],
+      },
+      {
+        h2: "Cómo probar el sistema antes de pagar",
+        html: `<p>La prueba definitiva es usar el sistema con un caso real tuyo. En Cuadre puedes entrar al <a class="font-bold text-primary underline underline-offset-4" href="${SITE.demoLoginUrl}" target="_blank" rel="noopener">demo en vivo</a> sin registro ni instalación y explorar los módulos con datos de prueba: facturación, asientos, nómina, retenciones y libros.</p>
+<p>Antes de decidir, revisa también cómo se resuelve tu día a día en las guías de <a class="font-bold text-primary underline underline-offset-4" href="/blog/checklist-cierre-contable-mensual-venezuela/">cierre contable mensual</a>, <a class="font-bold text-primary underline underline-offset-4" href="/blog/validar-rif-seniat-libros-compras-ventas/">Libros de Compras y Ventas</a>, <a class="font-bold text-primary underline underline-offset-4" href="/blog/calcular-prestaciones-sociales-lottt-142-venezuela/">prestaciones sociales</a> y <a class="font-bold text-primary underline underline-offset-4" href="/blog/planilla-arc-xml-retenciones-islr-seniat/">Planilla ARC y XML de retenciones de ISLR</a>. Si quieres comparar con calma, revisa <a class="font-bold text-primary underline underline-offset-4" href="/precios/">precios</a> y el módulo de <a class="font-bold text-primary underline underline-offset-4" href="/modulos/contabilidad-general/">Contabilidad General</a>.</p>`,
+      },
+      {
+        h2: "Conclusión: el precio importa, pero el costo total manda",
+        paragraphs: [
+          "Un software contable barato que obliga a rehacer libros en Excel termina costando más que una mensualidad bien elegida. Al revés, un sistema completo que no se adapta a tu forma de trabajar tampoco sirve.",
+          "Haz una lista de lo que necesitas hoy y en dos años, pide el costo total de los primeros doce meses, pruébalo con un cliente real y decide con números.",
+        ],
+      },
+    ],
+    moduleSlug: "contabilidad-general",
+    moduleLabel: "Contabilidad General",
+    closing:
+      "Compara el costo total, no solo la mensualidad: pruébalo con un cliente real antes de decidir.",
+    related: [
+      "sistema-contable-nube-o-escritorio-venezuela",
+      "checklist-cierre-contable-mensual-venezuela",
+      "validar-rif-seniat-libros-compras-ventas",
+    ],
   },
 ];
 
