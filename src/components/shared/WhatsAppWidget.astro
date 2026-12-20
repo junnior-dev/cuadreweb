@@ -1,5 +1,21 @@
 ---
 import { SITE } from "../../utils/site";
+import { posts as blogPosts } from "../../utils/blog";
+import { moduleShortTitles } from "../../utils/data";
+
+// Índice compacto de artículos del blog y módulos generado al compilar
+const siteKb = {
+  articles: blogPosts.map((p) => ({
+    title: p.title,
+    desc: p.description,
+    url: `/blog/${p.slug}/`,
+    tags: p.tags ?? [],
+  })),
+  modules: Object.entries(moduleShortTitles).map(([slug, title]) => ({
+    title,
+    url: `/modulos/${slug}/`,
+  })),
+};
 
 // Opciones rápidas (etiqueta visible + intención del asistente). Deben
 // coincidir con los id de INTENTS en el script de abajo.
@@ -60,17 +76,31 @@ const chipClass =
           </span>
           Responde en segundos • Atención por WhatsApp
         </p>
+        <script type="application/json" data-wa-kb set:html={JSON.stringify(siteKb)} />
+</div>
+      <div class="flex shrink-0 items-center gap-1">
+        <button
+          data-wa-reset
+          type="button"
+          title="Nueva conversación"
+          aria-label="Iniciar nueva conversación"
+          class="rounded-full p-1.5 text-heading-3 transition-colors duration-150 hover:bg-box-bg hover:text-heading-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary dark:hover:bg-white/10 dark:hover:text-white"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="h-4 w-4" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0 3.181 3.183a8.25 8.25 0 0 0 13.803-3.7M4.031 9.865a8.25 8.25 0 0 1 13.803-3.7l3.181 3.182" />
+          </svg>
+        </button>
+        <button
+          data-wa-close
+          type="button"
+          aria-label="Cerrar el chat"
+          class="rounded-full p-1.5 text-heading-3 transition-colors duration-150 hover:bg-box-bg hover:text-heading-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary dark:hover:bg-white/10 dark:hover:text-white"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="h-5 w-5" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
       </div>
-      <button
-        data-wa-close
-        type="button"
-        aria-label="Cerrar el chat"
-        class="shrink-0 rounded-full p-1.5 text-heading-3 transition-colors duration-150 hover:bg-box-bg hover:text-heading-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary dark:hover:bg-white/10 dark:hover:text-white"
-      >
-        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="h-5 w-5" aria-hidden="true">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-        </svg>
-      </button>
     </header>
 
     <!-- Mensajes -->
@@ -88,7 +118,8 @@ const chipClass =
         ¡Hola! Soy el asistente de Cuadre. Pregúntame lo que necesites sobre el
         sistema: precios, módulos, SENIAT, nómina, demo o migración desde Excel.
         También puedes elegir un tema abajo.
-      </div>
+        <script type="application/json" data-wa-kb set:html={JSON.stringify(siteKb)} />
+</div>
 
       <!-- Indicador "escribiendo…" -->
       <div
@@ -102,8 +133,10 @@ const chipClass =
           <span class="wa-dot h-1.5 w-1.5 rounded-full bg-heading-3"></span>
           <span class="wa-dot h-1.5 w-1.5 rounded-full bg-heading-3"></span>
         </span>
-      </div>
-    </div>
+        <script type="application/json" data-wa-kb set:html={JSON.stringify(siteKb)} />
+</div>
+      <script type="application/json" data-wa-kb set:html={JSON.stringify(siteKb)} />
+</div>
 
     <!-- Opciones rápidas: barra fija sobre el campo de texto, SIEMPRE
          disponibles para seguir preguntando sin buscar en el historial -->
@@ -118,7 +151,8 @@ const chipClass =
           {option.label}
         </button>
       ))}
-    </div>
+      <script type="application/json" data-wa-kb set:html={JSON.stringify(siteKb)} />
+</div>
 
     <!-- Campo de texto + envío -->
     <form
@@ -177,6 +211,7 @@ const chipClass =
       <span class="relative inline-flex h-4 w-4 rounded-full bg-[#25D366] ring-2 ring-white dark:ring-[#0f172a]"></span>
     </span>
   </button>
+  <script type="application/json" data-wa-kb set:html={JSON.stringify(siteKb)} />
 </div>
 
 <style is:global>
@@ -905,39 +940,183 @@ const chipClass =
 
   const MIN_SCORE = 1;
 
+  // --- Base de conocimiento del sitio (blog + módulos) ---------------------
+  type SiteKb = {
+    articles: { title: string; desc: string; url: string; tags: string[] }[];
+    modules: { title: string; url: string }[];
+  };
+
+  const loadSiteKb = (): SiteKb => {
+    try {
+      const el = document.querySelector<HTMLScriptElement>("[data-wa-kb]");
+      if (el?.textContent) return JSON.parse(el.textContent) as SiteKb;
+    } catch {
+      // Sin índice disponible
+    }
+    return { articles: [], modules: [] };
+  };
+
+  const SITE_KB = loadSiteKb();
+
+  const getPageContext = (): string | null => {
+    const path = window.location.pathname.replace(/\/+$/, "") || "/";
+    if (path === "/") return null;
+    if (path === "/precios") return "Planes y precios";
+    if (path === "/faq") return "Preguntas frecuentes";
+    if (path === "/videos") return "Videos y demo";
+    if (path === "/contacto") return "Contacto";
+    if (path === "/modulos") return "los 14 módulos de Cuadre";
+    if (path === "/blog") return "el Blog para contadores";
+    const mod = SITE_KB.modules.find(
+      (m) => m.url.replace(/\/+$/, "") === path,
+    );
+    if (mod) return mod.title;
+    const art = SITE_KB.articles.find(
+      (a) => a.url.replace(/\/+$/, "") === path,
+    );
+    if (art) return art.title;
+    return null;
+  };
+
+  const findRelatedArticle = (tokens: string[]) => {
+    if (tokens.length < 2 || !SITE_KB.articles.length) return null;
+    let best: { title: string; desc: string; url: string; score: number } | null = null;
+    for (const art of SITE_KB.articles) {
+      const hay = tokenize(
+        normalize(`${art.title} ${art.tags.join(" ")} ${art.desc}`),
+      );
+      let score = 0;
+      for (const t of tokens) {
+        if (t.length < 4) continue;
+        if (hay.includes(t)) score += 1.5;
+      }
+      if (score >= 3 && (!best || score > best.score)) {
+        best = { title: art.title, desc: art.desc, url: art.url, score };
+      }
+    }
+    return best;
+  };
+
+  const FOLLOWUP_CHIPS: Record<string, { label: string; intent?: string }[]> = {
+    precios: [
+      { label: "¿Cómo se paga en Bs?", intent: "pagos" },
+      { label: "¿Cuántas empresas incluye?", intent: "empresas" },
+      { label: "Probar el demo gratis", intent: "demo" },
+      { label: "Hablar con un asesor", intent: "contacto" },
+    ],
+    nomina: [
+      { label: "¿Calcula prestaciones LOTTT?", intent: "nomina" },
+      { label: "¿Genera TXT bancario?", intent: "nomina" },
+      { label: "Planes y precios", intent: "precios" },
+      { label: "Probar el demo gratis", intent: "demo" },
+    ],
+    tributario: [
+      { label: "¿Genera TXT de 13 columnas?", intent: "retenciones" },
+      { label: "¿Hace XML + Planilla ARC?", intent: "islr" },
+      { label: "¿Calcula IGTF 3%?", intent: "igtf" },
+      { label: "Planes y precios", intent: "precios" },
+    ],
+    iva: [
+      { label: "¿Genera TXT de 13 columnas?", intent: "retenciones" },
+      { label: "Libros de Compras y Ventas", intent: "libros" },
+      { label: "Planes y precios", intent: "precios" },
+    ],
+    islr: [
+      { label: "Retenciones de IVA e ISLR", intent: "retenciones" },
+      { label: "Ajuste por Inflación NIC 29", intent: "inflacion" },
+      { label: "Planes y precios", intent: "precios" },
+    ],
+    retenciones: [
+      { label: "Declaración de IVA (Forma 30)", intent: "iva" },
+      { label: "Declaración de ISLR", intent: "islr" },
+      { label: "Planes y precios", intent: "precios" },
+    ],
+    facturacion: [
+      { label: "¿Cómo funciona la tasa BCV?", intent: "bcv" },
+      { label: "¿Calcula IGTF 3%?", intent: "igtf" },
+      { label: "Probar el demo gratis", intent: "demo" },
+      { label: "Planes y precios", intent: "precios" },
+    ],
+    bcv: [
+      { label: "Facturación y Pagos", intent: "facturacion" },
+      { label: "Ajuste por Inflación NIC 29", intent: "inflacion" },
+      { label: "Planes y precios", intent: "precios" },
+    ],
+    migrar: [
+      { label: "¿Cuántas empresas incluye?", intent: "empresas" },
+      { label: "Probar el demo gratis", intent: "demo" },
+      { label: "Planes y precios", intent: "precios" },
+    ],
+    demo: [
+      { label: "Planes y precios", intent: "precios" },
+      { label: "Cómo empezar", intent: "empezar" },
+      { label: "Hablar con un asesor", intent: "contacto" },
+    ],
+  };
+
   // --- Memoria local (localStorage) + contexto para WhatsApp ---------------
-  const STORAGE_KEY = "cuadre_chat_profile_v1";
+  const STORAGE_KEY = "cuadre_chat_profile_v2";
+  const MEMORY_TTL_MS = 7 * 24 * 60 * 60 * 1000;
+
+  type ChatMessage = {
+    sender: "user" | "bot";
+    text: string;
+    waHref?: string;
+    waLabel?: string;
+  };
 
   type UserProfile = {
     name?: string;
     role?: string;
+    volume?: string;
+    currentSystem?: string;
     askedName?: boolean;
     lastIntentId?: string;
+    updatedAt?: number;
     history: { topic: string; question: string }[];
+    messages: ChatMessage[];
   };
 
   const loadProfile = (): UserProfile => {
     try {
-      const raw = window.localStorage.getItem(STORAGE_KEY);
+      const raw =
+        window.localStorage.getItem(STORAGE_KEY) ??
+        window.localStorage.getItem("cuadre_chat_profile_v1");
       if (raw) {
         const parsed = JSON.parse(raw) as Partial<UserProfile>;
+        const expired =
+          typeof parsed.updatedAt === "number" &&
+          Date.now() - parsed.updatedAt > MEMORY_TTL_MS;
+        if (expired) {
+          return {
+            name: typeof parsed.name === "string" ? parsed.name : undefined,
+            history: [],
+            messages: [],
+          };
+        }
         return {
           name: typeof parsed.name === "string" ? parsed.name : undefined,
           role: typeof parsed.role === "string" ? parsed.role : undefined,
+          volume: typeof parsed.volume === "string" ? parsed.volume : undefined,
+          currentSystem:
+            typeof parsed.currentSystem === "string" ? parsed.currentSystem : undefined,
           askedName: Boolean(parsed.askedName),
           lastIntentId:
             typeof parsed.lastIntentId === "string" ? parsed.lastIntentId : undefined,
+          updatedAt: parsed.updatedAt,
           history: Array.isArray(parsed.history) ? parsed.history.slice(-8) : [],
+          messages: Array.isArray(parsed.messages) ? parsed.messages.slice(-20) : [],
         };
       }
     } catch {
       // Modo privado o almacenamiento deshabilitado
     }
-    return { history: [] };
+    return { history: [], messages: [] };
   };
 
   const saveProfile = (p: UserProfile) => {
     try {
+      p.updatedAt = Date.now();
       window.localStorage.setItem(STORAGE_KEY, JSON.stringify(p));
     } catch {
       // Ignorar si localStorage no está disponible
@@ -1004,6 +1183,21 @@ const chipClass =
     return null;
   };
 
+  const detectQualification = (normText: string) => {
+    const volMatch = normText.match(
+      /\b(\d{1,4})\s+(empresas?|clientes?|companias?|rifs?|empleados?|trabajadores?)\b/,
+    );
+    if (volMatch) {
+      profile.volume = `${volMatch[1]} ${volMatch[2]}`;
+    }
+    const sysMatch = normText.match(
+      /\b(excel|saint|galac|profit(?:\s+plus)?|valery|a2|odoo)\b/,
+    );
+    if (sysMatch) {
+      profile.currentSystem = titleCase(sysMatch[1]);
+    }
+  };
+
   const pageLabel = () => {
     const title = document.title.replace(/\s*[|—-]\s*Cuadre.*$/i, "").trim();
     const path = window.location.pathname + window.location.search;
@@ -1017,6 +1211,8 @@ const chipClass =
     const lines = ["Hola, vengo de la web de Cuadre."];
     if (profile.name) lines.push(`Nombre: ${profile.name}`);
     if (profile.role) lines.push(`Perfil: ${profile.role}`);
+    if (profile.volume) lines.push(`Volumen: ${profile.volume}`);
+    if (profile.currentSystem) lines.push(`Sistema actual: ${profile.currentSystem}`);
     lines.push(`Página: ${pageLabel()}`);
     if (topic) lines.push(`Tema: ${topic}`);
     if (question) lines.push(`Consulta: ${question}`);
@@ -1036,11 +1232,15 @@ const chipClass =
     const toggle = widget.querySelector<HTMLButtonElement>("[data-wa-toggle]")!;
     const panel = widget.querySelector<HTMLElement>("[data-wa-panel]")!;
     const closeBtn = widget.querySelector<HTMLButtonElement>("[data-wa-close]")!;
+    const resetBtn = widget.querySelector<HTMLButtonElement>("[data-wa-reset]")!;
     const messagesEl = widget.querySelector<HTMLElement>("[data-wa-messages]")!;
     const chips = widget.querySelector<HTMLElement>("[data-wa-chips]")!;
     const typing = widget.querySelector<HTMLElement>("[data-wa-typing]")!;
     const form = widget.querySelector<HTMLFormElement>("[data-wa-form]")!;
     const input = widget.querySelector<HTMLInputElement>("[data-wa-input]")!;
+    const defaultChipsHtml = chips.innerHTML;
+    const chipBtnClass =
+      "shrink-0 whitespace-nowrap rounded-full border border-box-border bg-box-bg/60 px-3.5 py-2 text-xs font-semibold text-heading-2 transition-colors duration-150 hover:border-primary hover:bg-white hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary active:scale-[0.97] dark:border-white/10 dark:bg-white/5 dark:text-gray-200 dark:hover:border-blue-400 dark:hover:bg-white/10 dark:hover:text-blue-400";
 
     const waUrl = (msg: string) =>
       `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
@@ -1095,6 +1295,7 @@ const chipClass =
 
     const addUserMsg = (text: string) => {
       const div = document.createElement("div");
+      div.setAttribute("data-wa-msg", "1");
       div.className =
         "max-w-[85%] self-end rounded-2xl rounded-br-md bg-primary px-3.5 py-2.5 text-[13px] leading-relaxed text-white shadow-md shadow-primary/25 dark:bg-blue-600";
       div.textContent = text;
@@ -1102,14 +1303,37 @@ const chipClass =
       scrollBottom(false);
     };
 
-    const addBotMsg = (html: string, waHref?: string, waLabel = "Enviar por WhatsApp") => {
+    const addBotMsg = (
+      html: string,
+      waHref?: string,
+      waLabel = "Enviar por WhatsApp",
+      showFeedback = false,
+    ) => {
       const wrap = document.createElement("div");
+      wrap.setAttribute("data-wa-msg", "1");
       wrap.className = "flex max-w-[92%] flex-col items-start gap-2 self-start";
       const bubble = document.createElement("div");
       bubble.className =
         "rounded-2xl rounded-bl-md border border-box-border bg-white px-3.5 py-2.5 text-[13px] leading-relaxed text-heading-2 shadow-sm dark:border-white/10 dark:bg-white/10 dark:text-gray-100 [&_a]:break-words";
       bubble.innerHTML = html; // Solo plantillas internas controladas
       wrap.appendChild(bubble);
+
+      if (showFeedback) {
+        const fb = document.createElement("div");
+        fb.className = "flex items-center gap-1.5 pl-1 text-[11px] text-heading-3";
+        fb.innerHTML = `<span>¿Te ayudó?</span><button type="button" data-fb="up" aria-label="Sí me ayudó" class="rounded-full px-1.5 py-0.5 transition-colors hover:bg-box-bg dark:hover:bg-white/10">👍</button><button type="button" data-fb="down" aria-label="No era lo que buscaba" class="rounded-full px-1.5 py-0.5 transition-colors hover:bg-box-bg dark:hover:bg-white/10">👎</button>`;
+        fb.addEventListener("click", (e) => {
+          const b = (e.target as HTMLElement).closest<HTMLElement>("[data-fb]");
+          if (!b) return;
+          if (b.dataset.fb === "up") {
+            fb.innerHTML = `<span class="text-emerald-600 dark:text-emerald-400">¡Gracias por tu valoración! 😊</span>`;
+          } else {
+            fb.innerHTML = `<span>Disculpa, pulsa el botón verde de WhatsApp o cuéntame con otras palabras y te ayudo.</span>`;
+          }
+        });
+        wrap.appendChild(fb);
+      }
+
       if (waHref) {
         const a = document.createElement("a");
         a.href = waHref;
@@ -1125,9 +1349,56 @@ const chipClass =
     };
 
     const welcomeEl = widget.querySelector<HTMLElement>("[data-wa-welcome]");
-    if (welcomeEl && profile.name) {
-      welcomeEl.innerHTML = `¡Hola de nuevo, <strong>${escapeHtml(profile.name)}</strong>! 😊 Qué gusto verte por aquí. ¿En qué te ayudo hoy con Cuadre? (precios, SENIAT, nómina, facturación BCV o demo)`;
+    const renderWelcome = () => {
+      if (!welcomeEl) return;
+      const pageCtx = getPageContext();
+      if (profile.name && pageCtx) {
+        welcomeEl.innerHTML = `¡Hola de nuevo, <strong>${escapeHtml(profile.name)}</strong>! 😊 Veo que estás revisando <strong>${escapeHtml(pageCtx)}</strong>. ¿En qué te puedo ayudar?`;
+      } else if (profile.name) {
+        welcomeEl.innerHTML = `¡Hola de nuevo, <strong>${escapeHtml(profile.name)}</strong>! 😊 Qué gusto verte por aquí. ¿En qué te ayudo hoy con Cuadre? (precios, SENIAT, nómina, facturación BCV o demo)`;
+      } else if (pageCtx) {
+        welcomeEl.innerHTML = `¡Hola! Soy el asistente de Cuadre 😊 Veo que estás revisando <strong>${escapeHtml(pageCtx)}</strong>. Pregúntame lo que necesites o elige un tema abajo.`;
+      } else {
+        welcomeEl.innerHTML = `¡Hola! Soy el asistente de Cuadre. Pregúntame lo que necesites sobre el sistema: precios, módulos, SENIAT, nómina, demo o migración desde Excel. También puedes elegir un tema abajo.`;
+      }
+    };
+    renderWelcome();
+
+    const renderChips = (intentId?: string) => {
+      const followUps = intentId ? FOLLOWUP_CHIPS[intentId] : undefined;
+      if (!followUps?.length) {
+        chips.innerHTML = defaultChipsHtml;
+        return;
+      }
+      chips.innerHTML = followUps
+        .map(
+          (item) =>
+            `<button type="button" data-wa-option="${escapeHtml(item.label)}" data-wa-intent="${escapeHtml(item.intent ?? "")}" class="${chipBtnClass}">${escapeHtml(item.label)}</button>`,
+        )
+        .join("");
+      chips.scrollLeft = 0;
+    };
+
+    // Hidratar conversación previa guardada en localStorage al cambiar de página
+    if (profile.messages.length) {
+      for (const m of profile.messages) {
+        if (m.sender === "user") addUserMsg(m.text);
+        else addBotMsg(m.text, m.waHref, m.waLabel, false);
+      }
+      if (profile.lastIntentId) renderChips(profile.lastIntentId);
     }
+
+    resetBtn.addEventListener("click", () => {
+      if (awaitingReply) return;
+      profile.history = [];
+      profile.messages = [];
+      profile.lastIntentId = undefined;
+      saveProfile(profile);
+      messagesEl.querySelectorAll("[data-wa-msg]").forEach((el) => el.remove());
+      renderWelcome();
+      renderChips();
+      input.focus();
+    });
 
     // Evita intercambios duplicados mientras el bot está "escribiendo…"
     let awaitingReply = false;
@@ -1136,21 +1407,32 @@ const chipClass =
       ? findIntentById(profile.lastIntentId)
       : null;
 
-    const botReply = (html: string, waHref?: string, waLabel?: string) => {
+    const botReply = (
+      html: string,
+      waHref?: string,
+      waLabel?: string,
+      showFeedback = false,
+    ) => {
       typing.hidden = false;
       scrollBottom(false);
       awaitingReply = true;
       window.setTimeout(
         () => {
           typing.hidden = true;
-          addBotMsg(html, waHref, waLabel);
+          addBotMsg(html, waHref, waLabel, showFeedback);
           awaitingReply = false;
         },
         650 + Math.random() * 350,
       );
     };
 
-    type Reply = { topic: string; answer: string; waLabel?: string };
+    type Reply = {
+      topic: string;
+      answer: string;
+      waLabel?: string;
+      intentId?: string;
+      showFeedback?: boolean;
+    };
 
     // Núcleo del asistente: puntúa primero las intenciones reales de Cuadre,
     // da prioridad al tema anterior en repreguntas cortas, detecta confusión
@@ -1160,8 +1442,9 @@ const chipClass =
       const detectedRole = detectRole(norm);
       if (detectedRole) {
         profile.role = detectedRole;
-        saveProfile(profile);
       }
+      detectQualification(norm);
+      saveProfile(profile);
 
       const detectedName = extractName(query, justAskedName);
       if (detectedName) {
@@ -1234,11 +1517,20 @@ const chipClass =
 
       if (best && best.score >= MIN_SCORE && !(confused && best.score < 3)) {
         lastIntent = best.intent;
-        const answer =
+        let answer =
           hasGreeting && !/^[¡!]*hola/i.test(best.intent.answer)
             ? `¡Hola${namePrefix}! Con gusto. ${best.intent.answer}`
             : best.intent.answer;
-        return { topic: best.intent.topic, answer };
+        const related = findRelatedArticle(tokens);
+        if (related && !answer.includes(related.url)) {
+          answer += `<br><span class="mt-1.5 block text-[12px] text-heading-3">📖 Guía relacionada: ${link(related.url, escapeHtml(related.title))}</span>`;
+        }
+        return {
+          topic: best.intent.topic,
+          answer,
+          intentId: best.intent.id,
+          showFeedback: true,
+        };
       }
 
       if (confused) {
@@ -1284,6 +1576,16 @@ const chipClass =
         };
       }
 
+      const articleMatch = findRelatedArticle(tokens);
+      if (articleMatch) {
+        return {
+          topic: articleMatch.title,
+          answer: `Sobre eso tenemos una guía práctica en el blog: <strong>${escapeHtml(articleMatch.title)}</strong>. ${escapeHtml(articleMatch.desc)} ${link(articleMatch.url, "Leer guía completa →")}`,
+          waLabel: "Consultar por WhatsApp",
+          showFeedback: true,
+        };
+      }
+
       return {
         topic: "Consulta general",
         answer: DEFAULT_FALLBACK,
@@ -1303,9 +1605,22 @@ const chipClass =
       const waHref = waUrl(buildWaMessage(reply.topic, question));
       profile.history.push({ topic: reply.topic, question });
       if (profile.history.length > 8) profile.history.shift();
+      profile.messages.push(
+        { sender: "user", text: question },
+        {
+          sender: "bot",
+          text: answerHtml,
+          waHref,
+          waLabel: reply.waLabel,
+        },
+      );
+      if (profile.messages.length > 20) {
+        profile.messages = profile.messages.slice(-20);
+      }
       if (lastIntent) profile.lastIntentId = lastIntent.id;
       saveProfile(profile);
-      botReply(answerHtml, waHref, reply.waLabel);
+      if (reply.intentId) renderChips(reply.intentId);
+      botReply(answerHtml, waHref, reply.waLabel, Boolean(reply.showFeedback));
     };
 
     chips.addEventListener("click", (e) => {
@@ -1319,7 +1634,15 @@ const chipClass =
       const intent = findIntentById(id);
       if (intent) {
         lastIntent = intent;
-        respond({ topic: intent.topic, answer: intent.answer }, label);
+        respond(
+          {
+            topic: intent.topic,
+            answer: intent.answer,
+            intentId: intent.id,
+            showFeedback: true,
+          },
+          label,
+        );
       } else {
         respond(resolveReply(label), label);
       }
