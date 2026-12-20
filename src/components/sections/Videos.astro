@@ -1,10 +1,13 @@
 ---
 // ==========================================================================
-// VIDEOS DE TIKTOK — presentación profesional
+// VIDEOS DE TIKTOK — reproducción integrada en la tarjeta (sin modal)
 // - Tarjetas uniformes con miniatura real (oEmbed de TikTok) + botón de play.
-// - El video se abre en un lightbox modal con el reproductor oficial de
-//   TikTok, que se carga bajo demanda (solo al abrir el modal): la página
-//   carga más rápido y sin el "chrome" de TikTok sobre el contenido.
+// - Al tocar el play, el reproductor oficial de TikTok (iframe embed/v2) se
+//   carga dentro de la propia tarjeta y el video se reproduce AHÍ MISMO:
+//   sin ventanas emergentes y sin depender del script embed.js (que era la
+//   causa de que la modal anterior no reprodujera nada).
+// - Un solo video activo a la vez: al abrir otro, el anterior vuelve a su
+//   miniatura y se detiene (quitar el iframe detiene la reproducción).
 // - Si la miniatura no puede cargarse, la tarjeta muestra un fondo de marca
 //   elegante, así el diseño nunca se rompe.
 // ==========================================================================
@@ -32,8 +35,8 @@ const hasVideos = videos.length > 0;
       <Title>Cuéntalo en corto: mira a Cuadre en TikTok</Title>
       <Paragraph>
         En {SITE.tiktokHandle} publicamos tutoriales, tips fiscales y funciones
-        del sistema en videos de menos de un minuto. Síguenos y ve el sistema
-        funcionando antes de pedir tu demo.
+        del sistema en videos de menos de un minuto. Toca cualquier video y
+        reprodúcelo aquí mismo, sin salir de la página.
       </Paragraph>
     </div>
 
@@ -43,60 +46,77 @@ const hasVideos = videos.length > 0;
         data-reveal-group
       >
         {videos.map((video) => (
-          <button
-            type="button"
-            class="group flex w-full max-w-[325px] flex-col overflow-hidden rounded-2xl border border-box-border bg-box-bg text-left shadow-lg shadow-box-shadow outline-none transition duration-300 ease-out hover:-translate-y-1 hover:shadow-xl focus-visible:ring-2 focus-visible:ring-primary"
+          <article
+            class="group flex w-full max-w-[325px] flex-col overflow-hidden rounded-2xl border border-box-border bg-box-bg text-left shadow-lg shadow-box-shadow transition duration-300 ease-out hover:-translate-y-1 hover:shadow-xl"
             data-video-card
             data-video-id={video.id}
-            data-video-url={video.url}
-            data-video-caption={video.caption}
-            aria-haspopup="dialog"
-            aria-label={`Reproducir video: ${video.caption}`}
           >
-            <!-- Miniatura / fondo de marca -->
-            <span class="relative block aspect-[9/16] w-full overflow-hidden bg-gradient-to-br from-slate-900 via-blue-950 to-slate-900">
-              <img
-                src=""
-                alt=""
-                class="absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-500"
-                data-tiktok-thumb
-                data-tiktok-url={video.url}
-                loading="lazy"
-                decoding="async"
-                referrerpolicy="no-referrer"
-                aria-hidden="true"
-              />
-              <!-- Overlay inferior con la cuenta -->
-              <span
-                class="absolute inset-x-0 bottom-0 flex items-center gap-2 bg-gradient-to-t from-black/75 via-black/35 to-transparent px-4 pb-3 pt-10"
-                aria-hidden="true"
+            <!-- Marco del video: miniatura → reproductor integrado -->
+            <div
+              class="relative aspect-[9/16] w-full overflow-hidden bg-gradient-to-br from-slate-900 via-blue-950 to-slate-900"
+              data-video-media
+            >
+              <button
+                type="button"
+                class="absolute inset-0 flex h-full w-full cursor-pointer items-center justify-center overflow-hidden outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary"
+                data-play-btn
+                aria-label={`Reproducir aquí mismo: ${video.caption}`}
               >
-                <Fragment set:html={UI_ICONS.tiktok} />
-                <span class="text-xs font-semibold text-white/90">{SITE.tiktokHandle}</span>
-              </span>
-              <!-- Botón de play -->
-              <span
-                class="absolute left-1/2 top-1/2 flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white/95 shadow-xl ring-1 ring-black/10 transition duration-300 ease-out group-hover:scale-110 group-focus-visible:scale-110"
-                aria-hidden="true"
-              >
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="ml-1 h-7 w-7 text-primary">
-                  <path d="M8 5.14v13.72a1 1 0 0 0 1.5.86l11-6.86a1 1 0 0 0 0-1.72l-11-6.86a1 1 0 0 0-1.5.86z" />
-                </svg>
-              </span>
-            </span>
+                <img
+                  src=""
+                  alt=""
+                  class="absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-500"
+                  data-tiktok-thumb
+                  data-tiktok-url={video.url}
+                  loading="lazy"
+                  decoding="async"
+                  referrerpolicy="no-referrer"
+                  aria-hidden="true"
+                />
+                <!-- Overlay inferior con la cuenta -->
+                <span
+                  class="absolute inset-x-0 bottom-0 flex items-center gap-2 bg-gradient-to-t from-black/75 via-black/35 to-transparent px-4 pb-3 pt-10"
+                  aria-hidden="true"
+                >
+                  <Fragment set:html={UI_ICONS.tiktok} />
+                  <span class="text-xs font-semibold text-white/90">{SITE.tiktokHandle}</span>
+                </span>
+                <!-- Botón de play -->
+                <span
+                  class="absolute left-1/2 top-1/2 flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white/95 shadow-xl ring-1 ring-black/10 transition duration-300 ease-out group-hover:scale-110 group-focus-visible:scale-110"
+                  aria-hidden="true"
+                >
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="ml-1 h-7 w-7 text-primary">
+                    <path d="M8 5.14v13.72a1 1 0 0 0 1.5.86l11-6.86a1 1 0 0 0 0-1.72l-11-6.86a1 1 0 0 0-1.5.86z" />
+                  </svg>
+                </span>
+                <!-- Aviso claro: el video se ve aquí, sin abrir nada más -->
+                <span
+                  class="absolute bottom-14 left-1/2 -translate-x-1/2 rounded-full bg-black/55 px-3 py-1 text-[11px] font-semibold text-white backdrop-blur-sm transition duration-300 group-hover:bg-black/70"
+                  aria-hidden="true"
+                >
+                  Toca para reproducir aquí
+                </span>
+              </button>
+            </div>
             <!-- Pie de la tarjeta -->
-            <span class="flex flex-1 flex-col gap-3 p-4 sm:p-5">
+            <div class="flex flex-1 flex-col gap-3 p-4 sm:p-5">
               <h3 class="font-sans line-clamp-2 min-h-[3rem] text-base font-semibold leading-6 text-heading-2">
                 {video.caption}
               </h3>
-              <span class="mt-auto inline-flex items-center gap-1.5 text-sm font-bold text-primary">
+              <a
+                href={video.url}
+                target="_blank"
+                rel="noopener"
+                class="mt-auto inline-flex items-center gap-1.5 text-sm font-bold text-primary"
+              >
                 Ver en TikTok
                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" aria-hidden="true">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
                 </svg>
-              </span>
-            </span>
-          </button>
+              </a>
+            </div>
+          </article>
         ))}
       </div>
     )}
@@ -116,53 +136,10 @@ const hasVideos = videos.length > 0;
 </section>
 
 {hasVideos && (
-  <div
-    id="video-lightbox"
-    class="fixed inset-0 z-[100] hidden items-center justify-center p-4"
-    role="dialog"
-    aria-modal="true"
-    aria-label="Reproductor de video"
-  >
-    <div
-      class="absolute inset-0 bg-slate-950/85 backdrop-blur-sm"
-      data-lightbox-backdrop
-    ></div>
-
-    <div class="relative flex w-full max-w-[340px] flex-col" data-lightbox-panel>
-      <div class="mb-3 flex items-center justify-between gap-4">
-        <p class="truncate text-sm font-semibold text-white/90" data-lightbox-caption></p>
-        <button
-          type="button"
-          class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white/10 text-white ring-1 ring-white/25 transition hover:bg-white/20 focus-visible:ring-2 focus-visible:ring-white"
-          data-lightbox-close
-          aria-label="Cerrar video"
-        >
-          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="h-5 w-5" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-          </svg>
-        </button>
-      </div>
-      <div
-        class="max-h-[78vh] w-full overflow-y-auto rounded-2xl bg-black shadow-2xl ring-1 ring-white/15"
-        data-lightbox-content
-      ></div>
-    </div>
-  </div>
-)}
-
-{hasVideos && (
   <script is:inline>
     (function () {
       var cards = document.querySelectorAll("[data-video-card]");
       if (!cards.length) return;
-
-      var lightbox = document.getElementById("video-lightbox");
-      var content = lightbox.querySelector("[data-lightbox-content]");
-      var captionEl = lightbox.querySelector("[data-lightbox-caption]");
-      var closeBtn = lightbox.querySelector("[data-lightbox-close]");
-      var backdrop = lightbox.querySelector("[data-lightbox-backdrop]");
-      var lastFocus = null;
-      var embedLoaded = false;
 
       /* ---------- Miniaturas profesionales (oEmbed de TikTok) ---------- */
       function loadThumb(img) {
@@ -199,84 +176,55 @@ const hasVideos = videos.length > 0;
           loadThumb(img);
         });
 
-      /* ---------- Reproductor oficial bajo demanda ---------- */
-      function loadEmbedLib(after) {
-        if (embedLoaded && window.tiktokEmbed && window.tiktokEmbed.lib) {
-          after();
-          return;
-        }
-        if (!embedLoaded) {
-          embedLoaded = true;
-          var s = document.createElement("script");
-          s.src = "https://www.tiktok.com/embed.js";
-          s.async = true;
-          s.onload = function () {
-            if (window.tiktokEmbed && window.tiktokEmbed.lib) {
-              window.tiktokEmbed.lib.render(content);
-            }
-          };
-          document.head.appendChild(s);
-        } else {
-          /* Script en vuelo: reintento suave */
-          setTimeout(function () {
-            if (window.tiktokEmbed && window.tiktokEmbed.lib) {
-              window.tiktokEmbed.lib.render(content);
-            }
-          }, 600);
-        }
+      /* ---------- Reproducción integrada: la tarjeta se convierte en el reproductor ---------- */
+      function stopCard(card) {
+        card.classList.remove("is-playing");
+        var frame = card.querySelector("iframe[data-tiktok-player]");
+        if (frame) frame.remove(); /* quitar el iframe detiene el video */
       }
 
-      function openVideo(card) {
-        lastFocus = document.activeElement;
+      function playCard(card) {
+        if (card.classList.contains("is-playing")) return;
+        /* Un solo video activo a la vez */
+        Array.prototype.forEach.call(cards, function (other) {
+          if (other !== card) stopCard(other);
+        });
         var id = card.getAttribute("data-video-id");
-        var url = card.getAttribute("data-video-url");
-        captionEl.textContent = card.getAttribute("data-video-caption") || "";
-
-        content.innerHTML =
-          '<blockquote class="tiktok-embed" cite="' +
-          url +
-          '" data-video-id="' +
-          id +
-          '" style="max-width:100%;min-width:288px;margin:0;">' +
-          '<section><a href="' +
-          url +
-          '" target="_blank" rel="noopener">Ver este video en TikTok</a></section>' +
-          "</blockquote>";
-
-        lightbox.classList.remove("hidden");
-        lightbox.classList.add("flex");
-        document.body.style.overflow = "hidden";
-        loadEmbedLib(function () {
-          if (window.tiktokEmbed && window.tiktokEmbed.lib) {
-            window.tiktokEmbed.lib.render(content);
-          }
-        });
-        closeBtn.focus();
+        var media = card.querySelector("[data-video-media]");
+        if (!id || !media) return;
+        var frame = document.createElement("iframe");
+        /* Reproductor oficial de TikTok en iframe directo: reproduce sin
+           depender de embed.js ni de ventanas modales. */
+        frame.src = "https://www.tiktok.com/embed/v2/" + id + "?lang=es";
+        frame.setAttribute("data-tiktok-player", "");
+        frame.setAttribute("title", "Reproductor de video de TikTok");
+        frame.setAttribute(
+          "allow",
+          "autoplay; clipboard-write; encrypted-media; picture-in-picture; fullscreen"
+        );
+        frame.setAttribute("allowfullscreen", "");
+        frame.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
+        frame.className = "absolute inset-0 h-full w-full border-0 bg-black";
+        card.classList.add("is-playing");
+        media.appendChild(frame);
       }
 
-      function closeVideo() {
-        lightbox.classList.add("hidden");
-        lightbox.classList.remove("flex");
-        content.innerHTML = ""; /* detiene la reproducción */
-        document.body.style.overflow = "";
-        if (lastFocus && lastFocus.focus) lastFocus.focus();
-      }
-
-      cards.forEach(function (card) {
-        card.addEventListener("click", function () {
-          openVideo(card);
-        });
-      });
-      closeBtn.addEventListener("click", closeVideo);
-      backdrop.addEventListener("click", closeVideo);
-      document.addEventListener("keydown", function (e) {
-        if (
-          e.key === "Escape" &&
-          !lightbox.classList.contains("hidden")
-        ) {
-          closeVideo();
+      Array.prototype.forEach.call(cards, function (card) {
+        var btn = card.querySelector("[data-play-btn]");
+        if (btn) {
+          btn.addEventListener("click", function () {
+            playCard(card);
+          });
         }
       });
     })();
   </script>
 )}
+
+<style>
+  /* En reproducción: la miniatura y sus controles se ocultan y el iframe
+     insertado por el script ocupa todo el marco de la tarjeta. */
+  [data-video-card].is-playing [data-play-btn] {
+    display: none;
+  }
+</style>

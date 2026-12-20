@@ -119,7 +119,7 @@ export const benefits = [
   {
     title: "Nómina calculada según la ley",
     text: "IVSS, FAOV, INCES, LOPCYMAT y LPPSS con topes legales, prestaciones según la LOTTT art. 142 y liquidaciones con las dos opciones: la base legal ya está aplicada.",
-    icon: `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6"><path stroke-linecap="round" stroke-linejoin="round" d="M10.125 2.25h-4.5c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125v-9M10.125 2.25h.375a9 9 0 019 9v.375M10.125 2.25A3.375 3.375 0 0113.5 5.625v1.5c0 1.06.86 1.922 1.922 1.922h1.5A3.375 3.375 0 0120.298 10.5" /><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v3m6-3v3m-3-5.25v9.75" /></svg>`,
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6"><path stroke-linecap="round" stroke-linejoin="round" d="M10.125 2.25h-4.5c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c-.504 0-1.125-.504-1.125-1.125v-9M10.125 2.25h.375a9 9 0 019 9v.375M10.125 2.25A3.375 3.375 0 0113.5 5.625v1.5c0 1.06.86 1.922 1.922 1.922h1.5A3.375 3.375 0 0120.298 10.5" /><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v3m6-3v3m-3-5.25v9.75" /></svg>`,
   },
   {
     title: "Todos tus clientes en una cuenta",
@@ -270,8 +270,8 @@ export const faqs = [
 //    Ejemplo: https://www.tiktok.com/@cuadrecontable/video/1234567890123456789
 // 2) Pega ese enlace en "url" y escribe el título en "caption".
 // 3) El sitio convierte automáticamente el enlace en una tarjeta con miniatura
-//    y botón de play; el reproductor oficial de TikTok se abre en una ventana
-//    modal al hacer clic.
+//    y botón de play; al tocarlo, el video se reproduce ahí mismo dentro de la
+//    propia tarjeta (sin modal).
 export const tiktokVideos: { url: string; caption: string; thumbnail?: string }[] = [
   {
     url: "https://www.tiktok.com/@cuadrecontable/video/7719160754099850548",
