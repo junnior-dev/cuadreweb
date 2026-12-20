@@ -19,14 +19,4 @@ export const capturasModulo: Record<
     imageAlt:
       "Declaración de IVA (Forma 30): casillas calculadas, entero quincenal de retenciones y planilla oficial lista para el portal SENIAT",
   },
-  retenciones: {
-    image: "/images/app-retenciones.webp",
-    imageAlt:
-      "Retenciones de IVA e ISLR: comprobantes, archivo TXT oficial para el portal SENIAT y relación de retenciones en PDF",
-  },
-  nomina: {
-    image: "/images/app-nomina.webp",
-    imageAlt:
-      "Parámetros de nómina por empresa: LOPCYMAT, IVSS, INCES, provisiones VEN-NIF, cuentas bancarias para la dispersión TXT y conceptos personalizados",
-  },
 };
