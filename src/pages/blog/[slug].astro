@@ -8,7 +8,7 @@ import Icon from "../../components/shared/Icon.astro";
 import CTA from "../../components/sections/CTA.astro";
 import { posts, formatDate, BLOG_DISCLAIMER } from "../../utils/blog";
 import { moduleShortTitles } from "../../utils/data";
-import { pageUrl, SITE, waLink } from "../../utils/site";
+import { pageUrl, SITE } from "../../utils/site";
 
 export function getStaticPaths() {
   return posts.map((post) => ({ params: { slug: post.slug }, props: { post } }));
@@ -116,39 +116,27 @@ const others = posts.filter((p) => p.slug !== post.slug).slice(0, 3);
           }
 
           <div class="rounded-3xl border border-box-border bg-box-bg p-5 shadow-lg shadow-box-shadow sm:p-6 lg:p-8">
-            <div class="space-y-5">
-              <div class="space-y-3">
-                <h2 class="font-display text-xl font-semibold tracking-[-0.02em] text-heading-1 sm:text-2xl">
-                  Siguiente paso para tu despacho
-                </h2>
-                <Paragraph className="font-medium text-heading-2">{post.closing}</Paragraph>
+            <div class="space-y-4">
+              <div class="flex items-start gap-4">
+                <span
+                  class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary text-white shadow-sm shadow-primary/20"
+                  aria-hidden="true"
+                >
+                  <Icon name="lucide:check" size={20} />
+                </span>
+                <div class="min-w-0 space-y-2">
+                  <h2 class="font-display text-xl font-semibold tracking-[-0.02em] text-heading-1 sm:text-2xl">
+                    Siguiente paso para tu despacho
+                  </h2>
+                  <Paragraph className="font-medium text-heading-2">{post.closing}</Paragraph>
+                </div>
               </div>
-              <p class="text-heading-3">
+              <p class="text-heading-3 md:pl-14">
                 Conoce cómo lo resuelve el módulo de
                 <a href={moduleHref} class="font-bold text-primary underline underline-offset-4">{moduleName}</a>
                 o compara la mensualidad en
                 <a href="/precios/" class="font-bold text-primary underline underline-offset-4">precios</a>.
               </p>
-              <div class="flex flex-col gap-3 pt-1 sm:flex-row sm:flex-wrap sm:items-center">
-                <a
-                  href={SITE.demoLoginUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="flex items-center justify-center gap-2 rounded-full border border-transparent bg-primary px-6 py-3.5 font-bold text-white outline-none duration-300 ease-out hover:border-[#172554]"
-                >
-                  <Icon name="lucide:circle-play" size={20} />
-                  <span>Probar el demo gratis</span>
-                </a>
-                <a
-                  href={waLink(`Hola, leí el artículo "${post.title}" y quiero probar Cuadre`)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="flex items-center justify-center gap-2 rounded-full border border-box-border bg-box-bg px-6 py-3.5 font-bold text-heading-2 outline-none duration-300 ease-out hover:border-primary hover:text-primary"
-                >
-                  <Icon name="simple-icons:whatsapp" size={20} />
-                  <span>Escribir por WhatsApp</span>
-                </a>
-              </div>
             </div>
           </div>
 
