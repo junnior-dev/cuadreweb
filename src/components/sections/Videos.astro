@@ -54,7 +54,7 @@ function wait(ms: number): Promise<void> {
    de la API no debe dejar una tarjeta sin portada en el deploy. */
 async function withRetry(
   source: () => Promise<string | null>,
-  attempts = 2,
+  attempts = 3,
 ): Promise<string | null> {
   for (let i = 1; i <= attempts; i++) {
     try {
@@ -63,7 +63,7 @@ async function withRetry(
     } catch {
       /* siguiente intento */
     }
-    if (i < attempts) await wait(400 * i);
+    if (i < attempts) await wait(600 * i);
   }
   return null;
 }
@@ -131,17 +131,24 @@ async function fetchThumbDataUri(id: string): Promise<string | null> {
   return null;
 }
 
-const videos = (
-  await Promise.all(
-    tiktokVideos.map(async (v, i) => {
-      const id = tiktokId(v.url);
-      const thumb =
-        (v.thumbnail || (id ? await fetchThumbDataUri(id) : null)) || null;
-      return { ...v, id, index: i, thumb };
-    }),
-  )
-).filter((v) => v.id);
-const hasVideos = videos.length > 0;
+/* Se descargan en SECUENCIA (no en paralelo): 3 peticiones simultáneas
+   contra la misma API pueden disparar su limitador de tasa y dejar alguna
+   tarjeta sin portada en el deploy. */
+const videos: (typeof tiktokVideos[number] & {
+  id: string | null;
+  index: number;
+  thumb: string | null;
+})[] = [];
+for (let i = 0; i < tiktokVideos.length; i++) {
+  const v = tiktokVideos[i];
+  const id = tiktokId(v.url);
+  const thumb =
+    (v.thumbnail || (id ? await fetchThumbDataUri(id) : null)) || null;
+  videos.push({ ...v, id, index: i, thumb });
+  if (i < tiktokVideos.length - 1) await wait(300);
+}
+const cards = videos.filter((v) => v.id);
+const hasVideos = cards.length > 0;
 ---
 
 <section id="videos">
@@ -160,7 +167,7 @@ const hasVideos = videos.length > 0;
         class="mx-auto grid max-w-4xl grid-cols-1 justify-items-center gap-8 sm:grid-cols-3"
         data-reveal-group
       >
-        {videos.map((video) => (
+        {cards.map((video) => (
           <article
             class="group flex w-full max-w-[325px] flex-col overflow-hidden rounded-2xl border border-box-border bg-box-bg text-left shadow-lg shadow-box-shadow transition duration-300 ease-out hover:-translate-y-1 hover:shadow-xl"
             data-video-card
