@@ -707,18 +707,31 @@ const chipClass =
       answer: `Todos los planes incluyen soporte técnico y capacitación inicial para tu equipo. Al activar tu cuenta configuramos tus parámetros fiscales y agendamos la sesión de inducción; las actualizaciones normativas del SENIAT se aplican solas en la nube.`,
     },
     {
+      id: "horarios",
+      topic: "Horarios de atención",
+      keywords: [
+        "horario", "horarios", "horario de atencion", "hasta que hora",
+        "hasta que horas", "a que hora", "a que horas", "atienden", "atiendes",
+        "atiende", "abierto", "abiertos", "cierran", "abren", "sabado",
+        "sabados", "domingo", "domingos", "fin de semana", "fines de semana",
+        "disponible", "disponibles", "estan disponibles", "responden hoy",
+        "en cuanto tiempo responden", "trabajan hoy", "horario laboral",
+      ],
+      answer: `Atendemos por WhatsApp en <strong>horario laboral de lunes a viernes</strong> y respondemos en minutos. Si nos escribes fuera de horario o fin de semana, deja tu consulta por el botón verde y te respondemos apenas iniciemos jornada. El <strong>sistema en la nube y el demo en vivo funcionan 24/7</strong>. ${link("/contacto/", "Ver contacto")}`,
+    },
+    {
       id: "contacto",
       topic: "Contacto y asesoría",
       keywords: [
         "asesor", "asesoria", "asesoramiento", "humano", "persona",
         "persona real", "hablar", "contacto", "contactar", "whatsapp",
         "telefono", "numero", "numero de telefono", "telefono de contacto",
-        "llamar", "llamada", "ubicacion", "direccion", "oficina", "horario",
-        "horarios", "horario de atencion", "correo", "email",
-        "hablar con alguien", "hablar con un asesor", "hablar con una persona",
-        "donde estan", "donde quedan", "donde estan ubicados", "comunicarme",
-        "comunicar", "atencion al publico", "de donde son", "venezuela",
-        "caracas", "valencia", "maracaibo", "barquisimeto", "san cristobal",
+        "llamar", "llamada", "ubicacion", "direccion", "oficina", "correo",
+        "email", "hablar con alguien", "hablar con un asesor",
+        "hablar con una persona", "donde estan", "donde quedan",
+        "donde estan ubicados", "comunicarme", "comunicar",
+        "atencion al publico", "de donde son", "venezuela", "caracas",
+        "valencia", "maracaibo", "barquisimeto", "san cristobal",
       ],
       answer: `Atendemos en toda Venezuela 100% en español. Puedes hablar directo con un asesor por WhatsApp al <strong>+58 424 725 3544</strong> y te respondemos en minutos en horario laboral. ${link("/contacto/", "Ver página de contacto")}`,
     },
@@ -951,6 +964,63 @@ const chipClass =
     return found === parts.length ? 2 : 0;
   };
 
+  // Mapa de sinónimos y conjugaciones frecuentes hacia términos canónicos
+  // para entender paráfrasis naturales del usuario sin depender de frases exactas.
+  const SYNONYM_MAP: Record<string, string> = {
+    atiendes: "horario",
+    atienden: "horario",
+    atiende: "horario",
+    atender: "horario",
+    hora: "horario",
+    horas: "horario",
+    abierto: "horario",
+    abiertos: "horario",
+    abren: "horario",
+    cierran: "horario",
+    cerrado: "horario",
+    disponible: "horario",
+    disponibles: "horario",
+    sabado: "horario",
+    sabados: "horario",
+    domingo: "horario",
+    domingos: "horario",
+    retiro: "retirar",
+    retirarse: "retirar",
+    salirme: "retirar",
+    salirse: "retirar",
+    pausar: "pausa",
+    suspender: "cancelar",
+    desactivar: "cancelar",
+    cobran: "precio",
+    cobras: "precio",
+    mensualidad: "precio",
+    inversion: "precio",
+    plata: "bolivares",
+    dinero: "bolivares",
+    reales: "bolivares",
+    pruebo: "probar",
+    ensayar: "probar",
+    testear: "probar",
+    trabajadores: "empleado",
+    trabajador: "empleado",
+    empleados: "empleado",
+    personal: "empleado",
+    sueldos: "salario",
+    sueldo: "salario",
+    facturas: "factura",
+    facturar: "facturacion",
+    emitir: "facturacion",
+    emision: "facturacion",
+    importar: "migrar",
+    trasladar: "migrar",
+    cambiarme: "migrar",
+    ensenan: "capacitacion",
+    ensenar: "capacitacion",
+    aprender: "capacitacion",
+    aprendo: "capacitacion",
+    induccion: "capacitacion",
+  };
+
   const scoreIntent = (tokens: string[], intent: Intent) => {
     let score = 0;
     const singles: string[] = [];
@@ -961,12 +1031,15 @@ const chipClass =
       if (parts.length === 1) singles.push(parts[0]);
       else phrases.push(parts);
     }
-    // Cada palabra de la consulta puntúa una sola vez (evita duplicar por
-    // variantes singular/plural del mismo término).
+    // Cada palabra de la consulta (o su sinónimo canónico) puntúa una sola vez
     for (const t of tokens) {
+      const canonical = SYNONYM_MAP[t] ?? t;
       let best = 0;
       for (const kw of singles) {
-        const s = tokenScore(t, kw);
+        const s = Math.max(
+          tokenScore(t, kw),
+          canonical !== t ? tokenScore(canonical, kw) : 0,
+        );
         if (s > best) best = s;
       }
       score += best;
