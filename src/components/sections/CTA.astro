@@ -7,46 +7,69 @@ import Icon from "../shared/Icon.astro";
 
 <section id="cta" class="pb-20">
   <Container>
-    <div
-      class="relative w-full rounded-2xl border border-box-border bg-box-bg px-6 py-8 md:px-8 md:py-10 dark:border-box-border"
-      data-reveal="zoom"
-    >
-      <div class="relative mx-auto max-w-xl text-center md:max-w-2xl">
-        <h2
-          class="text-3xl/tight font-extrabold text-heading-1 sm:text-4xl/tight md:text-5xl/tight"
-          data-split
-        >
-          Deja de cuadrar a mano.&nbsp;<span class="text-primary dark:text-blue-400">Deja que Cuadre lo haga por ti.</span>
-        </h2>
-        <Paragraph className={"pt-8"}>
-          Pruébalo gratis en el demo en vivo y, cuando quieras tu cuenta
-          definitiva con datos reales, te activamos el mismo día con
-          capacitación incluida.
-        </Paragraph>
-        <div class="mx-auto flex max-w-md flex-col gap-4 pt-9 sm:max-w-xl sm:flex-row sm:justify-center">
-          <a
-            href={SITE.demoUrl}
-            target="_blank"
-            rel="noopener"
-            class="flex items-center justify-center gap-2 rounded-full border border-transparent bg-primary px-6 py-3.5 text-lg font-bold text-white outline-none duration-300 ease-out hover:border-[#172554]"
+    <div class="relative pt-8 lg:pt-16" data-reveal="zoom">
+      <div
+        class="relative rounded-3xl border border-box-border bg-box-bg px-6 pt-8 shadow-lg shadow-box-shadow dark:border-box-border sm:px-10 sm:pt-10 lg:min-h-[320px] lg:px-10 lg:py-10 lg:pr-[350px] xl:px-12 xl:py-12 xl:pr-[410px]"
+      >
+        <div class="relative text-left">
+          <h2
+            class="font-display text-3xl/tight font-extrabold text-heading-1 sm:text-4xl/tight lg:text-[2rem]/tight xl:text-[2.5rem]/tight"
+            data-split
           >
-            <Icon name="lucide:circle-play" size={20} />
-            <span class="relative z-5">Probar el demo gratis</span>
-          </a>
-          <a
-            href={waLink()}
-            target="_blank"
-            rel="noopener"
-            class="flex items-center justify-center gap-2 rounded-full border border-box-border bg-box-bg px-6 py-3.5 text-lg font-bold text-heading-2 outline-none duration-300 ease-out hover:border-primary hover:text-primary"
-          >
-            <Icon name="simple-icons:whatsapp" size={20} />
-            Escríbenos por WhatsApp
-          </a>
+            Deja de cuadrar a mano.&nbsp;<span class="text-primary dark:text-blue-400">Deja que Cuadre lo haga por ti.</span>
+          </h2>
+          <Paragraph className={"pt-4"}>
+            Pruébalo gratis en el demo en vivo y, cuando quieras tu cuenta
+            definitiva con datos reales, te activamos el mismo día con
+            capacitación incluida.
+          </Paragraph>
+          <div class="flex flex-col gap-3 pt-6 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
+            <a
+              href={SITE.demoUrl}
+              target="_blank"
+              rel="noopener"
+              class="flex w-full items-center justify-center gap-2 rounded-full border border-transparent bg-primary px-6 py-3.5 font-bold text-white outline-none duration-300 ease-out hover:border-[#172554] sm:w-auto"
+            >
+              <Icon name="lucide:circle-play" size={20} />
+              <span class="relative z-5">Probar el demo gratis</span>
+            </a>
+            <a
+              href={waLink()}
+              target="_blank"
+              rel="noopener"
+              class="flex w-full items-center justify-center gap-2 rounded-full border border-box-border bg-box-bg px-6 py-3.5 font-bold text-heading-2 outline-none duration-300 ease-out hover:border-primary hover:text-primary sm:w-auto"
+            >
+              <Icon name="simple-icons:whatsapp" size={20} />
+              Escríbenos por WhatsApp
+            </a>
+          </div>
+          <p class="mt-4 text-sm font-semibold text-heading-3">
+            Respuesta en minutos en horario laboral · Atención 100% en español
+          </p>
         </div>
-        <p class="mt-6 text-sm font-semibold text-heading-3">
-          Respuesta en minutos en horario laboral · Atención 100% en español
-        </p>
+        <!-- Hombre integrado al borde inferior en móvil y tablet -->
+        <img
+          src="/images/cta-hombre.webp"
+          alt=""
+          width="791"
+          height="1022"
+          loading="lazy"
+          decoding="async"
+          aria-hidden="true"
+          class="pointer-events-none mx-auto mt-8 block h-60 w-auto max-w-full select-none object-contain object-bottom sm:h-72 lg:hidden"
+        />
       </div>
+      <!-- Hombre en escritorio: sobresale por arriba de la tarjeta -->
+      <img
+        src="/images/cta-hombre.webp"
+        alt=""
+        width="791"
+        height="1022"
+        loading="lazy"
+        decoding="async"
+        aria-hidden="true"
+        class="pointer-events-none absolute -right-2 bottom-0 hidden h-[430px] w-auto select-none object-contain object-bottom lg:block xl:-right-3 xl:h-[470px]"
+      />
     </div>
   </Container>
 </section>

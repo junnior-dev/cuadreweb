@@ -42,37 +42,65 @@ import { waLink, SITE } from "../../utils/site";
       }
     </div>
 
-    <div class="relative overflow-hidden rounded-3xl bg-primary p-6 text-center shadow-lg shadow-box-shadow sm:p-10" data-reveal="zoom">
-      <span class="absolute -left-16 -top-16 h-48 w-48 rounded-full bg-white/10" aria-hidden="true" />
-      <span class="absolute -bottom-20 -right-10 h-56 w-56 rounded-full bg-white/10" aria-hidden="true" />
-      <h3 class="relative text-2xl font-bold text-white sm:text-3xl">
-        El sistema que le devuelve tus horas a tu despacho
-      </h3>
-      <p class="relative mx-auto mt-4 max-w-2xl text-base font-medium text-white/90">
-        Contadores independientes y despachos de toda Venezuela ya cuadran sus
-        libros, declaran ante el SENIAT y calculan nómina desde el navegador.
-        El siguiente puede ser tu despacho.
-      </p>
-      <div class="relative mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
-        <a
-          href={waLink("Hola, quiero saber cómo Cuadre ahorra tiempo en mi despacho contable. ¿Me explican cómo empezar?")}
-          target="_blank"
-          rel="noopener"
-          class="flex w-full items-center justify-center gap-2 rounded-full bg-white px-6 py-3 font-bold text-primary outline-none duration-300 ease-out hover:bg-box-bg sm:w-max"
-        >
-          <Icon name="simple-icons:whatsapp" size={20} class="text-[#25D366]" />
-          Quiero recuperar mis horas
-        </a>
-        <a
-          href={SITE.demoUrl}
-          target="_blank"
-          rel="noopener"
-          class="flex w-full items-center justify-center gap-2 rounded-full border border-white/60 px-6 py-3 font-bold text-white outline-none duration-300 ease-out hover:bg-white/10 sm:w-max"
-        >
-          <Icon name="lucide:circle-play" size={20} />
-          Ver el demo en vivo
-        </a>
+    <div class="relative pt-10 lg:pt-12 xl:pt-28" data-reveal="zoom">
+      <div class="relative rounded-3xl bg-primary px-6 pt-8 shadow-lg shadow-box-shadow sm:px-10 sm:pt-10 lg:min-h-[330px] lg:px-12 lg:py-12 lg:pr-[370px] xl:pr-[420px]">
+        <div class="pointer-events-none absolute inset-0 overflow-hidden rounded-3xl" aria-hidden="true">
+          <span class="absolute -left-16 -top-16 h-48 w-48 rounded-full bg-white/10" />
+          <span class="absolute -bottom-20 -right-10 h-56 w-56 rounded-full bg-white/10" />
+        </div>
+        <div class="relative text-left">
+          <h3 class="font-display text-2xl font-bold text-white sm:text-3xl lg:max-w-xl">
+            El sistema que le devuelve tus horas a tu despacho
+          </h3>
+          <p class="mt-4 max-w-2xl text-base font-medium text-white/90">
+            Contadores independientes y despachos de toda Venezuela ya cuadran sus
+            libros, declaran ante el SENIAT y calculan nómina desde el navegador.
+            El siguiente puede ser tu despacho.
+          </p>
+          <div class="relative mt-8 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center sm:gap-4">
+            <a
+              href={waLink("Hola, quiero saber cómo Cuadre ahorra tiempo en mi despacho contable. ¿Me explican cómo empezar?")}
+              target="_blank"
+              rel="noopener"
+              class="flex w-full items-center justify-center gap-2 rounded-full bg-white px-6 py-3 font-bold text-primary outline-none duration-300 ease-out hover:bg-box-bg sm:w-max"
+            >
+              <Icon name="simple-icons:whatsapp" size={20} class="text-[#25D366]" />
+              Quiero recuperar mis horas
+            </a>
+            <a
+              href={SITE.demoUrl}
+              target="_blank"
+              rel="noopener"
+              class="flex w-full items-center justify-center gap-2 rounded-full border border-white/60 px-6 py-3 font-bold text-white outline-none duration-300 ease-out hover:bg-white/10 sm:w-max"
+            >
+              <Icon name="lucide:circle-play" size={20} />
+              Ver el demo en vivo
+            </a>
+          </div>
+        </div>
+        <!-- Mujer integrada al borde inferior en móvil y tablet -->
+        <img
+          src="/images/cta-mujer.webp"
+          alt=""
+          width="764"
+          height="947"
+          loading="lazy"
+          decoding="async"
+          aria-hidden="true"
+          class="pointer-events-none mx-auto mt-8 block h-60 w-auto max-w-full select-none object-contain object-bottom sm:h-72 lg:hidden"
+        />
       </div>
+      <!-- Mujer en escritorio: sobresale por arriba de la tarjeta -->
+      <img
+        src="/images/cta-mujer.webp"
+        alt=""
+        width="764"
+        height="947"
+        loading="lazy"
+        decoding="async"
+        aria-hidden="true"
+        class="pointer-events-none absolute -right-2 bottom-0 hidden h-[430px] w-auto select-none object-contain object-bottom lg:block xl:-right-3 xl:h-[470px]"
+      />
     </div>
   </Container>
 </section>
