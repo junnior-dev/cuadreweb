@@ -7,9 +7,9 @@ import { waLink } from "../../utils/site";
 import { UI_ICONS } from "../../utils/icons";
 
 const monthlyMsg =
-  "Hola, me interesa el Plan Nube Cuadre con pago mensual ($375 de activación + $75/mes). ¿Cómo hacemos la activación?";
+  "Hola, me interesa el Plan Nube Cuadre con pago mensual (día 1: $225 = $150 de activación + $75 del primer mes). ¿Cómo hacemos la activación?";
 const annualMsg =
-  "Hola, me interesa el Plan Nube Cuadre con pago anual ($1.050 el primer día: activación + 12 meses). ¿Cómo hacemos la activación?";
+  "Hola, me interesa el Plan Nube Cuadre con pago anual ($900 el primer día: activación + 12 meses). ¿Cómo hacemos la activación?";
 ---
 
 <section id="precios">
@@ -79,7 +79,7 @@ const annualMsg =
         </p>
         <p class="mt-2 text-sm text-blue-100">
           Día 1: {pricing.annualFirstDay} en total (activación + 12 meses), en
-          lugar de 900 USD. A partir del segundo año: {pricing.annual}/año.
+          lugar de $1.050 si pagas mes a mes. A partir del segundo año: {pricing.annual}/año.
         </p>
         <ul class="mt-6 space-y-3 font-medium text-blue-50">
           {pricing.included.map((item) => (

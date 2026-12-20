@@ -1,26 +1,29 @@
 ---
 // ==========================================================================
-// VIDEOS DE TIKTOK
-// - Si tiktokVideos tiene URLs → reproductor oficial de TikTok (embed).
-// - Si una URL está vacía → tarjeta en blanco lista para tu miniatura real
-//   (sube la imagen a public/images/ y usa <img> en su lugar).
+// VIDEOS DE TIKTOK — presentación profesional
+// - Tarjetas uniformes con miniatura real (oEmbed de TikTok) + botón de play.
+// - El video se abre en un lightbox modal con el reproductor oficial de
+//   TikTok, que se carga bajo demanda (solo al abrir el modal): la página
+//   carga más rápido y sin el "chrome" de TikTok sobre el contenido.
+// - Si la miniatura no puede cargarse, la tarjeta muestra un fondo de marca
+//   elegante, así el diseño nunca se rompe.
 // ==========================================================================
 import Container from "../shared/Container.astro";
 import Paragraph from "../shared/Paragraph.astro";
 import Title from "../shared/Title.astro";
-import ImagePlaceholder from "../shared/ImagePlaceholder.astro";
 import { tiktokVideos } from "../../utils/data";
 import { SITE } from "../../utils/site";
+import { UI_ICONS } from "../../utils/icons";
 
 function tiktokId(url: string): string | null {
   const m = url.match(/\/video\/(\d+)/);
   return m ? m[1] : null;
 }
 
-const embeds = tiktokVideos
-  .map((v) => ({ ...v, id: tiktokId(v.url) }))
+const videos = tiktokVideos
+  .map((v, i) => ({ ...v, id: tiktokId(v.url), index: i }))
   .filter((v) => v.id);
-const hasEmbeds = embeds.length > 0;
+const hasVideos = videos.length > 0;
 ---
 
 <section id="videos">
@@ -34,49 +37,66 @@ const hasEmbeds = embeds.length > 0;
       </Paragraph>
     </div>
 
-    {hasEmbeds ? (
-      <div class="grid grid-cols-1 justify-center gap-8 sm:grid-cols-3" data-reveal-group>
-        {embeds.map((video) => (
-          <div class="flex justify-center">
-            <blockquote
-              class="tiktok-embed w-full max-w-[325px]"
-              cite={video.url}
-              data-video-id={video.id}
-              style="max-width:605px;min-width:288px;"
-            >
-              <section>
-                <a target="_blank" href={video.url} rel="noopener">{video.caption}</a>
-              </section>
-            </blockquote>
-          </div>
-        ))}
-      </div>
-    ) : (
-      <div class="grid grid-cols-1 gap-8 sm:grid-cols-3" data-reveal-group>
-        {tiktokVideos.map((video) => (
-          <div
-            class="flex flex-col gap-4 rounded-3xl border border-box-border bg-box-bg p-4 shadow-lg shadow-box-shadow sm:p-5"
+    {hasVideos && (
+      <div
+        class="mx-auto grid max-w-4xl grid-cols-1 justify-items-center gap-8 sm:grid-cols-3"
+        data-reveal-group
+      >
+        {videos.map((video) => (
+          <button
+            type="button"
+            class="group flex w-full max-w-[325px] flex-col overflow-hidden rounded-2xl border border-box-border bg-box-bg text-left shadow-lg shadow-box-shadow outline-none transition duration-300 ease-out hover:-translate-y-1 hover:shadow-xl focus-visible:ring-2 focus-visible:ring-primary"
+            data-video-card
+            data-video-id={video.id}
+            data-video-url={video.url}
+            data-video-caption={video.caption}
+            aria-haspopup="dialog"
+            aria-label={`Reproducir video: ${video.caption}`}
           >
-            <ImagePlaceholder
-              label={`Miniatura del video: ${video.caption}`}
-              aspect="aspect-[9/16]"
-              src={video.thumbnail}
-              alt={`${video.caption} — video de TikTok de Cuadre`}
-              loading="lazy"
-            />
-            <h3 class="font-sans px-2 text-base font-semibold text-heading-2">{video.caption}</h3>
-            <a
-              href={SITE.tiktokUrl}
-              target="_blank"
-              rel="noopener"
-              class="mx-2 mb-2 flex items-center justify-center gap-2 rounded-full border border-box-border px-5 py-2.5 text-sm font-bold text-primary transition hover:bg-primary hover:text-white"
-            >
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="h-4 w-4" aria-hidden="true">
-                <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
-              </svg>
-              Ver en TikTok
-            </a>
-          </div>
+            <!-- Miniatura / fondo de marca -->
+            <span class="relative block aspect-[9/16] w-full overflow-hidden bg-gradient-to-br from-slate-900 via-blue-950 to-slate-900">
+              <img
+                src=""
+                alt=""
+                class="absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-500"
+                data-tiktok-thumb
+                data-tiktok-url={video.url}
+                loading="lazy"
+                decoding="async"
+                referrerpolicy="no-referrer"
+                aria-hidden="true"
+              />
+              <!-- Overlay inferior con la cuenta -->
+              <span
+                class="absolute inset-x-0 bottom-0 flex items-center gap-2 bg-gradient-to-t from-black/75 via-black/35 to-transparent px-4 pb-3 pt-10"
+                aria-hidden="true"
+              >
+                <Fragment set:html={UI_ICONS.tiktok} />
+                <span class="text-xs font-semibold text-white/90">{SITE.tiktokHandle}</span>
+              </span>
+              <!-- Botón de play -->
+              <span
+                class="absolute left-1/2 top-1/2 flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white/95 shadow-xl ring-1 ring-black/10 transition duration-300 ease-out group-hover:scale-110 group-focus-visible:scale-110"
+                aria-hidden="true"
+              >
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="ml-1 h-7 w-7 text-primary">
+                  <path d="M8 5.14v13.72a1 1 0 0 0 1.5.86l11-6.86a1 1 0 0 0 0-1.72l-11-6.86a1 1 0 0 0-1.5.86z" />
+                </svg>
+              </span>
+            </span>
+            <!-- Pie de la tarjeta -->
+            <span class="flex flex-1 flex-col gap-3 p-4 sm:p-5">
+              <h3 class="font-sans line-clamp-2 min-h-[3rem] text-base font-semibold leading-6 text-heading-2">
+                {video.caption}
+              </h3>
+              <span class="mt-auto inline-flex items-center gap-1.5 text-sm font-bold text-primary">
+                Ver en TikTok
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                </svg>
+              </span>
+            </span>
+          </button>
         ))}
       </div>
     )}
@@ -88,13 +108,175 @@ const hasEmbeds = embeds.length > 0;
         rel="noopener"
         class="flex items-center justify-center gap-2 rounded-full border border-transparent bg-primary px-6 py-3 text-white outline-none duration-300 ease-out hover:border-[#172554]"
       >
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="h-5 w-5" aria-hidden="true">
-          <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
-        </svg>
+        <Fragment set:html={UI_ICONS.tiktok} />
         <span class="relative z-10">Seguir en TikTok {SITE.tiktokHandle}</span>
       </a>
     </div>
   </Container>
 </section>
 
-{hasEmbeds && <script is:inline async src="https://www.tiktok.com/embed.js" />}
+{hasVideos && (
+  <div
+    id="video-lightbox"
+    class="fixed inset-0 z-[100] hidden items-center justify-center p-4"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Reproductor de video"
+  >
+    <div
+      class="absolute inset-0 bg-slate-950/85 backdrop-blur-sm"
+      data-lightbox-backdrop
+    ></div>
+
+    <div class="relative flex w-full max-w-[340px] flex-col" data-lightbox-panel>
+      <div class="mb-3 flex items-center justify-between gap-4">
+        <p class="truncate text-sm font-semibold text-white/90" data-lightbox-caption></p>
+        <button
+          type="button"
+          class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white/10 text-white ring-1 ring-white/25 transition hover:bg-white/20 focus-visible:ring-2 focus-visible:ring-white"
+          data-lightbox-close
+          aria-label="Cerrar video"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="h-5 w-5" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div
+        class="max-h-[78vh] w-full overflow-y-auto rounded-2xl bg-black shadow-2xl ring-1 ring-white/15"
+        data-lightbox-content
+      ></div>
+    </div>
+  </div>
+)}
+
+{hasVideos && (
+  <script is:inline>
+    (function () {
+      var cards = document.querySelectorAll("[data-video-card]");
+      if (!cards.length) return;
+
+      var lightbox = document.getElementById("video-lightbox");
+      var content = lightbox.querySelector("[data-lightbox-content]");
+      var captionEl = lightbox.querySelector("[data-lightbox-caption]");
+      var closeBtn = lightbox.querySelector("[data-lightbox-close]");
+      var backdrop = lightbox.querySelector("[data-lightbox-backdrop]");
+      var lastFocus = null;
+      var embedLoaded = false;
+
+      /* ---------- Miniaturas profesionales (oEmbed de TikTok) ---------- */
+      function loadThumb(img) {
+        var url = img.getAttribute("data-tiktok-url");
+        if (!url) return;
+        var ctrl = new AbortController();
+        var timer = setTimeout(function () {
+          ctrl.abort();
+        }, 7000);
+        fetch("https://www.tiktok.com/oembed?url=" + encodeURIComponent(url), {
+          signal: ctrl.signal,
+        })
+          .then(function (r) {
+            if (!r.ok) throw new Error("oembed " + r.status);
+            return r.json();
+          })
+          .then(function (data) {
+            if (!data || !data.thumbnail_url) return;
+            img.onload = function () {
+              img.classList.remove("opacity-0");
+            };
+            img.src = data.thumbnail_url;
+          })
+          .catch(function () {
+            /* Sin miniatura: queda el fondo de marca de la tarjeta */
+          })
+          .finally(function () {
+            clearTimeout(timer);
+          });
+      }
+      document
+        .querySelectorAll("img[data-tiktok-thumb]")
+        .forEach(function (img) {
+          loadThumb(img);
+        });
+
+      /* ---------- Reproductor oficial bajo demanda ---------- */
+      function loadEmbedLib(after) {
+        if (embedLoaded && window.tiktokEmbed && window.tiktokEmbed.lib) {
+          after();
+          return;
+        }
+        if (!embedLoaded) {
+          embedLoaded = true;
+          var s = document.createElement("script");
+          s.src = "https://www.tiktok.com/embed.js";
+          s.async = true;
+          s.onload = function () {
+            if (window.tiktokEmbed && window.tiktokEmbed.lib) {
+              window.tiktokEmbed.lib.render(content);
+            }
+          };
+          document.head.appendChild(s);
+        } else {
+          /* Script en vuelo: reintento suave */
+          setTimeout(function () {
+            if (window.tiktokEmbed && window.tiktokEmbed.lib) {
+              window.tiktokEmbed.lib.render(content);
+            }
+          }, 600);
+        }
+      }
+
+      function openVideo(card) {
+        lastFocus = document.activeElement;
+        var id = card.getAttribute("data-video-id");
+        var url = card.getAttribute("data-video-url");
+        captionEl.textContent = card.getAttribute("data-video-caption") || "";
+
+        content.innerHTML =
+          '<blockquote class="tiktok-embed" cite="' +
+          url +
+          '" data-video-id="' +
+          id +
+          '" style="max-width:100%;min-width:288px;margin:0;">' +
+          '<section><a href="' +
+          url +
+          '" target="_blank" rel="noopener">Ver este video en TikTok</a></section>' +
+          "</blockquote>";
+
+        lightbox.classList.remove("hidden");
+        lightbox.classList.add("flex");
+        document.body.style.overflow = "hidden";
+        loadEmbedLib(function () {
+          if (window.tiktokEmbed && window.tiktokEmbed.lib) {
+            window.tiktokEmbed.lib.render(content);
+          }
+        });
+        closeBtn.focus();
+      }
+
+      function closeVideo() {
+        lightbox.classList.add("hidden");
+        lightbox.classList.remove("flex");
+        content.innerHTML = ""; /* detiene la reproducción */
+        document.body.style.overflow = "";
+        if (lastFocus && lastFocus.focus) lastFocus.focus();
+      }
+
+      cards.forEach(function (card) {
+        card.addEventListener("click", function () {
+          openVideo(card);
+        });
+      });
+      closeBtn.addEventListener("click", closeVideo);
+      backdrop.addEventListener("click", closeVideo);
+      document.addEventListener("keydown", function (e) {
+        if (
+          e.key === "Escape" &&
+          !lightbox.classList.contains("hidden")
+        ) {
+          closeVideo();
+        }
+      });
+    })();
+  </script>
+)}
