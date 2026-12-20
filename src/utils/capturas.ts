@@ -10,12 +10,12 @@ export const capturasModulo: Record<
   { image: string; imageAlt: string }
 > = {
   "facturacion-pagos": {
-    image: "/images/app-carga-rapida.webp",
+    image: "/assets/cargarapida.png",
     imageAlt:
       "Carga Rápida de Facturas de Terceros: lote de facturas con fecha, RIF, número de factura y control, validado antes de contabilizar",
   },
   "declaracion-iva": {
-    image: "/images/app-forma30.webp",
+    image: "/assets/declaracioniva.png",
     imageAlt:
       "Declaración de IVA (Forma 30): casillas calculadas, entero quincenal de retenciones y planilla oficial lista para el portal SENIAT",
   },
