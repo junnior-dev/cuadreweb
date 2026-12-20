@@ -9,6 +9,7 @@ import ImagePlaceholder from "../../components/shared/ImagePlaceholder.astro";
 import Service from "../../components/cards/Service.astro";
 import CTA from "../../components/sections/CTA.astro";
 import { modulePages, moduleShortTitles } from "../../utils/data";
+import { capturasModulo } from "../../utils/capturas";
 import { pageUrl, waLink } from "../../utils/site";
 
 export function getStaticPaths() {
@@ -19,6 +20,7 @@ export function getStaticPaths() {
 }
 
 const { page, slug } = Astro.props;
+const captura = capturasModulo[slug];
 const { path, group, h1, description, intro, problems, features, faqs, imageLabel, closing } =
   page;
 
@@ -146,8 +148,8 @@ const waMsg = waLink(
             label={imageLabel}
             aspect="aspect-[16/9]"
             className="w-full"
-            src={page.image}
-            alt={page.imageAlt ?? imageLabel}
+            src={captura?.image ?? page.image}
+            alt={captura?.imageAlt ?? page.imageAlt ?? imageLabel}
           />
         </div>
       </Container>
