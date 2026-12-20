@@ -1,7 +1,7 @@
-# ==========================================================================
-# CONFIGURACIÓN CENTRAL DEL SITIO — CUADRE
-# Edita SOLO este archivo para cambiar el dominio, WhatsApp, TikTok o demo.
-# ==========================================================================
+// ==========================================================================
+// CONFIGURACIÓN CENTRAL DEL SITIO — CUADRE
+// Edita SOLO este archivo para cambiar el dominio, WhatsApp, TikTok o demo.
+// ==========================================================================
 
 export const SITE = {
   // Nombre de la marca
@@ -43,7 +43,7 @@ export const SITE = {
   // aparece al compartir el sitio por WhatsApp, Telegram, redes, etc.
   ogImage: "/og-default.png",
 
-  // Ubicación e idioma para SEO local
+  // Ubicación y idioma para SEO local
   country: "Venezuela",
   locale: "es_VE",
 };
