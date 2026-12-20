@@ -30,19 +30,42 @@ function tiktokId(url: string): string | null {
    descarga la portada real y la incrusta en el HTML como imagen inline (data
    URI): el visitante SIEMPRE ve la portada al instante y el navegador no
    depende de TikTok. Orden: 1) campo "thumbnail" del video (si existe),
-   2) tikwm.com (portada vertical completa), 3) oEmbed oficial de TikTok.
-   Si nada responde, la tarjeta muestra su fondo de marca (nunca se rompe).
+   2) tikwm.com (portada vertical completa), 3) oEmbed oficial de TikTok,
+   4) API móvil de TikTok — cada fuente con reintentos. Si ninguna responde,
+   la tarjeta muestra su fondo de marca (nunca se rompe).
    -------------------------------------------------------------------------- */
-function fetchWithTimeout(url: string, ms = 8000): Promise<Response> {
+const DEFAULT_UA =
+  "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36";
+
+function fetchWithTimeout(url: string, ms = 9000, ua = DEFAULT_UA): Promise<Response> {
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), ms);
   return fetch(url, {
     signal: ctrl.signal,
-    headers: {
-      "User-Agent":
-        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36",
-    },
+    headers: { "User-Agent": ua },
   }).finally(() => clearTimeout(timer));
+}
+
+function wait(ms: number): Promise<void> {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+/* Ejecuta una fuente de miniatura con reintentos: un fallo puntual de red o
+   de la API no debe dejar una tarjeta sin portada en el deploy. */
+async function withRetry(
+  source: () => Promise<string | null>,
+  attempts = 2,
+): Promise<string | null> {
+  for (let i = 1; i <= attempts; i++) {
+    try {
+      const uri = await source();
+      if (uri) return uri;
+    } catch {
+      /* siguiente intento */
+    }
+    if (i < attempts) await wait(400 * i);
+  }
+  return null;
 }
 
 async function bytesToDataUri(url: string): Promise<string | null> {
@@ -54,40 +77,56 @@ async function bytesToDataUri(url: string): Promise<string | null> {
   return `data:${type};base64,${buf.toString("base64")}`;
 }
 
+async function tikwmThumb(videoUrl: string): Promise<string | null> {
+  const res = await fetchWithTimeout(
+    `https://www.tikwm.com/api/?url=${encodeURIComponent(videoUrl)}`,
+  );
+  if (!res.ok) return null;
+  const json = (await res.json()) as any;
+  let cover: string | undefined = json?.data?.origin_cover || json?.data?.cover;
+  if (cover && cover.startsWith("//")) cover = "https:" + cover;
+  return cover ? bytesToDataUri(cover) : null;
+}
+
+async function oembedThumb(videoUrl: string): Promise<string | null> {
+  /* oEmbed oficial de TikTok: desde el navegador lo bloquea CORS, pero al
+     compilar (servidor) sí responde. */
+  const res = await fetchWithTimeout(
+    `https://www.tiktok.com/oembed?url=${encodeURIComponent(videoUrl)}`,
+  );
+  if (!res.ok) return null;
+  const json = (await res.json()) as any;
+  return json?.thumbnail_url
+    ? bytesToDataUri(json.thumbnail_url as string)
+    : null;
+}
+
+/* Fuente de reserva: la API móvil de TikTok (otra infraestructura, por si
+   tikwm y oEmbed fallan a la vez en el mismo deploy). */
+async function tiktokApiThumb(videoUrl: string): Promise<string | null> {
+  const id = videoUrl.split("/video/")[1];
+  if (!id) return null;
+  const res = await fetchWithTimeout(
+    `https://api16-normal-c-useast1a.tiktokv.com/aweme/v1/feed/?aweme_id=${id}&version_code=262018&app_name=musical_ly&channel=App&device_id=7318518857994389254&os_version=14.4.2&device_platform=iphone&device_type=iPhone9`,
+    9000,
+    "TikTok 26.2.0 rv:262018 (iPhone; iOS 14.4.2; en_US) Cronet",
+  );
+  if (!res.ok) return null;
+  const json = (await res.json()) as any;
+  const cover: string | undefined =
+    json?.aweme_list?.[0]?.video?.origin_cover?.url_list?.[0] ||
+    json?.aweme_list?.[0]?.video?.cover?.url_list?.[0];
+  return cover ? bytesToDataUri(cover) : null;
+}
+
 async function fetchThumbDataUri(id: string): Promise<string | null> {
   const videoUrl = `https://www.tiktok.com/@cuadrecontable/video/${id}`;
-  /* Fuente 1: tikwm (devuelve la portada vertical completa del video) */
-  try {
-    const res = await fetchWithTimeout(
-      `https://www.tikwm.com/api/?url=${encodeURIComponent(videoUrl)}`,
-    );
-    if (res.ok) {
-      const json = (await res.json()) as any;
-      let cover: string | undefined =
-        json?.data?.origin_cover || json?.data?.cover;
-      if (cover && cover.startsWith("//")) cover = "https:" + cover;
-      if (cover) {
-        const uri = await bytesToDataUri(cover);
-        if (uri) return uri;
-      }
-    }
-  } catch {
-    /* sigue con la siguiente fuente */
-  }
-  /* Fuente 2: oEmbed oficial de TikTok (al compilar sí permite el fetch) */
-  try {
-    const res = await fetchWithTimeout(
-      `https://www.tiktok.com/oembed?url=${encodeURIComponent(videoUrl)}`,
-    );
-    if (res.ok) {
-      const json = (await res.json()) as any;
-      if (json?.thumbnail_url) {
-        const uri = await bytesToDataUri(json.thumbnail_url as string);
-        if (uri) return uri;
-      }
-    }
-  } catch {
-    /* sin miniatura: la tarjeta usa su fondo de marca */
+  /* Fuente 1: tikwm (portada vertical completa) · Fuente 2: oEmbed oficial
+     · Fuente 3: API móvil de TikTok. Cada una con reintentos. */
+  const sources = [tikwmThumb, oembedThumb, tiktokApiThumb];
+  for (const source of sources) {
+    const uri = await withRetry(() => source(videoUrl));
+    if (uri) return uri;
   }
   return null;
 }
@@ -146,6 +185,7 @@ const hasVideos = videos.length > 0;
                     loading="lazy"
                     decoding="async"
                     aria-hidden="true"
+                    onerror="this.remove()"
                   />
                 )}
                 <!-- Overlay inferior con la cuenta -->
