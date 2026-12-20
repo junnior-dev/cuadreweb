@@ -115,18 +115,21 @@ const others = posts.filter((p) => p.slug !== post.slug).slice(0, 3);
             )
           }
 
-          <div class="relative overflow-hidden rounded-3xl border border-box-border bg-box-bg p-6 shadow-lg shadow-box-shadow sm:p-8">
-            <div class="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-primary/15 blur-3xl" aria-hidden="true"></div>
-            <div class="relative space-y-5">
-              <p class="text-xs font-bold uppercase tracking-[0.18em] text-primary">Siguiente paso para tu despacho</p>
-              <Paragraph className="font-medium text-heading-2">{post.closing}</Paragraph>
+          <div class="rounded-3xl border border-box-border bg-box-bg p-5 shadow-lg shadow-box-shadow sm:p-6 lg:p-8">
+            <div class="space-y-5">
+              <div class="space-y-3">
+                <h2 class="font-display text-xl font-semibold tracking-[-0.02em] text-heading-1 sm:text-2xl">
+                  Siguiente paso para tu despacho
+                </h2>
+                <Paragraph className="font-medium text-heading-2">{post.closing}</Paragraph>
+              </div>
               <p class="text-heading-3">
                 Conoce cómo lo resuelve el módulo de
                 <a href={moduleHref} class="font-bold text-primary underline underline-offset-4">{moduleName}</a>
                 o compara la mensualidad en
                 <a href="/precios/" class="font-bold text-primary underline underline-offset-4">precios</a>.
               </p>
-              <div class="flex flex-col gap-3 pt-1 sm:flex-row">
+              <div class="flex flex-col gap-3 pt-1 sm:flex-row sm:flex-wrap sm:items-center">
                 <a
                   href={SITE.demoLoginUrl}
                   target="_blank"
