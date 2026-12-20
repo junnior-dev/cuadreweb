@@ -45,12 +45,13 @@ const chipClass =
        ═══════════════════════════════════════════════════════════════ -->
   <section
     data-wa-panel
+    data-lenis-prevent
     id="wa-chat-panel"
     role="dialog"
     aria-label="Chat con el asistente de Cuadre"
     aria-hidden="true"
     data-open="false"
-    class="pointer-events-none invisible absolute bottom-[4.25rem] right-0 flex w-[calc(100vw-1.5rem)] max-w-[360px] origin-bottom-right translate-y-2 scale-95 flex-col overflow-hidden rounded-3xl border border-box-border bg-white opacity-0 shadow-2xl shadow-black/25 ring-1 ring-black/5 transition-all duration-200 ease-out motion-reduce:transition-none dark:border-white/10 dark:bg-[#0f172a] dark:shadow-black/60 dark:ring-white/5 data-[open=true]:pointer-events-auto data-[open=true]:visible data-[open=true]:translate-y-0 data-[open=true]:scale-100 data-[open=true]:opacity-100"
+    class="pointer-events-none invisible absolute bottom-[4.25rem] right-0 flex w-[calc(100vw-1.5rem)] max-w-[420px] origin-bottom-right translate-y-2 scale-95 flex-col overflow-hidden rounded-3xl border border-box-border bg-white opacity-0 shadow-2xl shadow-black/25 ring-1 ring-black/5 transition-all duration-200 ease-out motion-reduce:transition-none sm:w-[420px] md:w-[440px] md:max-w-[440px] dark:border-white/10 dark:bg-[#0f172a] dark:shadow-black/60 dark:ring-white/5 data-[open=true]:pointer-events-auto data-[open=true]:visible data-[open=true]:translate-y-0 data-[open=true]:scale-100 data-[open=true]:opacity-100"
   >
     <!-- Encabezado -->
     <header class="flex items-center gap-3 border-b border-box-border px-4 py-3 dark:border-white/10">
@@ -76,8 +77,7 @@ const chipClass =
           </span>
           Responde en segundos • Atención por WhatsApp
         </p>
-        <script type="application/json" data-wa-kb set:html={JSON.stringify(siteKb)} />
-</div>
+      </div>
       <div class="flex shrink-0 items-center gap-1">
         <button
           data-wa-reset
@@ -106,7 +106,8 @@ const chipClass =
     <!-- Mensajes -->
     <div
       data-wa-messages
-      class="flex h-[320px] max-h-[44dvh] flex-col gap-3 overflow-y-auto overscroll-contain bg-box-bg/40 px-4 py-4 sm:h-[360px] dark:bg-black/20"
+      data-lenis-prevent
+      class="flex h-[340px] max-h-[48dvh] flex-col gap-3 overflow-y-auto overscroll-contain bg-box-bg/40 px-4 py-4 sm:h-[410px] sm:max-h-[55dvh] dark:bg-black/20"
       aria-live="polite"
       aria-atomic="false"
     >
