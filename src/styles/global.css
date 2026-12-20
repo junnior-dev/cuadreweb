@@ -186,6 +186,78 @@ body.\!overflow-y-hidden [data-whatsapp-float] {
   visibility: hidden;
 }
 
+/* Botón flotante "Volver arriba": centrado abajo, azul con icono blanco.
+   Oculto al inicio; aparece con un desplazamiento sutil cuando el usuario
+   baja más allá del umbral (lo controla BackToTop.astro). Se retira también
+   mientras el menú móvil está abierto para no tapar el overlay. */
+[data-back-to-top] {
+  position: fixed;
+  left: 50%;
+  bottom: 1.25rem;
+  z-index: 55;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 9999px;
+  background-color: var(--color-primary);
+  color: #ffffff;
+  border: 1px solid rgb(255 255 255 / 0.18);
+  box-shadow:
+    0 10px 24px -6px rgb(29 78 216 / 0.55),
+    0 4px 10px -4px rgb(15 23 42 / 0.25);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translate(-50%, 1rem) scale(0.94);
+  transition:
+    opacity 0.3s ease,
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0.3s ease,
+    background-color 0.2s ease,
+    box-shadow 0.25s ease;
+}
+@media (min-width: 640px) {
+  [data-back-to-top] {
+    bottom: 1.5rem;
+    width: 3.25rem;
+    height: 3.25rem;
+  }
+}
+[data-back-to-top][data-visible="true"] {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translate(-50%, 0) scale(1);
+}
+[data-back-to-top]:hover {
+  background-color: #172554;
+  box-shadow:
+    0 14px 30px -6px rgb(29 78 216 / 0.6),
+    0 6px 12px -4px rgb(15 23 42 / 0.3);
+}
+[data-back-to-top]:active {
+  transform: translate(-50%, 0) scale(0.93);
+}
+[data-back-to-top]:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+body.\!overflow-y-hidden [data-back-to-top] {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-back-to-top] {
+    transition:
+      opacity 0.2s ease,
+      visibility 0.2s ease,
+      background-color 0.2s ease;
+  }
+}
+
 /* ==========================================================================
    UI/UX 2026 — Capa de animaciones (GSAP + ScrollTrigger + Lenis)
    ========================================================================== */

@@ -92,9 +92,12 @@ function initLenis() {
   const raf = (time) => lenis.raf(time * 1000);
   gsap.ticker.add(raf);
   gsap.ticker.lagSmoothing(0);
+  // Expuesto para controles externos (p. ej. el botón "Volver arriba").
+  window.__lenis = lenis;
   extraCleanups.push(() => {
     gsap.ticker.remove(raf);
     lenis?.destroy();
+    delete window.__lenis;
     lenis = null;
   });
 }
