@@ -299,6 +299,7 @@ export const navItems = [
   { href: "/modulos/", text: "Módulos", desc: "Contabilidad, SENIAT, nómina y nube", icon: "grid" },
   { href: "/precios/", text: "Precios", desc: "Plan Nube: activación y mensualidad", icon: "tag" },
   { href: "/videos/", text: "Videos", desc: "Tutoriales y demo en vivo", icon: "play" },
+  { href: "/blog/", text: "Blog", desc: "Guías para contadores en Venezuela", icon: "book" },
   { href: "/faq/", text: "Preguntas", desc: "Respuestas a las dudas frecuentes", icon: "chat" },
   { href: "/contacto/", text: "Contacto", desc: "WhatsApp y atención directa", icon: "mail" },
 ] as const;
@@ -336,6 +337,7 @@ export const footerColumns = {
       { itemText: "Módulos", itemLink: "/modulos/" },
       { itemText: "Precios", itemLink: "/precios/" },
       { itemText: "Videos y demo", itemLink: "/videos/" },
+      { itemText: "Blog para contadores", itemLink: "/blog/" },
       { itemText: "Preguntas frecuentes", itemLink: "/faq/" },
       { itemText: "Contacto", itemLink: "/contacto/" },
     ],
