@@ -1,0 +1,81 @@
+---
+import "../../styles/global.css";
+import Layout from "../../layouts/Layout.astro";
+import PageHero from "../../components/shared/PageHero.astro";
+import Container from "../../components/shared/Container.astro";
+import Paragraph from "../../components/shared/Paragraph.astro";
+import CTA from "../../components/sections/CTA.astro";
+import { posts, formatDate, BLOG_DISCLAIMER } from "../../utils/blog";
+import { pageUrl, SITE } from "../../utils/site";
+
+const breadcrumbs = [
+  { text: "Inicio", href: "/" },
+  { text: "Blog" },
+];
+
+const crumbsJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Inicio", item: pageUrl("/") },
+    { "@type": "ListItem", position: 2, name: "Blog", item: pageUrl("/blog") },
+  ],
+};
+
+const blogJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Blog",
+  name: `Blog de ${SITE.name}`,
+  url: pageUrl("/blog"),
+  inLanguage: "es-VE",
+  blogPost: posts.map((p) => ({
+    "@type": "BlogPosting",
+    headline: p.h1,
+    url: pageUrl(`/blog/${p.slug}`),
+    datePublished: p.published,
+  })),
+};
+
+const sorted = [...posts].sort((a, b) => b.published.localeCompare(a.published));
+---
+
+<Layout
+  title="Blog para Contadores en Venezuela | Cuadre"
+  description="Guías prácticas para contadores y despachos en Venezuela: cierre contable, tasa BCV, ajuste por inflación NIC 29, nómina y elección de un sistema contable en la nube."
+  canonicalPath="/blog"
+  jsonLd={[crumbsJsonLd, blogJsonLd]}
+>
+  <PageHero
+    h1="Blog para contadores en Venezuela"
+    subtitle="Guías prácticas sobre cierre contable, tasa BCV, ajuste por inflación, nómina y cómo organizar un despacho contable en la nube."
+    breadcrumbs={breadcrumbs}
+  />
+
+  <main id="contenido" class="flex flex-col gap-y-20 overflow-hidden md:gap-y-32">
+    <section class="pt-16">
+      <Container>
+        <div class="grid gap-6 md:grid-cols-2 lg:gap-8" data-reveal-group>
+          {
+            sorted.map((post) => (
+              <a
+                href={`/blog/${post.slug}/`}
+                class="group flex h-full flex-col rounded-3xl border border-box-border bg-box-bg p-5 shadow-lg shadow-box-shadow transition duration-300 ease-out hover:border-primary/40 sm:p-6 lg:p-8"
+              >
+                <p class="text-sm font-medium text-heading-3">
+                  <time datetime={post.published}>{formatDate(post.published)}</time> · {post.minutes} min de lectura
+                </p>
+                <h2 class="mt-3 font-display text-xl font-semibold tracking-[-0.02em] text-heading-1 group-hover:text-primary md:text-2xl">
+                  {post.h1}
+                </h2>
+                <Paragraph className="mt-3 text-base">{post.description}</Paragraph>
+                <span class="mt-auto pt-5 text-sm font-bold text-primary">Leer artículo →</span>
+              </a>
+            ))
+          }
+        </div>
+        <p class="mx-auto mt-12 max-w-3xl text-center text-sm text-heading-3">{BLOG_DISCLAIMER}</p>
+      </Container>
+    </section>
+    <CTA />
+  </main>
+</Layout>
