@@ -8,4 +8,4 @@ Allow: /
 Disallow: /404
 
 # Mapa del sitio — reemplaza el dominio si cambias SITE.url en src/utils/site.ts
-Sitemap: https://cuadreweb.vercel.app/sitemap.xml
+Sitemap: https://cuadrecontable.vercel.app/sitemap.xml

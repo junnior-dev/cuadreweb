@@ -2,166 +2,166 @@
 <!--
   Sitemap de Cuadre.
   IMPORTANTE: si cambias el dominio en src/utils/site.ts, reemplaza también
-  "https://cuadreweb.vercel.app" en TODAS las URLs de este archivo.
+  "https://cuadrecontable.vercel.app" en TODAS las URLs de este archivo.
 -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://cuadreweb.vercel.app/</loc>
+    <loc>https://cuadrecontable.vercel.app/</loc>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   <lastmod>2026-12-20</lastmod></url>
   <url>
-    <loc>https://cuadreweb.vercel.app/modulos/</loc>
+    <loc>https://cuadrecontable.vercel.app/modulos/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   <lastmod>2026-12-20</lastmod></url>
   <url>
-    <loc>https://cuadreweb.vercel.app/modulos/contabilidad-general/</loc>
+    <loc>https://cuadrecontable.vercel.app/modulos/contabilidad-general/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   <lastmod>2026-12-20</lastmod></url>
   <url>
-    <loc>https://cuadreweb.vercel.app/modulos/facturacion-pagos/</loc>
+    <loc>https://cuadrecontable.vercel.app/modulos/facturacion-pagos/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   <lastmod>2026-12-20</lastmod></url>
   <url>
-    <loc>https://cuadreweb.vercel.app/modulos/tasas-bcv-multimoneda/</loc>
+    <loc>https://cuadrecontable.vercel.app/modulos/tasas-bcv-multimoneda/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   <lastmod>2026-12-20</lastmod></url>
   <url>
-    <loc>https://cuadreweb.vercel.app/modulos/ajuste-inflacion/</loc>
+    <loc>https://cuadrecontable.vercel.app/modulos/ajuste-inflacion/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   <lastmod>2026-12-20</lastmod></url>
   <url>
-    <loc>https://cuadreweb.vercel.app/modulos/tributario-seniat/</loc>
+    <loc>https://cuadrecontable.vercel.app/modulos/tributario-seniat/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   <lastmod>2026-12-20</lastmod></url>
   <url>
-    <loc>https://cuadreweb.vercel.app/modulos/declaracion-iva/</loc>
+    <loc>https://cuadrecontable.vercel.app/modulos/declaracion-iva/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   <lastmod>2026-12-20</lastmod></url>
   <url>
-    <loc>https://cuadreweb.vercel.app/modulos/retenciones/</loc>
+    <loc>https://cuadrecontable.vercel.app/modulos/retenciones/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   <lastmod>2026-12-20</lastmod></url>
   <url>
-    <loc>https://cuadreweb.vercel.app/modulos/declaracion-islr/</loc>
+    <loc>https://cuadrecontable.vercel.app/modulos/declaracion-islr/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   <lastmod>2026-12-20</lastmod></url>
   <url>
-    <loc>https://cuadreweb.vercel.app/modulos/igtf/</loc>
+    <loc>https://cuadrecontable.vercel.app/modulos/igtf/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   <lastmod>2026-12-20</lastmod></url>
   <url>
-    <loc>https://cuadreweb.vercel.app/modulos/impuestos-municipales/</loc>
+    <loc>https://cuadrecontable.vercel.app/modulos/impuestos-municipales/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   <lastmod>2026-12-20</lastmod></url>
   <url>
-    <loc>https://cuadreweb.vercel.app/modulos/nomina/</loc>
+    <loc>https://cuadrecontable.vercel.app/modulos/nomina/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   <lastmod>2026-12-20</lastmod></url>
   <url>
-    <loc>https://cuadreweb.vercel.app/modulos/libros-reportes/</loc>
+    <loc>https://cuadrecontable.vercel.app/modulos/libros-reportes/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   <lastmod>2026-12-20</lastmod></url>
   <url>
-    <loc>https://cuadreweb.vercel.app/modulos/estados-financieros/</loc>
+    <loc>https://cuadrecontable.vercel.app/modulos/estados-financieros/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   <lastmod>2026-12-20</lastmod></url>
   <url>
-    <loc>https://cuadreweb.vercel.app/modulos/nube-seguridad/</loc>
+    <loc>https://cuadrecontable.vercel.app/modulos/nube-seguridad/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   <lastmod>2026-12-20</lastmod></url>
   <url>
-    <loc>https://cuadreweb.vercel.app/blog/</loc>
+    <loc>https://cuadrecontable.vercel.app/blog/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   <lastmod>2026-12-20</lastmod></url>
   <url>
-    <loc>https://cuadreweb.vercel.app/blog/checklist-cierre-contable-mensual-venezuela/</loc>
+    <loc>https://cuadrecontable.vercel.app/blog/checklist-cierre-contable-mensual-venezuela/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   <lastmod>2026-12-20</lastmod></url>
   <url>
-    <loc>https://cuadreweb.vercel.app/blog/sistema-contable-nube-o-escritorio-venezuela/</loc>
+    <loc>https://cuadrecontable.vercel.app/blog/sistema-contable-nube-o-escritorio-venezuela/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   <lastmod>2026-12-20</lastmod></url>
   <url>
-    <loc>https://cuadreweb.vercel.app/blog/tasa-bcv-en-la-contabilidad-venezuela/</loc>
+    <loc>https://cuadrecontable.vercel.app/blog/tasa-bcv-en-la-contabilidad-venezuela/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   <lastmod>2026-12-20</lastmod></url>
   <url>
-    <loc>https://cuadreweb.vercel.app/blog/ajuste-por-inflacion-nic-29-venezuela/</loc>
+    <loc>https://cuadrecontable.vercel.app/blog/ajuste-por-inflacion-nic-29-venezuela/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   <lastmod>2026-12-20</lastmod></url>
   <url>
-    <loc>https://cuadreweb.vercel.app/blog/nomina-venezuela-que-debe-calcular-tu-sistema/</loc>
+    <loc>https://cuadrecontable.vercel.app/blog/nomina-venezuela-que-debe-calcular-tu-sistema/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   <lastmod>2026-12-20</lastmod></url>
   <url>
-    <loc>https://cuadreweb.vercel.app/blog/planilla-arc-xml-retenciones-islr-seniat/</loc>
+    <loc>https://cuadrecontable.vercel.app/blog/planilla-arc-xml-retenciones-islr-seniat/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   <lastmod>2026-12-20</lastmod></url>
   <url>
-    <loc>https://cuadreweb.vercel.app/blog/calcular-prestaciones-sociales-lottt-142-venezuela/</loc>
+    <loc>https://cuadrecontable.vercel.app/blog/calcular-prestaciones-sociales-lottt-142-venezuela/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   <lastmod>2026-12-20</lastmod></url>
   <url>
-    <loc>https://cuadreweb.vercel.app/blog/validar-rif-seniat-libros-compras-ventas/</loc>
+    <loc>https://cuadrecontable.vercel.app/blog/validar-rif-seniat-libros-compras-ventas/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   <lastmod>2026-12-20</lastmod></url>
   <url>
-    <loc>https://cuadreweb.vercel.app/blog/software-contable-venezuela-cuanto-cuesta-como-elegir/</loc>
+    <loc>https://cuadrecontable.vercel.app/blog/software-contable-venezuela-cuanto-cuesta-como-elegir/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   <lastmod>2026-12-20</lastmod></url>
   <url>
-    <loc>https://cuadreweb.vercel.app/precios/</loc>
+    <loc>https://cuadrecontable.vercel.app/precios/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   <lastmod>2026-12-20</lastmod></url>
   <url>
-    <loc>https://cuadreweb.vercel.app/videos/</loc>
+    <loc>https://cuadrecontable.vercel.app/videos/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   <lastmod>2026-12-20</lastmod></url>
   <url>
-    <loc>https://cuadreweb.vercel.app/faq/</loc>
+    <loc>https://cuadrecontable.vercel.app/faq/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   <lastmod>2026-12-20</lastmod></url>
   <url>
-    <loc>https://cuadreweb.vercel.app/contacto/</loc>
+    <loc>https://cuadrecontable.vercel.app/contacto/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   <lastmod>2026-12-20</lastmod></url>
   <url>
-    <loc>https://cuadreweb.vercel.app/terminos/</loc>
+    <loc>https://cuadrecontable.vercel.app/terminos/</loc>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   <lastmod>2026-12-20</lastmod></url>
   <url>
-    <loc>https://cuadreweb.vercel.app/privacidad/</loc>
+    <loc>https://cuadrecontable.vercel.app/privacidad/</loc>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   <lastmod>2026-12-20</lastmod></url>

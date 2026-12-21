@@ -23,7 +23,7 @@ colores originales de la plantilla intactos).
 Abre `src/utils/site.ts` y reemplaza:
 
 ```ts
-url: "https://cuadreweb.vercel.app",
+url: "https://cuadrecontable.vercel.app",
 ```
 
 por tu dominio real (sin "/" al final). Mientras uses la URL de Vercel, deja
@@ -177,7 +177,7 @@ npm run preview # previsualizar la build
 Sitemap actual:
 
 ```text
-https://cuadreweb.vercel.app/sitemap.xml
+https://cuadrecontable.vercel.app/sitemap.xml
 ```
 
 ### Google Search Console
@@ -185,7 +185,7 @@ https://cuadreweb.vercel.app/sitemap.xml
 1. Entra a [Google Search Console](https://search.google.com/search-console).
 2. Agrega la propiedad del dominio actual:
    ```text
-   https://cuadreweb.vercel.app
+   https://cuadrecontable.vercel.app
    ```
 3. Verifica la propiedad con el método que Google indique.
 4. Abre **Sitemaps** y envía:
@@ -196,7 +196,7 @@ https://cuadreweb.vercel.app/sitemap.xml
 6. Usa **Prueba de URL activa** y luego **Solicitar indexación**.
 7. Comprueba el estado con:
    ```text
-   site:cuadreweb.vercel.app
+   site:cuadrecontable.vercel.app
    ```
 
 Solicitar indexación no garantiza publicación inmediata ni posicionamiento.
@@ -204,29 +204,29 @@ Google puede tardar varios días o semanas.
 
 Páginas que conviene solicitar primero:
 
-1. `https://cuadreweb.vercel.app/`
-2. `https://cuadreweb.vercel.app/modulos/`
-3. `https://cuadreweb.vercel.app/modulos/contabilidad-general/`
-4. `https://cuadreweb.vercel.app/modulos/facturacion-pagos/`
-5. `https://cuadreweb.vercel.app/modulos/declaracion-iva/`
-6. `https://cuadreweb.vercel.app/modulos/retenciones/`
-7. `https://cuadreweb.vercel.app/modulos/declaracion-islr/`
-8. `https://cuadreweb.vercel.app/modulos/nomina/`
-9. `https://cuadreweb.vercel.app/modulos/tributario-seniat/`
-10. `https://cuadreweb.vercel.app/modulos/igtf/`
-11. `https://cuadreweb.vercel.app/precios/`
-12. `https://cuadreweb.vercel.app/contacto/`
-13. `https://cuadreweb.vercel.app/faq/`
-14. `https://cuadreweb.vercel.app/videos/`
+1. `https://cuadrecontable.vercel.app/`
+2. `https://cuadrecontable.vercel.app/modulos/`
+3. `https://cuadrecontable.vercel.app/modulos/contabilidad-general/`
+4. `https://cuadrecontable.vercel.app/modulos/facturacion-pagos/`
+5. `https://cuadrecontable.vercel.app/modulos/declaracion-iva/`
+6. `https://cuadrecontable.vercel.app/modulos/retenciones/`
+7. `https://cuadrecontable.vercel.app/modulos/declaracion-islr/`
+8. `https://cuadrecontable.vercel.app/modulos/nomina/`
+9. `https://cuadrecontable.vercel.app/modulos/tributario-seniat/`
+10. `https://cuadrecontable.vercel.app/modulos/igtf/`
+11. `https://cuadrecontable.vercel.app/precios/`
+12. `https://cuadrecontable.vercel.app/contacto/`
+13. `https://cuadrecontable.vercel.app/faq/`
+14. `https://cuadrecontable.vercel.app/videos/`
 
 ### Bing Webmaster Tools
 
 1. Entra a [Bing Webmaster Tools](https://www.bing.com/webmasters/).
-2. Registra `https://cuadreweb.vercel.app`.
+2. Registra `https://cuadrecontable.vercel.app`.
 3. Verifica la propiedad.
 4. En **Sitemaps**, envía:
    ```text
-   https://cuadreweb.vercel.app/sitemap.xml
+   https://cuadrecontable.vercel.app/sitemap.xml
    ```
 5. Usa la inspección de URLs para probar las páginas principales.
 
@@ -270,7 +270,7 @@ Esto permite aparecer en búsquedas locales. No reemplaza a Search Console.
 
 ### Nombre de dominio propio
 
-Mientras uses `cuadreweb.vercel.app`, puedes indexar sin problema. Para una
+Mientras uses `cuadrecontable.vercel.app`, puedes indexar sin problema. Para una
 marca más profesional, compra un dominio como `cuadrecontable.com` y después:
 
 1. Configura el dominio en Vercel.

@@ -20,7 +20,7 @@ export const SITE = {
   // cambia esta línea y también las URLs de public/sitemap.xml y
   // public/robots.txt, luego recompila.
   // ---------------------------------------------------------------
-  url: "https://cuadreweb.vercel.app",
+  url: "https://cuadrecontable.vercel.app",
 
   // ---------------------------------------------------------------
   // WHATSAPP — Formato internacional para que el enlace funcione:
