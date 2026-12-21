@@ -6,7 +6,7 @@ import { navItems } from "../../utils/data";
 import { SITE, waLink } from "../../utils/site";
 ---
 
-<header data-site-header data-glass="false" class="absolute inset-x-0 top-0 z-50 py-6">
+<header data-site-header data-glass="false" class="absolute inset-x-0 top-0 z-50 py-4 sm:py-5">
   <Container>
     <nav class="relative flex w-full justify-between gap-6" aria-label="Navegación principal">
       <!-- logo (pinta por encima del overlay) -->
@@ -20,7 +20,7 @@ import { SITE, waLink } from "../../utils/site";
             height="220"
             loading="eager"
             fetchpriority="high"
-            class="h-12 w-auto dark:hidden"
+            class="h-14 w-auto sm:h-16 dark:hidden"
           />
           <img
             src="/images/logonuevonabardark.webp"
@@ -29,7 +29,7 @@ import { SITE, waLink } from "../../utils/site";
             height="220"
             loading="eager"
             fetchpriority="high"
-            class="hidden h-12 w-auto dark:block"
+            class="hidden h-14 w-auto sm:h-16 dark:block"
           />
         </a>
       </div>
