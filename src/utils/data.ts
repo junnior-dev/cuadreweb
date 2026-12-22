@@ -360,6 +360,7 @@ export const footerColumns = {
       { itemText: "Profesionales Independientes", itemLink: "/para/profesionales-independientes/" },
       { itemText: "Para Condominios", itemLink: "/para/condominios/" },
       { itemText: "Comparativa de sistemas", itemLink: "/comparativa/" },
+      { itemText: "Calculadora LOTTT", itemLink: "/calculadoras/prestaciones-sociales/" },
       { itemText: "Precios", itemLink: "/precios/" },
       { itemText: "Videos y demo", itemLink: "/videos/" },
       { itemText: "Blog para contadores", itemLink: "/blog/" },

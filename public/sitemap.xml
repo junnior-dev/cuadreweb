@@ -210,4 +210,34 @@
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   <lastmod>2026-12-22</lastmod></url>
+  <url>
+    <loc>https://cuadrecontable.vercel.app/calculadoras/prestaciones-sociales/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  <lastmod>2026-12-22</lastmod></url>
+  <url>
+    <loc>https://cuadrecontable.vercel.app/blog/que-sistema-usar-contabilidad-negocio-venezuela/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  <lastmod>2026-12-22</lastmod></url>
+  <url>
+    <loc>https://cuadrecontable.vercel.app/blog/sistemas-contables-mas-usados-venezuela-2027/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  <lastmod>2026-12-22</lastmod></url>
+  <url>
+    <loc>https://cuadrecontable.vercel.app/blog/como-generar-txt-retenciones-iva-seniat-13-columnas/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  <lastmod>2026-12-22</lastmod></url>
+  <url>
+    <loc>https://cuadrecontable.vercel.app/blog/como-hacer-xml-retenciones-islr-planilla-arc-decreto-1808/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  <lastmod>2026-12-22</lastmod></url>
+  <url>
+    <loc>https://cuadrecontable.vercel.app/blog/como-calcular-igtf-pagos-mixtos-seniat-venezuela/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  <lastmod>2026-12-22</lastmod></url>
 </urlset>

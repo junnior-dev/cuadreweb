@@ -493,7 +493,7 @@ export const posts: BlogPost[] = [
       {
         h2: "Cómo Cuadre lo automatiza junto con los asientos contables",
         html: `<p>En Cuadre la nómina se corre mensual o quincenal y el sistema acumula la <a class="font-bold text-primary underline underline-offset-4" href="/modulos/nomina/">garantía de prestaciones sociales por trimestre</a> según el art. 142 de la LOTTT, calcula los días adicionales por antigüedad y los intereses a tasa promedio BCV. Al liquidar, muestra la opción A y la opción B con el monto mayor y permite previsualizar antes de confirmar.</p>
-<p>Cada corrida genera su asiento contable con las provisiones laborales, de modo que el gasto, el pasivo y los intereses quedan cuadrados en la misma base de datos. Puedes ver la contabilidad asociada en <a class="font-bold text-primary underline underline-offset-4" href="/modulos/contabilidad-general/">Contabilidad General</a>. Si estás comparando herramientas, revisa <a class="font-bold text-primary underline underline-offset-4" href="/precios/">precios</a> o <a class="font-bold text-primary underline underline-offset-4" href="${SITE.demoLoginUrl}" target="_blank" rel="noopener">prueba el demo en vivo</a> y corre una nómina de prueba.</p>`,
+<p>Cada corrida genera su asiento contable con las provisiones laborales, de modo que el gasto, el pasivo y los intereses quedan cuadrados en la misma base de datos. Puedes hacer una simulación rápida en nuestra <a class="font-bold text-primary underline underline-offset-4" href="/calculadoras/prestaciones-sociales/">calculadora gratuita de prestaciones sociales LOTTT</a>, revisar la contabilidad asociada en <a class="font-bold text-primary underline underline-offset-4" href="/modulos/contabilidad-general/">Contabilidad General</a> o entrar al <a class="font-bold text-primary underline underline-offset-4" href="${SITE.demoLoginUrl}" target="_blank" rel="noopener">demo en vivo</a> para correr una nómina de prueba.</p>`,
       },
     ],
     moduleSlug: "nomina",
@@ -714,6 +714,200 @@ export const posts: BlogPost[] = [
       "sistema-contable-nube-o-escritorio-venezuela",
       "checklist-cierre-contable-mensual-venezuela",
       "validar-rif-seniat-libros-compras-ventas",
+    ],
+  },
+  {
+    slug: "que-sistema-usar-contabilidad-negocio-venezuela",
+    title: "¿Qué sistema usar para llevar la contabilidad de mi negocio?",
+    h1: "Qué sistema usar para llevar la contabilidad de tu negocio en Venezuela",
+    description:
+      "Excel, software de escritorio o contabilidad en la nube: qué opción te conviene según tu negocio en Venezuela y qué debe cumplir cualquier sistema.",
+    published: "2026-12-22",
+    updated: "2026-12-22",
+    minutes: 6,
+    author: "Equipo Cuadre",
+    tags: ["elección de software", "pymes", "contabilidad general"],
+    intro:
+      "Es la pregunta que más llega por WhatsApp, y la respuesta honesta depende de tu volumen de operaciones y de quién lleva la contabilidad. En Venezuela, apenas tu negocio maneja operaciones en divisas, IGTF o más de una empresa, Excel deja de ser práctico y la decisión real está entre un software de escritorio o un sistema en la nube.",
+    sections: [
+      {
+        h2: "La respuesta corta",
+        paragraphs: [
+          "Si tu negocio tiene muy pocas operaciones al mes y la contabilidad la lleva un asesor externo con sus propias herramientas, Excel puede servir temporalmente. Si administras varias empresas, necesitas libros fiscales ordenados cada mes o trabajas en multimoneda, necesitas un sistema contable.",
+          "El contexto venezolano exige cuatro puntos clave: tasa BCV diaria, control de IGTF en pagos en divisas, ajuste por inflación y formatos oficiales del SENIAT. Un sistema que no resuelva eso te devolverá al Excel.",
+        ],
+      },
+      {
+        h2: "Excel, escritorio o nube: qué mirar primero",
+        bullets: [
+          "¿Cuántas empresas necesito administrar hoy y el próximo año? Si son varias, prioriza planes con empresas ilimitadas.",
+          "¿El sistema sincroniza la tasa BCV automáticamente o se carga a mano cada día?",
+          "¿Genera los libros de compras y ventas, el TXT de retenciones de IVA y el XML + Planilla ARC de ISLR?",
+          "¿Calcula nómina según la LOTTT, con prestaciones sociales (art. 142), vacaciones y utilidades?",
+          "¿Dónde están tus respaldos si falla la computadora de la oficina?",
+        ],
+      },
+      {
+        h2: "Prueba antes de decidir",
+        html: `<p>Cualquiera que sea el camino que elijas, la prueba real es cerrar un mes completo con tus datos. Puedes revisar nuestra <a class="font-bold text-primary underline underline-offset-4" href="/comparativa/">comparativa frente a Excel, escritorio y nube regional</a> o entrar directo al <a class="font-bold text-primary underline underline-offset-4" href="${SITE.demoLoginUrl}" target="_blank" rel="noopener">demo en vivo de Cuadre</a>.</p>`,
+      },
+    ],
+    moduleSlug: "contabilidad-general",
+    moduleLabel: "Contabilidad General",
+    closing:
+      "Elige el sistema que te ahorre horas reales en cada cierre mensual y te permita crecer sin recargos por empresa.",
+    related: [
+      "sistemas-contables-mas-usados-venezuela-2027",
+      "sistema-contable-nube-o-escritorio-venezuela",
+      "software-contable-venezuela-cuanto-cuesta-como-elegir",
+    ],
+  },
+  {
+    slug: "sistemas-contables-mas-usados-venezuela-2027",
+    title: "Sistemas contables más usados en Venezuela",
+    h1: "Los sistemas contables más usados en Venezuela y cuál te conviene",
+    description:
+      "Panorama real de los sistemas contables en Venezuela: clásicos de escritorio, plataformas en la nube y Excel. Fortalezas de cada uno y cómo elegir.",
+    published: "2026-12-22",
+    updated: "2026-12-22",
+    minutes: 7,
+    author: "Equipo Cuadre",
+    tags: ["comparativas", "software contable", "pymes"],
+    intro:
+      "En Venezuela conviven programas clásicos instalados en computadora, plataformas regionales en la nube y sistemas venezolanos nativos en la nube diseñados alrededor del SENIAT, la tasa BCV y la LOTTT.",
+    sections: [
+      {
+        h2: "Escritorio clásico vs. nube regional vs. nube venezolana",
+        paragraphs: [
+          "Los sistemas de escritorio locales ofrecen profundidad operativa, pero suelen cobrar licencias por empresa o por equipo y dejan el respaldo bajo responsabilidad de la oficina. Las plataformas regionales en la nube facilitan el acceso remoto, pero no siempre priorizan las planillas y particularidades fiscales venezolanas.",
+          "Cuadre nació para el flujo del contador y la empresa en Venezuela: contabilidad VEN-NIF, declaraciones SENIAT, retenciones TXT 13 columnas y XML/ARC, IGTF 3%, nómina LOTTT, ajuste por inflación NIC 29 y empresas y usuarios ilimitados en una sola mensualidad.",
+        ],
+      },
+      {
+        h2: "Cómo elegir según tu caso",
+        html: `<p>Si quieres comparar punto por punto antes de decidir, revisa nuestra <a class="font-bold text-primary underline underline-offset-4" href="/comparativa/">tabla comparativa completa</a> o explora la solución para <a class="font-bold text-primary underline underline-offset-4" href="/para/despachos-contables/">despachos contables</a> y <a class="font-bold text-primary underline underline-offset-4" href="/para/comercios-farmacias/">comercios y farmacias</a>.</p>`,
+      },
+    ],
+    moduleSlug: "contabilidad-general",
+    moduleLabel: "Contabilidad General",
+    closing:
+      "Más usado no siempre significa mejor para tu caso: prueba un cierre real en el demo antes de contratar.",
+    related: [
+      "que-sistema-usar-contabilidad-negocio-venezuela",
+      "software-contable-venezuela-cuanto-cuesta-como-elegir",
+      "checklist-cierre-contable-mensual-venezuela",
+    ],
+  },
+  {
+    slug: "como-generar-txt-retenciones-iva-seniat-13-columnas",
+    title: "Cómo generar el TXT de retenciones de IVA de 13 columnas SENIAT",
+    h1: "Cómo generar el archivo TXT de retenciones de IVA de 13 columnas para el SENIAT",
+    description:
+      "Guía práctica para armar y validar el archivo TXT de retenciones de IVA en formato de 13 columnas del SENIAT sin errores de carga ni rechazos.",
+    published: "2026-12-22",
+    updated: "2026-12-22",
+    minutes: 5,
+    author: "Equipo Cuadre",
+    tags: ["Retenciones IVA", "TXT 13 columnas", "SENIAT", "Contribuyentes Especiales"],
+    intro:
+      "Para los agentes de retención en Venezuela, cada quincena o período implica presentar el archivo TXT de retenciones de IVA ante el portal del SENIAT. Un espacio mal puesto o un RIF sin formato provoca rechazos inmediatos.",
+    sections: [
+      {
+        h2: "Qué valida el portal del SENIAT en el TXT",
+        bullets: [
+          "Separación exacta de las 13 columnas reglamentarias mediante tabulaciones.",
+          "RIF del agente de retención y del proveedor sin guiones y en el formato esperado.",
+          "Período impositivo, fecha de documento, número de factura, número de control y número de comprobante consistentes.",
+          "Base imponible, monto exento, alícuota aplicada e impuesto retenido cuadrados al céntimo.",
+        ],
+      },
+      {
+        h2: "Cómo evitar errores manuales en cada declaración",
+        html: `<p>En lugar de armar el archivo en macros de Excel, en Cuadre cargas tus facturas de compra, aplicas el porcentaje de retención correspondiente y el módulo de <a class="font-bold text-primary underline underline-offset-4" href="/modulos/retenciones/">Retenciones de IVA e ISLR</a> exporta automáticamente el <strong>TXT de 13 columnas</strong> junto con los comprobantes en PDF y el asiento contable.</p>`,
+      },
+    ],
+    moduleSlug: "retenciones",
+    moduleLabel: "Retenciones de IVA e ISLR",
+    closing:
+      "Automatizar el TXT de 13 columnas elimina los errores de formato y ahorra horas en cada período fiscal.",
+    related: [
+      "validar-rif-seniat-libros-compras-ventas",
+      "como-hacer-xml-retenciones-islr-planilla-arc-decreto-1808",
+      "checklist-cierre-contable-mensual-venezuela",
+    ],
+  },
+  {
+    slug: "como-hacer-xml-retenciones-islr-planilla-arc-decreto-1808",
+    title: "Cómo hacer el XML de retenciones de ISLR y Planilla ARC (Decreto 1.808)",
+    h1: "Cómo generar el archivo XML de retenciones de ISLR y la Planilla ARC bajo el Decreto 1.808",
+    description:
+      "Paso a paso para preparar el archivo XML de retenciones de ISLR y emitir la Planilla ARC en Venezuela conforme al Decreto 1.808 sin errores de cuadre.",
+    published: "2026-12-22",
+    updated: "2026-12-22",
+    minutes: 5,
+    author: "Equipo Cuadre",
+    tags: ["Retenciones ISLR", "XML SENIAT", "Planilla ARC", "Decreto 1.808"],
+    intro:
+      "Cada mes los agentes de retención de ISLR deben declarar en el portal del SENIAT mediante el archivo XML conforme al Decreto 1.808, y al cierre del año entregar la Planilla ARC a proveedores y trabajadores.",
+    sections: [
+      {
+        h2: "Puntos críticos del archivo XML de ISLR",
+        bullets: [
+          "Clasificación correcta del código de concepto de retención según el tipo de servicio o persona.",
+          "Aplicación adecuada del porcentaje y sustraendo cuando corresponda según la normativa vigente.",
+          "Coincidencia exacta entre el total declarado en el XML mensual, la contabilidad y la Planilla ARC acumulada.",
+        ],
+      },
+      {
+        h2: "Cómo lo resuelve Cuadre automáticamente",
+        html: `<p>Desde el módulo de <a class="font-bold text-primary underline underline-offset-4" href="/modulos/declaracion-islr/">Declaración de ISLR</a> y <a class="font-bold text-primary underline underline-offset-4" href="/modulos/retenciones/">Retenciones</a> generas tanto el archivo <strong>XML mensual</strong> como la <strong>Planilla ARC</strong> consolidada e individual en PDF, integrados con tu nómina y tus asientos contables.</p>`,
+      },
+    ],
+    moduleSlug: "declaracion-islr",
+    moduleLabel: "Declaración de ISLR",
+    closing:
+      "Cuando tus retenciones mensuales y tu nómina viven en la misma base de datos, la Planilla ARC anual cuadra sin reprocesos.",
+    related: [
+      "planilla-arc-xml-retenciones-islr-seniat",
+      "como-generar-txt-retenciones-iva-seniat-13-columnas",
+      "nomina-venezuela-que-debe-calcular-tu-sistema",
+    ],
+  },
+  {
+    slug: "como-calcular-igtf-pagos-mixtos-seniat-venezuela",
+    title: "Cómo calcular el IGTF 3% en pagos mixtos y declararlo al SENIAT",
+    h1: "Cómo calcular el IGTF 3% en pagos mixtos y declararlo ante el SENIAT",
+    description:
+      "Aprende a registrar y calcular el IGTF del 3% cuando un cliente paga una parte en bolívares y otra en divisas, y cómo reflejarlo en tus libros y declaración.",
+    published: "2026-12-22",
+    updated: "2026-12-22",
+    minutes: 5,
+    author: "Equipo Cuadre",
+    tags: ["IGTF 3%", "Pagos mixtos", "SENIAT", "Multimoneda BCV"],
+    intro:
+      "En el comercio venezolano es habitual recibir pagos mixtos: una parte de la factura por Pago Móvil o transferencia en bolívares y el resto en divisas en efectivo o moneda extranjera. Calcular el IGTF solo sobre la porción sujeta evita errores fiscales y contables.",
+    sections: [
+      {
+        h2: "Regla práctica para pagos mixtos",
+        bullets: [
+          "Separa dentro de la misma cobranza el monto cancelado en bolívares (no sujeto al 3%) del monto pagado en divisas.",
+          "Aplica el 3% exclusivamente sobre la porción efectivamente percibida en moneda extranjera, convertido a bolívares a la tasa oficial BCV del día.",
+          "Registra el asiento contable de la percepción para que tu pasivo fiscal coincida con la planilla de declaración.",
+        ],
+      },
+      {
+        h2: "Control automatizado en Cuadre",
+        html: `<p>El módulo de <a class="font-bold text-primary underline underline-offset-4" href="/modulos/igtf/">IGTF 3%</a> trabaja conectado con <a class="font-bold text-primary underline underline-offset-4" href="/modulos/facturacion-pagos/">Facturación y Pagos</a> y la <a class="font-bold text-primary underline underline-offset-4" href="/modulos/tasas-bcv-multimoneda/">tasa BCV del día</a> para calcular y preparar tu declaración quincenal o mensual sin hojas auxiliares.</p>`,
+      },
+    ],
+    moduleSlug: "igtf",
+    moduleLabel: "Declaración de IGTF 3%",
+    closing:
+      "Separar los pagos mixtos en el momento del registro mantiene tus libros fiscales y tu declaración de IGTF siempre cuadrados.",
+    related: [
+      "tasa-bcv-en-la-contabilidad-venezuela",
+      "validar-rif-seniat-libros-compras-ventas",
+      "checklist-cierre-contable-mensual-venezuela",
     ],
   },
 ];
