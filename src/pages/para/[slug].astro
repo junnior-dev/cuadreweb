@@ -93,21 +93,35 @@ const jsonLd = [
         <h2 class="text-2xl font-bold text-heading-1 sm:text-3xl">
           Qué resuelve Cuadre en {niche.name}
         </h2>
-        <div class="mt-6 grid gap-5 md:grid-cols-2">
+        <div class="mt-6 grid gap-6 md:grid-cols-2">
           {niche.problems.map((item) => (
-            <div class="rounded-2xl border border-box-border bg-box-bg p-6 shadow-sm">
-              <p class="text-xs font-bold uppercase tracking-wider text-rose-600 dark:text-rose-400">
-                Reto común
-              </p>
-              <p class="mt-1.5 text-base font-bold text-heading-1">
-                {item.pain}
-              </p>
-              <p class="mt-4 text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
-                Solución en Cuadre
-              </p>
-              <p class="mt-1.5 text-sm leading-relaxed text-heading-3 sm:text-base">
-                {item.solution}
-              </p>
+            <div class="rounded-3xl border border-box-border bg-box-bg p-6 shadow-lg shadow-box-shadow transition-shadow hover:shadow-xl">
+              <div class="flex items-start gap-3.5">
+                <span class="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-red-100 text-red-600 dark:bg-red-950 dark:text-red-400" aria-hidden="true">
+                  <Icon name="lucide:x" size={16} />
+                </span>
+                <div>
+                  <p class="text-xs font-semibold text-red-600 dark:text-red-400">
+                    Reto común
+                  </p>
+                  <p class="mt-1 text-base font-bold leading-snug text-heading-1">
+                    {item.pain}
+                  </p>
+                </div>
+              </div>
+              <div class="mt-5 flex items-start gap-3.5 border-t border-box-border pt-5">
+                <span class="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-blue-100 text-primary dark:bg-blue-950 dark:text-blue-400" aria-hidden="true">
+                  <Icon name="lucide:check" size={16} />
+                </span>
+                <div>
+                  <p class="text-xs font-semibold text-primary dark:text-blue-400">
+                    Solución en Cuadre
+                  </p>
+                  <p class="mt-1 text-sm leading-relaxed text-heading-3 sm:text-base">
+                    {item.solution}
+                  </p>
+                </div>
+              </div>
             </div>
           ))}
         </div>
@@ -122,12 +136,18 @@ const jsonLd = [
           {niche.modules.map((m) => (
             <a
               href={`/modulos/${m.slug}/`}
-              class="group rounded-2xl border border-box-border bg-box-bg p-5 transition hover:border-primary/50"
+              class="group flex items-start gap-4 rounded-2xl border border-box-border bg-box-bg p-5 shadow-sm transition hover:border-primary/50 hover:shadow-md"
             >
-              <h3 class="text-base font-bold text-heading-1 group-hover:text-primary sm:text-lg">
-                {moduleShortTitles[m.slug] ?? m.slug} →
-              </h3>
-              <p class="mt-1.5 text-sm text-heading-3">{m.why}</p>
+              <span class="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary transition-colors group-hover:bg-primary group-hover:text-white" aria-hidden="true">
+                <Icon name="lucide:layers" size={18} />
+              </span>
+              <div class="min-w-0 flex-1">
+                <h3 class="flex items-center justify-between gap-2 text-base font-bold text-heading-1 group-hover:text-primary sm:text-lg">
+                  <span>{moduleShortTitles[m.slug] ?? m.slug}</span>
+                  <Icon name="lucide:arrow-right" size={16} class="shrink-0 opacity-60 transition-transform group-hover:translate-x-1" />
+                </h3>
+                <p class="mt-1.5 text-sm leading-relaxed text-heading-3">{m.why}</p>
+              </div>
             </a>
           ))}
         </div>
