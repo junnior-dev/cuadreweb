@@ -1229,6 +1229,103 @@ export const posts: BlogPost[] = [
       "cerrar-mes-10-empresas-sin-excel",
     ],
   },
+  {
+    slug: "cambios-seniat-2027-contribuyentes-especiales-rif-reforma-tributaria",
+    title: "Cambios del SENIAT y reforma tributaria 2027 en Venezuela",
+    h1: "Cambios del SENIAT para 2027: Sujetos Pasivos Especiales, RIF y novedades tributarias",
+    description:
+      "Resumen práctico para contadores de los cambios recientes del SENIAT rumbo a 2027: Providencia SNAT/2026/00099 sobre Sujetos Pasivos Especiales, RIF permanente (00080) y novedades fiscales.",
+    published: "2026-12-22",
+    updated: "2026-12-22",
+    minutes: 6,
+    author: "Equipo Cuadre",
+    tags: ["SENIAT 2027", "Sujetos Pasivos Especiales", "Providencia 00099", "RIF"],
+    intro:
+      "El cierre de 2026 trajo una ola de providencias del SENIAT y ajustes tributarios que cambian el calendario, la calificación y los deberes formales de miles de empresas rumbo a 2027. Antes de iniciar el nuevo ejercicio fiscal, conviene auditar el estatus de cada cliente en tu cartera.",
+    sections: [
+      {
+        h2: "Reclasificación de Sujetos Pasivos Especiales (Providencia SNAT/2026/00099)",
+        paragraphs: [
+          "Publicada en Gaceta Oficial N° 43.485 y vigente desde noviembre de 2026, la Providencia SNAT/2026/00099 actualizó los umbrales de ingresos para calificar como Sujeto Pasivo Especial (SPE), midiéndolos en múltiplos del tipo de cambio oficial de mayor valor publicado por el BCV.",
+        ],
+        bullets: [
+          "En la práctica del portal SENIAT en Línea, muchos contribuyentes que no alcanzan los nuevos baremos pasaron a condición de Contribuyentes Ordinarios, cambiando su periodicidad de declaración de quincenal a mensual y desactivando módulos de retención.",
+          "La providencia también excluye temporalmente a nuevos emprendimientos inscritos en el Registro Nacional de Emprendimiento durante sus primeros años de actividad.",
+          "Recomendación operativa: revisa el portal fiscal de cada cliente antes de emitir retenciones o preparar declaraciones de 2027.",
+        ],
+      },
+      {
+        h2: "RIF permanente sin fecha de vencimiento (Providencia SNAT/2026/00080)",
+        paragraphs: [
+          "Bajo la Providencia SNAT/2026/00080, el Registro Único de Información Fiscal (RIF) dejó de tener fecha de vencimiento y pasó a un esquema permanente y digital. Esto no elimina el deber formal: sigue siendo obligatorio actualizar los datos en el portal ante cualquier cambio societario, de domicilio o de actividad económica dentro del plazo legal vigente.",
+        ],
+      },
+      {
+        h2: "Novedades fiscales para la planificación de 2027",
+        bullets: [
+          "Impuesto a los Grandes Patrimonios (IGP): las reformas de cierre de 2026 aprobaron su derogación e introdujeron una Declaración Informativa Anual de Patrimonio (DIAP) para sujetos obligados según umbral vigente.",
+          "Alivio en cargas parafiscales: se eliminaron cinco aportes empresariales previos (ciencia y tecnología, deporte, turismo, drogas y responsabilidad social), manteniéndose la Contribución Especial para la Protección de las Pensiones.",
+          "Unidad Tributaria y amnistía: la Unidad Tributaria se vincula al tipo de cambio oficial de mayor valor del BCV, y se abrió un marco de remisión para regularizar deudas atrasadas.",
+        ],
+        html: `<p>Ante cambios tan rápidos de estatus y calendarios, llevar la contabilidad en <a class="font-bold text-primary underline underline-offset-4" href="/modulos/tributario-seniat/">Tributario SENIAT de Cuadre</a> te permite adaptar la configuración de cada empresa (ordinario o especial) sin rehacer hojas de cálculo. Revisa también nuestra guía de <a class="font-bold text-primary underline underline-offset-4" href="/blog/declaracion-iva-venezuela-paso-a-paso/">declaración de IVA paso a paso</a>.</p>`,
+      },
+    ],
+    moduleSlug: "tributario-seniat",
+    moduleLabel: "Tributario SENIAT",
+    closing:
+      "Confirmar el estatus vigente de cada RIF en el portal del SENIAT antes de arrancar 2027 evita retenciones improcedentes y declaraciones fuera de calendario.",
+    related: [
+      "facturacion-digital-seniat-2027-providencia-00093-00084",
+      "declaracion-iva-venezuela-paso-a-paso",
+      "validar-rif-seniat-libros-compras-ventas",
+    ],
+  },
+  {
+    slug: "facturacion-digital-seniat-2027-providencia-00093-00084",
+    title: "Facturación digital SENIAT 2027: qué cambió con las providencias 00093 y 00084",
+    h1: "Facturación digital y máquina fiscal en Venezuela hacia 2027: providencias 00084 y 00093",
+    description:
+      "Qué pasó con la homologación de software (SNAT/2026/00084) y cómo funciona la libre elección entre facturación digital y máquina fiscal rumbo a 2027 (Providencia SNAT/2026/00093).",
+    published: "2026-12-22",
+    updated: "2026-12-22",
+    minutes: 5,
+    author: "Equipo Cuadre",
+    tags: ["Facturación Digital", "SENIAT 2027", "Providencia 00093", "Providencia 00084"],
+    intro:
+      "Durante 2025 y parte de 2026 hubo mucha confusión entre empresas y contadores sobre la supuesta obligación de homologar sistemas administrativos. Las providencias publicadas por el SENIAT en el segundo semestre de 2026 aclararon el panorama rumbo a 2027.",
+    sections: [
+      {
+        h2: "Adiós a la homologación obligatoria de software (Providencia SNAT/2026/00084)",
+        paragraphs: [
+          "Publicada en Gaceta Oficial N° 43.435, la Providencia SNAT/2026/00084 derogó expresamente la Providencia SNAT/2024/000121. Con ello quedó sin efecto el régimen de certificación y homologación obligatoria de programas informáticos administrativos ante el SENIAT.",
+        ],
+      },
+      {
+        h2: "Libre elección entre medios digitales y máquina fiscal (Providencia SNAT/2026/00093)",
+        bullets: [
+          "La Providencia SNAT/2026/00093 (Gaceta Oficial N° 43.484, con entrada en vigencia plena programada hacia abril de 2027) reordena los medios de emisión y permite al contribuyente elegir entre máquina fiscal tradicional o emisión por medios digitales.",
+          "Los talonarios físicos impresos pasan a quedar acotados específicamente para situaciones de contingencia por fallas eléctricas o de sistema.",
+          "En comercio electrónico y emisión digital se mantienen vigentes los requisitos formales de la Providencia SNAT/2024/000102 a través de imprentas digitales autorizadas.",
+        ],
+      },
+      {
+        h2: "Qué debes revisar al contabilizar facturas de tus clientes",
+        paragraphs: [
+          "Aunque cambie el medio de emisión (digital, máquina fiscal o forma libre autorizada), toda factura que respalde gasto o crédito fiscal debe conservar los datos esenciales de emisor, comprador, RIF, número de control, base imponible, IVA discriminado y tasa BCV cuando aplique.",
+        ],
+        html: `<p>Puedes repasar los campos obligatorios en <a class="font-bold text-primary underline underline-offset-4" href="/blog/factura-fiscal-venezuela-requisitos/">requisitos de una factura fiscal válida</a> y ver cómo centralizar tus comprobantes desde <a class="font-bold text-primary underline underline-offset-4" href="/modulos/facturacion-pagos/">Facturación y Pagos en Cuadre</a>.</p>`,
+      },
+    ],
+    moduleSlug: "facturacion-pagos",
+    moduleLabel: "Facturación y Pagos",
+    closing:
+      "Conocer las providencias 00084 y 00093 te permite asesorar a tus clientes con criterio actualizado y evitar gastos innecesarios en trámites derogados.",
+    related: [
+      "cambios-seniat-2027-contribuyentes-especiales-rif-reforma-tributaria",
+      "factura-fiscal-venezuela-requisitos",
+      "cerrar-mes-10-empresas-sin-excel",
+    ],
+  },
 ];
 
 export function getPost(slug: string): BlogPost | undefined {
