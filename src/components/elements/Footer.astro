@@ -52,19 +52,22 @@ import { SITE, waLink } from "../../utils/site";
 
       <GroupFooterNav>
         <FooterNav title={footerColumns.modulos.title} navItems={footerColumns.modulos.items} />
-        <FooterNav title={footerColumns.sitio.title} navItems={footerColumns.sitio.items} />
+        <FooterNav title={footerColumns.sectores.title} navItems={footerColumns.sectores.items} />
       </GroupFooterNav>
 
       <GroupFooterNav>
-        <FooterNav title={footerColumns.legal.title} navItems={footerColumns.legal.items} />
-        <FooterNav
-          title={"Contacto"}
-          navItems={[
-            { itemText: "Escríbenos por WhatsApp", itemLink: waLink() },
-            { itemText: `TikTok ${SITE.tiktokHandle}`, itemLink: SITE.tiktokUrl },
-            { itemText: "Demo en vivo", itemLink: SITE.demoUrl },
-          ]}
-        />
+        <FooterNav title={footerColumns.sitio.title} navItems={footerColumns.sitio.items} />
+        <div class="space-y-8">
+          <FooterNav title={footerColumns.legal.title} navItems={footerColumns.legal.items} />
+          <FooterNav
+            title={"Contacto"}
+            navItems={[
+              { itemText: "Escríbenos por WhatsApp", itemLink: waLink() },
+              { itemText: `TikTok ${SITE.tiktokHandle}`, itemLink: SITE.tiktokUrl },
+              { itemText: "Demo en vivo", itemLink: SITE.demoUrl },
+            ]}
+          />
+        </div>
       </GroupFooterNav>
     </div>
 

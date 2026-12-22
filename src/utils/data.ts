@@ -346,11 +346,9 @@ export const footerColumns = {
       itemLink: `/modulos/${slug}/`,
     })),
   },
-  sitio: {
-    title: "Sitio",
+  sectores: {
+    title: "Sectores",
     items: [
-      { itemText: "Inicio", itemLink: "/" },
-      { itemText: "Módulos", itemLink: "/modulos/" },
       { itemText: "Sectores en Venezuela", itemLink: "/para/" },
       { itemText: "Para Despachos Contables", itemLink: "/para/despachos-contables/" },
       { itemText: "Para Comercios y Farmacias", itemLink: "/para/comercios-farmacias/" },
@@ -359,6 +357,13 @@ export const footerColumns = {
       { itemText: "Para Restaurantes", itemLink: "/para/restaurantes/" },
       { itemText: "Profesionales Independientes", itemLink: "/para/profesionales-independientes/" },
       { itemText: "Para Condominios", itemLink: "/para/condominios/" },
+    ],
+  },
+  sitio: {
+    title: "Sitio",
+    items: [
+      { itemText: "Inicio", itemLink: "/" },
+      { itemText: "Módulos", itemLink: "/modulos/" },
       { itemText: "Comparativa de sistemas", itemLink: "/comparativa/" },
       { itemText: "Calculadora LOTTT", itemLink: "/calculadoras/prestaciones-sociales/" },
       { itemText: "Precios", itemLink: "/precios/" },
