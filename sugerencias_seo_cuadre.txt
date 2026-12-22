@@ -1,0 +1,102 @@
+CUADRE SISTEMA CONTABLE: MEJORAS PARA COMPETIR EN VENEZUELA
+Fecha: 22 de diciembre de 2026
+
+Punto de partida: el repo compila sin errores (38 páginas), cada página tiene
+un solo H1, título, descripción y datos estructurados. En Search Console
+(24 horas): 10 impresiones, 4 clics, posición media 9. Son pocos datos todavía.
+Nadie puede garantizar el número 1 en todas las búsquedas.
+
+
+1. URGENTE
+[ ] src/components/sections/Security.astro: quitar "de extremo a extremo".
+    HTTPS no es eso. Poner "conexión cifrada HTTPS/SSL".
+[ ] src/components/sections/Benefits.astro: dejar "contadores de toda Venezuela
+    ya cuadran sus libros" solo si ya es cierto.
+[ ] Si el demo se apaga el 10 de enero, cambiar demoUrl y demoLoginUrl
+    (src/utils/site.ts) antes de esa fecha.
+[ ] Comprar un dominio propio (.com.ve o .com).
+    - Cambiar site.ts, sitemap.xml y robots.txt.
+    - Redirigir con 301 las direcciones vercel.app.
+    - Añadirlo en Search Console y enviar el sitemap.
+[ ] Comprobar que cuadreweb.vercel.app redirija a la web principal, si todavía
+    está activa.
+[ ] Verificar el perfil de negocio de Google: exige atención presencial a
+    clientes. Si trabajas solo en línea, pueden suspenderlo.
+
+
+2. SEO TÉCNICO
+[ ] Incluir "sistema contable" en el H1. Ejemplo:
+    "Sistema contable para contadores en Venezuela: cierra el mes en horas"
+[ ] Generar el sitemap con @astrojs/sitemap (hoy se edita a mano).
+[ ] Crear vercel.json con redirecciones, trailingSlash y caché para imágenes
+    y fuentes.
+[ ] Acortar las descripciones de más de 160 caracteres (precios tiene 201).
+[ ] Acortar el título de comercios y farmacias (74 caracteres).
+[ ] Añadir "Sectores" al menú principal (hoy está en el pie de página).
+[ ] Enlazar los artículos a la portada con textos como
+    "sistema contable en Venezuela".
+
+
+3. VELOCIDAD EN MÓVIL
+[ ] Quitar data-split del H1: el titular se oculta hasta que cargan las fuentes.
+[ ] Guardar las miniaturas de TikTok como archivos, no incrustadas en el HTML,
+    y no depender de tikwm.com al compilar (la portada pesa al menos 254 KB
+    solo en HTML).
+[ ] Cargar el asistente de WhatsApp solo cuando se abra.
+[ ] Reducir las animaciones en móvil.
+[ ] Convertir a WebP las capturas de los módulos.
+[ ] Borrar los PNG pesados que no se usen.
+
+
+4. CONTENIDO PARA CUBRIR EL NICHO
+Herramientas gratis
+[ ] Calendario SENIAT 2027 (primero, por la temporada).
+[ ] Calculadora de prestaciones sociales (art. 142 LOTTT).
+[ ] Calculadoras de IGTF y retenciones.
+[ ] Convertidor con tasa BCV.
+
+Comparativas honestas
+[ ] Cuadre vs. Saint, Galac, Profit Plus y Excel.
+
+Nuevos sectores
+[ ] Restaurantes, ferreterías, distribuidoras, transporte, colegios y
+    condominios.
+
+Ciudades (solo con contenido propio para cada una)
+[ ] Caracas, Valencia, Maracaibo y Barquisimeto.
+
+Facturación
+[ ] Artículo sobre la homologación. Según Cachicamo (un competidor), la
+    providencia SNAT/2024/000121 quedó derogada por la SNAT/2026/00084,
+    Gaceta 43.435 del 12 de agosto de 2026. Confirmar en la Gaceta antes de
+    publicar.
+[ ] Aclarar si Cuadre emite facturas fiscales o se integra con una imprenta
+    digital.
+
+Blog
+[ ] Publicar 1 o 2 artículos por semana, firmados por un contador real
+    (nombre y CPC).
+
+
+5. MEDICIÓN Y VENTAS
+[ ] Instalar GA4 o Plausible (no encontré analítica en el repo).
+[ ] Medir clics en WhatsApp y en el demo.
+[ ] Crear la página "Nosotros" con personas reales.
+[ ] Publicar testimonios reales de quienes prueben el demo.
+[ ] Mostrar el ahorro anual: $750 frente a $1.050 pagando mensual el primer
+    año ($300 menos).
+
+
+6. AUTORIDAD (ENLACES Y MENCIONES)
+[ ] Directorios de software.
+[ ] Colegios de contadores.
+[ ] Contadores aliados y artículos invitados.
+[ ] YouTube y TikTok (@cuadrecontable).
+
+
+PLAN DE 30 DÍAS
+Semana 1: textos urgentes, H1, analítica, dominio y redirecciones.
+Semana 2: velocidad y calendario SENIAT 2027.
+Semana 3: una calculadora y 10 menciones o enlaces.
+Semana 4: dos comparativas. Revisar en Search Console las consultas entre las
+          posiciones 5 y 20 y mejorar esas páginas primero.

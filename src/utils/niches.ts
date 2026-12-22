@@ -90,7 +90,7 @@ export const nichePages: Record<string, NichePage> = {
     slug: "comercios-farmacias",
     name: "Comercios, Farmacias y Tiendas",
     badge: "Para comercios y contribuyentes especiales",
-    title: "Sistema Contable para Comercios, Farmacias y Tiendas en Venezuela | Cuadre",
+    title: "Sistema Contable para Comercios y Farmacias en Venezuela",
     description:
       "Registra tus ventas y compras a tasa BCV del día, calcula IGTF 3%, retenciones de IVA (75%/100%) y genera tus Libros Fiscales SENIAT al instante.",
     h1: "Contabilidad e impuestos al día para comercios, farmacias y tiendas",
@@ -275,6 +275,210 @@ export const nichePages: Record<string, NichePage> = {
       {
         q: "¿Cómo se controla el diferencial cambiario?",
         a: "Registras operaciones en Bs, USD o EUR con la tasa BCV sincronizada automáticamente (o tasa manual) y el sistema calcula la diferencia cambiaria.",
+      },
+    ],
+  },
+  restaurantes: {
+    slug: "restaurantes",
+    name: "Restaurantes y Cafés",
+    badge: "Para restaurantes, cafés y panaderías",
+    title: "Sistema Contable para Restaurantes en Venezuela",
+    description:
+      "Ordena la contabilidad de tu restaurante en Venezuela: ventas en divisas con IGTF, tasa BCV automática, libros SENIAT, nómina LOTTT y estados financieros mensuales.",
+    h1: "Sistema contable para restaurantes y cafés en Venezuela",
+    lead: "Tu caja trabaja en divisas y tu contabilidad tiene que cuadrar en bolívares. Cuadre sincroniza la tasa BCV, calcula el IGTF de tus ventas en divisas y deja tus libros del SENIAT listos cada mes.",
+    problems: [
+      {
+        pain: "Ventas en divisas sin reflejo claro en bolívares",
+        solution:
+          "Registra tus operaciones multimoneda con tasa BCV sincronizada automáticamente: cada venta queda contabilizada en Bs sin cálculos manuales.",
+      },
+      {
+        pain: "El IGTF de las ventas con divisas se pierde o se calcula mal",
+        solution:
+          "El sistema calcula y contabiliza el IGTF 3% de las operaciones sujetas, con su cuenta y comprobante listos para tu declaración.",
+      },
+      {
+        pain: "Insumos comprados a proveedores sin RIF o sin factura válida",
+        solution:
+          "Al cargar tus compras, el sistema valida el RIF y los requisitos fiscales para que no pierdas crédito fiscal.",
+      },
+      {
+        pain: "Nómina de cocineros, mesoneros y administrativos con rotación",
+        solution:
+          "La nómina calcula según la LOTTT: prestaciones art. 142, vacaciones, utilidades y liquidaciones sin planillas manuales.",
+      },
+    ],
+    modules: [
+      {
+        slug: "facturacion-pagos",
+        why: "Carga tus operaciones con validez fiscal y controla tus cobros en Bs y divisas.",
+      },
+      {
+        slug: "igtf",
+        why: "Calcula y contabiliza el IGTF 3% de las operaciones en divisas automáticamente.",
+      },
+      {
+        slug: "tasas-bcv-multimoneda",
+        why: "Tasa BCV sincronizada a diario para que tu contabilidad multimoneda cuadre sola.",
+      },
+      {
+        slug: "tributario-seniat",
+        why: "Libros de compras y ventas y tus declaraciones listas cada período.",
+      },
+      {
+        slug: "nomina",
+        why: "Todo el personal del restaurante bajo la LOTTT, calculado sin planillas.",
+      },
+    ],
+    faqs: [
+      {
+        q: "¿Cuadre reemplaza al punto de venta de mi restaurante?",
+        a: "No: Cuadre es la parte contable y tributaria. Procesas tus ventas en tu POS y llevas el registro contable, fiscal y de nómina en Cuadre.",
+      },
+      {
+        q: "¿Sirve si solo tengo un local pequeño?",
+        a: "Sí. Los restaurantes pequeños son los que más sufren con Excel; con una sola empresa registrada arrancas en minutos.",
+      },
+      {
+        q: "¿Puedo llevar los registros diarios sin ser contador?",
+        a: "Sí: cargar ventas y compras es muy simple y el cierre y las declaraciones quedan listos para tu contador o nuestro soporte.",
+      },
+    ],
+  },
+  "profesionales-independientes": {
+    slug: "profesionales-independientes",
+    name: "Profesionales Independientes",
+    badge: "Para médicos, abogados, ingenieros y consultores",
+    title: "Sistema Contable para Profesionales Independientes en Venezuela",
+    description:
+      "Contabilidad en la nube para el libre ejercicio en Venezuela: honorarios en Bs y divisas, IGTF, retenciones ISLR de tus clientes y declaración ordenada.",
+    h1: "Sistema contable para profesionales independientes en Venezuela",
+    lead: "Ejercer por libre no te libra de la contabilidad. Cuadre ordena tus honorarios, las retenciones ISLR que te aplican tus clientes, tu declaración y tus gastos, desde cualquier navegador.",
+    problems: [
+      {
+        pain: "Honorarios cobrados en divisas y anotados en un cuaderno o Excel",
+        solution:
+          "Registra cada honorario multimoneda con tasa BCV automática: tu ingreso real en Bs queda contabilizado desde el día uno.",
+      },
+      {
+        pain: "No sabes cuánto te retuvieron tus clientes para tu declaración anual",
+        solution:
+          "Gestiona las retenciones de ISLR que te practican: cada comprobante queda registrado y listo para tu declaración.",
+      },
+      {
+        pain: "Gastos deducibles perdidos en recibos sin orden",
+        solution:
+          "Carga tus gastos con validación de factura fiscal y RIF del proveedor para respaldar tus deducciones ante el SENIAT.",
+      },
+      {
+        pain: "Contratas asistente o personal y la nómina te complica el mes",
+        solution:
+          "Cuando contrates, la nómina LOTTT calcula prestaciones y obligaciones parafiscales automáticamente.",
+      },
+    ],
+    modules: [
+      {
+        slug: "declaracion-islr",
+        why: "Tu declaración de ISLR con las retenciones y deducciones ordenadas.",
+      },
+      {
+        slug: "retenciones",
+        why: "Controla las retenciones de ISLR que te practican o que aplicas a proveedores.",
+      },
+      {
+        slug: "tasas-bcv-multimoneda",
+        why: "Honorarios en divisas contabilizados en Bs con tasa oficial diaria.",
+      },
+      {
+        slug: "estados-financieros",
+        why: "Conoce cuánto gana realmente tu práctica cada mes, en PDF.",
+      },
+      {
+        slug: "contabilidad-general",
+        why: "Libros y asientos bajo VEN-NIF sin complicaciones técnicas.",
+      },
+    ],
+    faqs: [
+      {
+        q: "¿Sirve para un médico o consultor que trabaja en varias clínicas?",
+        a: "Sí: registras cada fuente de ingreso y la contabilidad consolidada queda lista para tu declaración de ISLR.",
+      },
+      {
+        q: "¿Cuadre prepara los cálculos para presentar ante el SENIAT?",
+        a: "Sí. Prepara los cálculos, libros y planillas para que tú o tu contador presenten en el portal del SENIAT.",
+      },
+      {
+        q: "¿Vale la pena si tengo pocos movimientos al mes?",
+        a: "Justamente ahí evita el caos de fin de año: ordenar pocos movimientos toma minutos al mes en vez de semanas en diciembre.",
+      },
+    ],
+  },
+  condominios: {
+    slug: "condominios",
+    name: "Condominios y Propiedades",
+    badge: "Para administradores de condominios",
+    title: "Sistema Contable para Condominios en Venezuela",
+    description:
+      "Lleva la contabilidad de cada condominio en Venezuela: gastos comunes en Bs y divisas, tasa BCV, estados de cuenta de proveedores y libros al día.",
+    h1: "Sistema contable para administradores de condominios en Venezuela",
+    lead: "Cada edificio es una contabilidad completa: ingresos, gastos comunes, proveedores y reportes. Con Cuadre administras todos tus condominios desde una sola cuenta con empresas ilimitadas.",
+    problems: [
+      {
+        pain: "Un Excel distinto por edificio y saldos que nunca cuadran",
+        solution:
+          "Cada condominio es una empresa dentro de tu cuenta: plan de cuentas propio, movimientos separados y todos los edificios en un solo lugar.",
+      },
+      {
+        pain: "Gastos e ingresos en Bs y divisas con tasa cambiante",
+        solution:
+          "La tasa BCV se sincroniza a diario y cada operación en divisas queda valorada correctamente en la contabilidad del edificio.",
+      },
+      {
+        pain: "Reportes mensuales para asambleas y juntas hechos a mano",
+        solution:
+          "Genera balances, estados financieros y reportes de proveedores en PDF con el respaldo de la contabilidad real.",
+      },
+      {
+        pain: "Cambio de junta o administrador y pérdida del historial",
+        solution:
+          "Bitácora, períodos cerrados y respaldos diarios: el historial del condominio permanece intacto.",
+      },
+    ],
+    modules: [
+      {
+        slug: "contabilidad-general",
+        why: "Una contabilidad completa por cada edificio, bajo VEN-NIF.",
+      },
+      {
+        slug: "libros-reportes",
+        why: "Reportes contables y estados de cuenta de proveedores en PDF para juntas.",
+      },
+      {
+        slug: "estados-financieros",
+        why: "Estados financieros mensuales de cada condominio listos para presentar.",
+      },
+      {
+        slug: "tasas-bcv-multimoneda",
+        why: "Operaciones en multimoneda valoradas con la tasa oficial BCV.",
+      },
+      {
+        slug: "nube-seguridad",
+        why: "Todos tus edificios respaldados a diario y accesibles desde donde estés.",
+      },
+    ],
+    faqs: [
+      {
+        q: "¿Puedo administrar varios edificios con una sola cuenta?",
+        a: "Sí: cada condominio es una empresa independiente dentro de tu cuenta, con empresas ilimitadas incluidas en la mensualidad.",
+      },
+      {
+        q: "¿Puedo compartir reportes con la junta de condominio?",
+        a: "Sí. Exportas balances, estados financieros y reportes en PDF listos para enviar a la junta o presentar en asamblea.",
+      },
+      {
+        q: "¿Qué pasa si trabajan varias personas en la administradora?",
+        a: "Incluyes usuarios ilimitados con roles, permisos y bitácora de auditoría para saber quién registró cada movimiento.",
       },
     ],
   },

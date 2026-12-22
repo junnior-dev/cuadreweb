@@ -1,0 +1,39 @@
+PLAN DE OPTIMIZACIÓN SEO PARA CUADRE CONTABLE (cuadrecontable.vercel.app)
+Fecha: 22 de diciembre de 2026
+
+DIAGNÓSTICO ACTUAL:
+- Ya estás posicionando por la búsqueda genérica "sistema contable venezuela" (puesto 56) a pocos días de indexar.
+- La búsqueda de marca "cuadre contable" subió al puesto 11.4 con clics orgánicos directos y tu Perfil de Negocio de Google aparece en el puesto #2.
+- Tienes 10 páginas posicionando en el Top 10 de Google con un CTR promedio de 38,5%.
+
+4 ACCIONES CLAVE PARA APARECER EN TODAS LAS BÚSQUEDAS DE CONTADORES EN VENEZUELA:
+
+1. AJUSTAR EL TÍTULO PRINCIPAL (<title>) EN ASTRO
+- Objetivo: Alinear tu nuevo nombre de marca con la palabra clave exacta que ya detectó Google ("sistema contable venezuela").
+- Texto recomendado para el <title> de la portada (index.astro):
+  Cuadre Contable | Sistema Contable en la Nube para Venezuela
+- Verifica también que el bloque JSON-LD de WebSite en el <head> tenga:
+  "name": "Cuadre Contable"
+
+2. FORTALECER EL ENLAZADO INTERNO DESDE LA PORTADA
+- Objetivo: Pasar autoridad desde tu página principal hacia tus artículos y páginas por sector (/para/...).
+- Acción en la sección de Precios de la portada:
+  Agrega un enlace visible apuntando a /blog/software-contable-venezuela-cuanto-cuesta-como-elegir/ con un texto ancla descriptivo, por ejemplo:
+  "¿Dudas sobre cómo elegir? Lee nuestra guía de precios de software contable en Venezuela."
+- Acción en los módulos SENIAT:
+  Enlaza cada módulo con su artículo correspondiente del blog para que Google relacione ambas páginas.
+
+3. PUBLICAR 3 GUÍAS PRÁCTICAS DE ALTA URGENCIA EN EL BLOG
+Los contadores buscan soluciones rápidas cada mes. Publica estos 3 artículos con llamadas a la acción hacia tu demo y WhatsApp:
+- Guía 1: Cómo generar el archivo TXT de retenciones de IVA para el SENIAT (formato de 13 columnas paso a paso).
+- Guía 2: Cómo hacer el archivo XML de retenciones de ISLR y la Planilla ARC en Venezuela (Decreto 1.808).
+- Guía 3: Cómo calcular el IGTF 3% en pagos mixtos (Bs. y divisas) y declararlo ante el SENIAT.
+
+4. REUTILIZAR TUS VIDEOS DE TIKTOK EN YOUTUBE SHORTS
+- Google indexa videos de YouTube en los primeros resultados para búsquedas técnicas de trámites fiscales.
+- Sube los mismos videos verticales de @cuadrecontable a un canal de YouTube como Shorts usando títulos con palabras clave (ej. "Cómo generar TXT de retenciones IVA SENIAT en minutos | Cuadre Contable") y deja el enlace https://cuadrecontable.vercel.app/ en la descripción y primer comentario fijado.
+
+RECOMENDACIÓN DE MANTENIMIENTO SEMANAL:
+- Publicar 1 novedad semanal en Google Perfil de Negocio con captura de pantalla distinta del sistema y botón apuntando a la web.
+- Responder el 100% de las reseñas recibidas en Google.
+- No reenviar el sitemap todos los días en Search Console; hacerlo solo cuando agregues páginas nuevas reales.

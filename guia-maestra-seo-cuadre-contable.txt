@@ -1,0 +1,117 @@
+================================================================================
+GUÍA MAESTRA DE SEO, POSICIONAMIENTO, REDES Y CRECIMIENTO - CUADRE CONTABLE
+Sitio Web Oficial: https://cuadrecontable.vercel.app/
+TikTok Oficial: @cuadrecontable (https://www.tiktok.com/cuadrecontable)
+Ubicación Base: San Cristóbal / San Josecito, Táchira, Venezuela
+Fecha de Consolidación: 22 de diciembre de 2026
+================================================================================
+
+1. RESUMEN DE ESTADO ACTUAL Y DIAGNÓSTICO (PRIMEROS 12 DÍAS)
+--------------------------------------------------------------------------------
+- Indexación en Google Search Console: Activa y verificada. Sitemap actualizado con 37 URLs (incluyendo portada, 14 módulos, 9 artículos de blog y 5 páginas por sector en /para/).
+- Posicionamiento Orgánico Actual:
+  * Portada y 10 páginas internas posicionadas en el Top 10 de Google (posición media 9.0 - 11.9) con CTR promedio de 38,5% a 40%.
+  * Búsqueda de marca "cuadre contable": Subiendo al puesto 11.4 en búsqueda web y ocupando el PUESTO #2 en Google con la ficha oficial de Google Perfil de Negocio (5.0 estrellas).
+  * Primera búsqueda genérica sin marca detectada: "sistema contable venezuela" (puesto 56 en apenas 12 días, una señal excelente frente a las 3-6 semanas que suele tardar un subdominio nuevo).
+- Rendimiento en TikTok (@cuadrecontable): Más de 10.000 visualizaciones alcanzadas en los primeros 10 días con tráfico orgánico real hacia el perfil y la web.
+- Aprendizaje clave de TiendaPOS (6 meses): El 85% de los clics (54 de 63) y un CTR del 29,2% provienen de Venezuela gracias al enfoque local (IGTF, BCV, normativa nacional) y al Perfil de Negocio en Táchira. Concentrar Cuadre Contable 100% en Venezuela (SENIAT, VEN-NIF, LOTTT) acelera el posicionamiento frente a plataformas genéricas.
+
+2. CONFIGURACIÓN TÉCNICA Y SEO EN ASTRO (cuadrecontable.vercel.app)
+--------------------------------------------------------------------------------
+A. Ajuste de Título Principal (<title>) en Portada (index.astro):
+   Cambiar a:
+   Cuadre Contable | Sistema Contable en la Nube para Venezuela
+
+B. Favicon y Nombre del Sitio en Google (para actualizar el ícono de Vercel):
+   - Google tarda entre 1 y 3 semanas en refrescar el favicon y cambiar "Vercel" por "Cuadre Contable" en los resultados orgánicos.
+   - Verifica en el <head> de Layout.astro que existan:
+     <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
+     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+   - Verifica el bloque JSON-LD de WebSite en index.astro:
+     {
+       "@context": "https://schema.org",
+       "@type": "WebSite",
+       "name": "Cuadre Contable",
+       "alternateName": ["Cuadre", "Cuadre Sistema Contable"],
+       "url": "https://cuadrecontable.vercel.app/"
+     }
+
+C. Limpieza de HTML y Enlazado Interno:
+   - Cinta repetida (Marquee): Agregar aria-hidden="true" a los bloques clonados de la cinta de normativas (SENIAT, VEN-NIF, Forma 30...) para evitar que Google lea texto duplicado 6 veces.
+   - Enlazado interno estratégico: En la sección de Precios de la portada, enlazar directamente hacia /blog/software-contable-venezuela-cuanto-cuesta-como-elegir/ para transferir autoridad y subirla del puesto 34 al Top 10.
+   - Conectar cada módulo (/modulos/...) con su guía práctica correspondiente en /blog/.
+
+3. GOOGLE PERFIL DE NEGOCIO (GOOGLE BUSINESS PROFILE)
+--------------------------------------------------------------------------------
+- Estado: Verificado al 100%, público, con logotipo oficial ("C"), horario comercial (8:00 a. m. a 5:00 p. m.), enlace directo a https://cuadrecontable.vercel.app/ y clic para chatear por WhatsApp (https://wa.me/584247253544).
+- Por qué no sale pin en Google Maps: Al configurarlo como "Área de servicio" (Venezuela / San Cristóbal) sin tienda física abierta al público, Google oculta el pin en Maps y muestra la ficha directamente en el buscador normal de Google.
+- Reglas de seguridad para evitar suspensiones:
+  * NUNCA subir capturas de pantalla de la página web en la categoría "Foto de tienda / Exterior" (puede provocar rechazo o revisión por video de fachada). Usar solo "Agregar foto" o "Novedades".
+  * Mantener horario comercial estándar (evitar "Abierto 24 horas" en software).
+- Rutina de mantenimiento semanal:
+  * Responder el 100% de las reseñas recibidas desde la cuenta oficial de Cuadre Contable.
+  * Publicar 1 Novedad semanal con imagen variada del sistema y botón "Registrarse" o "Más información" apuntando a https://cuadrecontable.vercel.app/.
+  * Para nuevas reseñas de allegados: pedirles que busquen "Cuadre Contable" desde el buscador normal de Google usando sus datos móviles (no misma red Wi-Fi ni enlaces directos por WhatsApp), naveguen 20 segundos en la web y dejen su valoración natural.
+
+4. ESTRATEGIA DE CONTENIDO PARA EL BLOG DE ASTRO (ALTA INTENCIÓN)
+--------------------------------------------------------------------------------
+Publicar 3 guías prácticas que respondan a búsquedas mensuales urgentes de los contadores en Venezuela (incluyendo botones hacia el demo gratis y WhatsApp al inicio y al final):
+1. Cómo generar el archivo TXT de retenciones de IVA para el SENIAT (formato de 13 columnas paso a paso).
+2. Cómo hacer el archivo XML de retenciones de ISLR y la Planilla ARC en Venezuela (Decreto 1.808).
+3. Cómo calcular el IGTF 3% en pagos mixtos (Bs., USD, EUR, Zelle) y declararlo ante el SENIAT.
+
+5. ESTRATEGIA SEO PARA TIKTOK (@cuadrecontable)
+--------------------------------------------------------------------------------
+- Palabras clave en los primeros 3 segundos: Escribir en pantalla frases exactas que buscan los contadores (ej. "Cómo generar TXT de retenciones IVA SENIAT", "Sistema contable en la nube Venezuela").
+- Nombre del archivo antes de subir: Renombrar el video o imagen con palabras clave antes de cargarlo (ej. sistema-contable-venezuela-seniat-cuadre.mp4).
+- Primera línea del copy: Incluir la palabra clave principal en los primeros 60 caracteres antes de "Ver más".
+- Llamado a la acción (CTA): Usar "Comenta WEB o DEMO y te paso el enlace" (evitar poner URLs escritas dentro del texto de los flyers para no activar filtros de spam).
+- Comentario fijado: Fijar un comentario propio inmediatamente después de publicar con palabras clave y llamado a comentar DEMO.
+- Biografía: Mantener el enlace directo https://cuadrecontable.vercel.app/ sin intermediarios.
+
+6. DÓNDE PONER TUS ENLACES GRATIS (BACKLINKS Y DIRECTORIOS DE AUTORIDAD)
+--------------------------------------------------------------------------------
+A. Buscadores y Mapas:
+   1. Google Search Console: https://search.google.com/search-console (Ya activo).
+   2. Google Perfil de Negocio: https://business.google.com/locations (Ya activo).
+   3. Bing Webmaster Tools: https://www.bing.com/webmasters (Ya importado; cubre Bing, DuckDuckGo, Yahoo y Microsoft Copilot).
+
+B. Redes Sociales y Canales de Distribución (Crear con nombre exacto "Cuadre Contable" y enlace https://cuadrecontable.vercel.app/):
+   4. YouTube (Shorts): https://www.youtube.com/ -> Reutilizar los mismos videos verticales de TikTok como YouTube Shorts con título SEO y enlace en descripción y comentario fijado (Google los indexa en minutos).
+   5. LinkedIn (Página de Empresa): https://www.linkedin.com/company/setup/new/ -> Red B2B clave para gerentes administrativos, contadores y despachos.
+   6. Pinterest (Cuenta Empresa): https://www.pinterest.com/ -> Subir los flyers verticales de TikTok como Pines enlazando cada uno al módulo correspondiente de la web.
+   7. Facebook e Instagram (@cuadrecontable): https://www.facebook.com/pages/create -> Validar identidad de marca y enlace directo.
+   8. Medium: https://medium.com/ -> Publicar resúmenes de los artículos del blog con enlace hacia la guía completa en Cuadre Contable.
+
+C. Directorios de Software SaaS y Reseñas B2B (DR 75 - 92):
+   9. Trustpilot: https://es.trustpilot.com/ -> Perfil gratuito de empresa para acumular reseñas externas.
+   10. AlternativeTo: https://alternativeto.net/ -> Listar Cuadre Contable como alternativa en la nube a Saint, Profit Plus y Galac.
+   11. G2: https://www.g2.com/ -> Perfil gratuito de proveedor de software empresarial.
+   12. Capterra / GetApp: https://www.capterra.com/ -> Listado gratuito en español para búsquedas de software contable (nota: algunos directorios como Capterra o SaaSHub requieren dominio propio como cuadrecontable.com.ve para la aprobación final).
+
+D. Ecosistema de Startups LATAM y Comunidades Técnicas:
+   13. Top Startups LATAM: https://topstartups.lat/ -> Directorio gratuito de startups de Latinoamérica.
+   14. Startups Latam: https://startupslatam.com/startups/ -> Registro gratuito en categoría FinTech / SaaS.
+   15. Crunchbase: https://www.crunchbase.com/ -> Perfil gratuito de empresa tecnológica con alta autoridad en Google.
+   16. F6S: https://www.f6s.com/ -> Perfil gratuito de startup/software.
+   17. Product Hunt: https://www.producthunt.com/ -> Lanzamiento oficial de producto con enlace permanente.
+   18. GitHub: https://github.com/ -> Crear organización "cuadrecontable" con repositorio público de plantillas CSV/guías SENIAT y enlace en el README.md.
+   19. GitBook: https://www.gitbook.com/ -> Manual de usuario / centro de ayuda gratuito en línea enlazado a cada módulo.
+   20. Dev.to (https://dev.to/) y Hashnode (https://hashnode.com/): Artículos técnicos en español sobre arquitectura en la nube y automatización fiscal en Venezuela.
+   21. Grupos de Contadores en Facebook y Telegram (Venezuela): Compartir videos educativos y responder dudas tributarias reales mencionando Cuadre Contable (sin spam de enlaces).
+
+7. TEXTOS COMERCIALES Y RESPUESTAS LISTAS PARA USAR
+--------------------------------------------------------------------------------
+A. Modalidad Licencia Perpetua (Instalación en servidor propio):
+   "Si prefieres tener el sistema instalado directamente en tu propio servidor o equipo, sin pagos recurrentes ni mensualidades de licencia, la inversión única de adquisición es de $1.500 USD.
+   Ten en cuenta que esta modalidad no incluye soporte continuo ni mejoras automáticas: cualquier actualización futura o ajuste por cambios normativos que requiera el sistema tendrá un costo adicional según el requerimiento."
+
+B. Respuesta oficial para reseñas en Google Perfil de Negocio:
+   "¡Muchas gracias por su confianza y valoración! Nos alegra saber que nuestra plataforma le facilita la gestión contable y de nómina bajo la normativa venezolana. Seguimos trabajando continuamente para ofrecer una herramienta ágil, precisa y segura en la nube. Estamos a su entera disposición."
+
+8. CRONOGRAMA DE EJECUCIÓN RECOMENDADO
+--------------------------------------------------------------------------------
+- Esta semana: Crear perfiles en GitHub, Trustpilot, AlternativeTo y Top Startups LATAM; ajustar el <title> en Astro y enlazar la guía de precios desde la portada.
+- Próxima semana: Abrir YouTube Shorts y página de empresa en LinkedIn para republicar los videos de TikTok; redactar y publicar la primera guía práctica del blog (TXT retenciones IVA SENIAT).
+- Mediano plazo (Mes 1 - 2): Al adquirir el dominio propio cuadrecontable.com.ve con redirección 301 desde cuadrecontable.vercel.app, completar el registro en G2, Capterra y SaaSHub.
+================================================================================

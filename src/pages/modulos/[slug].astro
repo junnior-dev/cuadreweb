@@ -10,6 +10,7 @@ import Service from "../../components/cards/Service.astro";
 import CTA from "../../components/sections/CTA.astro";
 import Icon from "../../components/shared/Icon.astro";
 import { modulePages, moduleShortTitles } from "../../utils/data";
+import { posts as blogPosts } from "../../utils/blog";
 import { capturasModulo } from "../../utils/capturas";
 import { pageUrl, waLink } from "../../utils/site";
 
@@ -60,6 +61,7 @@ const others = Object.entries(modulePages)
   .filter(([s, m]) => s !== slug && m.group !== group)
   .slice(0, 3 - sameGroup.length);
 const related = [...sameGroup, ...others].map(([s, m]) => ({ slug: s, ...m }));
+const moduleGuides = blogPosts.filter((p) => p.moduleSlug === slug).slice(0, 3);
 
 const waMsg = waLink(
   `Hola, vi la página del módulo ${h1} de Cuadre y quiero más información para mi despacho.`,
@@ -208,6 +210,31 @@ const waMsg = waLink(
         </div>
       </Container>
     </section>
+
+    <!-- Guías del blog relacionadas con este módulo -->
+    {moduleGuides.length > 0 && (
+      <section id="guias-relacionadas">
+        <Container className="space-y-8">
+          <div class="mx-auto max-w-3xl text-center" data-reveal="fade-up">
+            <Title>Guías prácticas en nuestro blog</Title>
+          </div>
+          <div class="mx-auto grid max-w-4xl gap-5 sm:grid-cols-2" data-reveal-group>
+            {moduleGuides.map((guide) => (
+              <a
+                href={`/blog/${guide.slug}/`}
+                class="group rounded-2xl border border-box-border bg-box-bg p-5 transition hover:border-primary/50"
+              >
+                <p class="text-xs font-semibold text-primary">{guide.minutes} min de lectura</p>
+                <h3 class="mt-1.5 text-base font-bold text-heading-1 group-hover:text-primary sm:text-lg">
+                  {guide.title} →
+                </h3>
+                <p class="mt-1.5 text-sm text-heading-3">{guide.description}</p>
+              </a>
+            ))}
+          </div>
+        </Container>
+      </section>
+    )}
 
     <!-- Módulos relacionados -->
     <section id="modulos-relacionados">

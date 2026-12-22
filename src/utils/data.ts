@@ -259,6 +259,22 @@ export const faqs = [
     q: "¿Cómo empiezo?",
     a: "Pruébalo en el demo en vivo y, cuando quieras activar tu cuenta definitiva, escríbenos por WhatsApp: el mismo día dejamos todo listo y agendamos la capacitación inicial para tu equipo.",
   },
+  {
+    q: "¿Cuál es el mejor sistema contable para contadores en Venezuela?",
+    a: "El mejor sistema es el que cierra tu mes completo: contabilidad VEN-NIF, libros y retenciones del SENIAT, nómina LOTTT, tasa BCV automática y ajuste por inflación, con empresas ilimitadas si llevas cartera. Cuadre fue construido exactamente para ese flujo del despacho venezolano; pruébalo en el demo y compáralo.",
+  },
+  {
+    q: "¿Qué sistema puedo usar para llevar la contabilidad de mi negocio?",
+    a: "Para un negocio con ventas en divisas y obligaciones del SENIAT, un sistema contable en la nube con multimoneda, IGTF y libros fiscales es la opción más práctica frente a Excel o sistemas locales atados a una sola computadora.",
+  },
+  {
+    q: "¿Puedo llevar la contabilidad de condominios, clínicas o comercios en Cuadre?",
+    a: "Sí. Cada empresa tiene su propio plan de cuentas, libros, retenciones y nómina, y puedes administrar múltiples sectores (despachos, comercios, clínicas, constructoras, restaurantes o condominios) desde una sola cuenta.",
+  },
+  {
+    q: "¿Cuadre sustituye a Excel o a sistemas de escritorio como Saint o Gálac?",
+    a: "En contabilidad VEN-NIF, declaraciones SENIAT, retenciones, tasa BCV, ajuste NIC 29 y nómina LOTTT, sí, con la ventaja de trabajar en la nube sin pagar licencias por cada RIF o computadora.",
+  },
 ];
 
 // --------------------------------------------------------------------------
@@ -340,6 +356,10 @@ export const footerColumns = {
       { itemText: "Para Comercios y Farmacias", itemLink: "/para/comercios-farmacias/" },
       { itemText: "Para Clínicas", itemLink: "/para/clinicas/" },
       { itemText: "Para Constructoras", itemLink: "/para/constructoras/" },
+      { itemText: "Para Restaurantes", itemLink: "/para/restaurantes/" },
+      { itemText: "Profesionales Independientes", itemLink: "/para/profesionales-independientes/" },
+      { itemText: "Para Condominios", itemLink: "/para/condominios/" },
+      { itemText: "Comparativa de sistemas", itemLink: "/comparativa/" },
       { itemText: "Precios", itemLink: "/precios/" },
       { itemText: "Videos y demo", itemLink: "/videos/" },
       { itemText: "Blog para contadores", itemLink: "/blog/" },
