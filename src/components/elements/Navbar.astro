@@ -47,24 +47,24 @@ import { SITE, waLink } from "../../utils/site";
              ítems al hacer scroll no choquen con ellos (solo móvil/tablet) -->
         <div
           aria-hidden="true"
-          class="sticky top-0 z-30 -mx-4 -mt-0 h-20 shrink-0 border-b border-box-border backdrop-blur-2xl backdrop-saturate-150 sm:-mx-8 sm:h-24 lg:hidden"
+          class="sticky top-0 z-30 -mx-4 -mt-0 h-20 shrink-0 backdrop-blur-2xl backdrop-saturate-150 sm:-mx-8 sm:h-24 lg:hidden"
           style="background-color: rgb(var(--color-bg))"
         ></div>
 
-        <!-- Ítems de navegación: lista vertical minimalista con separadores finos -->
+        <!-- Ítems de navegación: lista vertical limpia sin líneas divisorias -->
         <ul
-          class="mx-auto flex w-full max-w-xl flex-1 flex-col justify-start pt-3 pb-2 divide-y divide-box-border text-base font-medium text-heading-2 sm:justify-center sm:pt-4 lg:max-w-none lg:flex-1 lg:flex-row lg:items-center lg:justify-center lg:gap-x-0.5 xl:gap-x-1 lg:divide-y-0 lg:pt-0 lg:pb-0 lg:text-sm xl:text-base"
+          class="mx-auto flex w-full max-w-xl flex-1 flex-col justify-start gap-y-1 pt-2 pb-2 text-base font-medium text-heading-2 sm:justify-center sm:pt-3 lg:max-w-none lg:flex-1 lg:flex-row lg:items-center lg:justify-center lg:gap-x-0.5 lg:gap-y-0 xl:gap-x-1 lg:pt-0 lg:pb-0 lg:text-sm xl:text-base"
         >
           {navItems.map((item, i) => <Navitem {...item} index={i} />)}
         </ul>
 
         <!-- Acciones rápidas (móvil/tablet): CTA demo + WhatsApp + legales -->
-        <div class="mx-auto w-full max-w-xl space-y-2.5 pt-4 lg:hidden">
+        <div class="mx-auto w-full max-w-xl space-y-2 pt-3 lg:hidden">
           <a
             href={SITE.demoUrl}
             target="_blank"
             rel="noopener noreferrer"
-            class="flex w-full items-center justify-center gap-2 rounded-full border border-transparent bg-primary px-5 py-3 text-base font-bold text-white outline-none duration-300 ease-out hover:border-[#172554] sm:py-3.5 sm:text-lg"
+            class="flex w-full items-center justify-center gap-2 rounded-full border border-transparent bg-primary px-5 py-2.5 text-sm font-bold text-white outline-none duration-300 ease-out hover:border-[#172554] sm:py-3 sm:text-base"
           >
             <Icon name="lucide:circle-play" size={18} />
             <span class="relative z-10">Abrir el demo gratis</span>
@@ -73,7 +73,7 @@ import { SITE, waLink } from "../../utils/site";
             href={waLink()}
             target="_blank"
             rel="noopener noreferrer"
-            class="flex w-full items-center justify-center gap-2 rounded-full border border-box-border bg-box-bg/70 px-5 py-2.5 text-sm font-semibold text-heading-1 outline-none duration-300 ease-out hover:border-primary hover:text-primary sm:py-3 sm:text-base"
+            class="flex w-full items-center justify-center gap-2 rounded-full border border-box-border bg-box-bg/70 px-5 py-2 text-sm font-semibold text-heading-1 outline-none duration-300 ease-out hover:border-primary hover:text-primary sm:py-2.5 sm:text-base"
           >
             <Icon name="simple-icons:whatsapp" size={20} />
             <span class="relative z-10">Escríbenos por WhatsApp</span>
