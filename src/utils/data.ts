@@ -335,6 +335,11 @@ export const footerColumns = {
     items: [
       { itemText: "Inicio", itemLink: "/" },
       { itemText: "Módulos", itemLink: "/modulos/" },
+      { itemText: "Sectores en Venezuela", itemLink: "/para/" },
+      { itemText: "Para Despachos Contables", itemLink: "/para/despachos-contables/" },
+      { itemText: "Para Comercios y Farmacias", itemLink: "/para/comercios-farmacias/" },
+      { itemText: "Para Clínicas", itemLink: "/para/clinicas/" },
+      { itemText: "Para Constructoras", itemLink: "/para/constructoras/" },
       { itemText: "Precios", itemLink: "/precios/" },
       { itemText: "Videos y demo", itemLink: "/videos/" },
       { itemText: "Blog para contadores", itemLink: "/blog/" },

@@ -165,4 +165,29 @@
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   <lastmod>2026-12-20</lastmod></url>
+  <url>
+    <loc>https://cuadrecontable.vercel.app/para/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  <lastmod>2026-12-22</lastmod></url>
+  <url>
+    <loc>https://cuadrecontable.vercel.app/para/despachos-contables/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  <lastmod>2026-12-22</lastmod></url>
+  <url>
+    <loc>https://cuadrecontable.vercel.app/para/comercios-farmacias/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  <lastmod>2026-12-22</lastmod></url>
+  <url>
+    <loc>https://cuadrecontable.vercel.app/para/clinicas/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  <lastmod>2026-12-22</lastmod></url>
+  <url>
+    <loc>https://cuadrecontable.vercel.app/para/constructoras/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  <lastmod>2026-12-22</lastmod></url>
 </urlset>

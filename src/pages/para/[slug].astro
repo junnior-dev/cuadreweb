@@ -1,0 +1,156 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Container from "../../components/shared/Container.astro";
+import PageHero from "../../components/shared/PageHero.astro";
+import CTA from "../../components/sections/CTA.astro";
+import { nichePages } from "../../utils/niches";
+import { moduleShortTitles } from "../../utils/data";
+import { SITE, pageUrl, waLink } from "../../utils/site";
+
+export function getStaticPaths() {
+  return Object.keys(nichePages).map((slug) => ({
+    params: { slug },
+  }));
+}
+
+const { slug } = Astro.params;
+const niche = nichePages[slug!];
+const canonicalPath = `/para/${niche.slug}/`;
+
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    name: `Cuadre Contable — ${niche.name}`,
+    applicationCategory: "BusinessApplication",
+    operatingSystem: "Web",
+    url: pageUrl(canonicalPath),
+    description: niche.description,
+    offers: {
+      "@type": "Offer",
+      price: "75",
+      priceCurrency: "USD",
+    },
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: niche.faqs.map((f) => ({
+      "@type": "Question",
+      name: f.q,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: f.a,
+      },
+    })),
+  },
+];
+---
+
+<Layout
+  title={niche.title}
+  description={niche.description}
+  canonicalPath={canonicalPath}
+  jsonLd={jsonLd}
+>
+  <PageHero
+    h1={niche.h1}
+    subtitle={niche.lead}
+    breadcrumbs={[
+      { text: "Inicio", href: "/" },
+      { text: "Sectores", href: "/para/" },
+      { text: niche.name },
+    ]}
+  />
+
+  <section class="pb-16 pt-10">
+    <Container>
+      <!-- CTAs directos del sector -->
+      <div class="flex flex-wrap justify-center gap-4">
+        <a
+          href={SITE.demoUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center justify-center rounded-full bg-primary px-6 py-3.5 text-sm font-bold text-white transition hover:bg-[#172554] sm:text-base"
+        >
+          Probar el demo gratis →
+        </a>
+        <a
+          href={waLink(`Hola, quiero información de Cuadre para ${niche.name}`)}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center justify-center rounded-full border border-box-border bg-box-bg px-6 py-3.5 text-sm font-bold text-heading-2 transition hover:border-primary hover:text-primary sm:text-base"
+        >
+          Consultar por WhatsApp
+        </a>
+      </div>
+
+      <!-- Problemas del sector vs solución Cuadre -->
+      <div class="mt-14">
+        <h2 class="text-2xl font-bold text-heading-1 sm:text-3xl">
+          Qué resuelve Cuadre en {niche.name}
+        </h2>
+        <div class="mt-6 grid gap-5 md:grid-cols-2">
+          {niche.problems.map((item) => (
+            <div class="rounded-2xl border border-box-border bg-box-bg p-6 shadow-sm">
+              <p class="text-xs font-bold uppercase tracking-wider text-rose-600 dark:text-rose-400">
+                Reto común
+              </p>
+              <p class="mt-1.5 text-base font-bold text-heading-1">
+                {item.pain}
+              </p>
+              <p class="mt-4 text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
+                Solución en Cuadre
+              </p>
+              <p class="mt-1.5 text-sm leading-relaxed text-heading-3 sm:text-base">
+                {item.solution}
+              </p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <!-- Módulos clave para este sector -->
+      <div class="mt-14">
+        <h2 class="text-2xl font-bold text-heading-1 sm:text-3xl">
+          Módulos clave incluidos en tu plan
+        </h2>
+        <div class="mt-6 grid gap-4 sm:grid-cols-2">
+          {niche.modules.map((m) => (
+            <a
+              href={`/modulos/${m.slug}/`}
+              class="group rounded-2xl border border-box-border bg-box-bg p-5 transition hover:border-primary/50"
+            >
+              <h3 class="text-base font-bold text-heading-1 group-hover:text-primary sm:text-lg">
+                {moduleShortTitles[m.slug] ?? m.slug} →
+              </h3>
+              <p class="mt-1.5 text-sm text-heading-3">{m.why}</p>
+            </a>
+          ))}
+        </div>
+      </div>
+
+      <!-- Preguntas frecuentes del sector -->
+      <div class="mt-14 max-w-3xl">
+        <h2 class="text-2xl font-bold text-heading-1 sm:text-3xl">
+          Preguntas frecuentes sobre {niche.name}
+        </h2>
+        <div class="mt-6 space-y-4">
+          {niche.faqs.map((faq) => (
+            <details class="group rounded-2xl border border-box-border bg-box-bg p-5 open:border-primary/40">
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-heading-1 [&::-webkit-details-marker]:hidden">
+                <span>{faq.q}</span>
+                <span class="text-primary transition-transform group-open:rotate-45">+</span>
+              </summary>
+              <p class="mt-3 text-sm leading-relaxed text-heading-3 sm:text-base">
+                {faq.a}
+              </p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </Container>
+  </section>
+
+  <CTA />
+</Layout>
