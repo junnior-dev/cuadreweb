@@ -37,7 +37,7 @@ export const SITE = {
   tiktokHandle: "@cuadrecontable",
 
   // Perfil de Google Business (reseñas reales)
-  googleBusinessUrl: "https://www.google.com/search?q=Cuadre+Contable",
+  googleBusinessUrl: "https://g.page/r/CeluXlfjUljnEBM/review",
   googleRating: "5.0",
   googleReviewCount: 4,
 
