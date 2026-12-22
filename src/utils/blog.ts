@@ -910,6 +910,325 @@ export const posts: BlogPost[] = [
       "checklist-cierre-contable-mensual-venezuela",
     ],
   },
+  {
+    slug: "declaracion-iva-venezuela-paso-a-paso",
+    title: "Declaración de IVA en Venezuela paso a paso",
+    h1: "Declaración de IVA en Venezuela paso a paso: libros, crédito y débito fiscal",
+    description:
+      "Guía práctica para preparar y presentar la declaración de IVA ante el SENIAT en Venezuela: contribuyentes ordinarios y especiales, libros de compras y ventas, y conciliación contable.",
+    published: "2026-12-22",
+    updated: "2026-12-22",
+    minutes: 6,
+    author: "Equipo Cuadre",
+    tags: ["Declaración IVA", "SENIAT", "Libro de Compras", "Libro de Ventas"],
+    intro:
+      "Presentar la declaración del Impuesto al Valor Agregado (IVA) ante el SENIAT sin sobresaltos no depende de llenar rápido el formulario en el portal fiscal, sino de haber conciliado antes el Libro de Compras, el Libro de Ventas y la contabilidad.",
+    sections: [
+      {
+        h2: "Contribuyentes ordinarios vs. sujetos pasivos especiales",
+        paragraphs: [
+          "Antes de preparar el período, confirma el régimen de tu cliente según la Ley del IVA y su calificación vigente ante el SENIAT. Los contribuyentes ordinarios liquidan por período mensual calendario, mientras que los sujetos pasivos especiales se rigen por el calendario oficial de obligaciones especiales publicado por la administración tributaria.",
+        ],
+      },
+      {
+        h2: "El ciclo del IVA: débito fiscal, crédito fiscal y cuota tributaria",
+        bullets: [
+          "Débito fiscal: el impuesto cobrado a los clientes en tus facturas de venta y notas de débito emitidas.",
+          "Crédito fiscal: el impuesto pagado a proveedores nacionales o en aduanas sobre compras y servicios necesarios para la actividad gravada, respaldados por facturas fiscales válidas.",
+          "Cuota tributaria o excedente: si los débitos superan a los créditos resulta un impuesto a pagar; si los créditos son mayores, el excedente se traslada al período siguiente.",
+        ],
+      },
+      {
+        h2: "Qué revisar antes de cargar la declaración en el portal",
+        bullets: [
+          "Que todas las facturas de compra tengan RIF válido del proveedor y cumplan los requisitos de la normativa de facturación para dar derecho a crédito fiscal.",
+          "Que las notas de crédito y débito estén registradas en el período correcto y rebajen o aumenten la base imponible según corresponda.",
+          "Que las retenciones de IVA sufridas o practicadas coincidan con los comprobantes emitidos y el archivo TXT del período.",
+          "Que los totales del Libro de Compras y del Libro de Ventas cuadren al céntimo con las cuentas contables de IVA crédito y débito fiscal.",
+        ],
+        html: `<p>Si necesitas validar comprobantes antes del cierre, revisa nuestra guía sobre <a class="font-bold text-primary underline underline-offset-4" href="/blog/validar-rif-seniat-libros-compras-ventas/">cómo validar RIF y cuadrar libros de compras y ventas</a>. En Cuadre, el módulo de <a class="font-bold text-primary underline underline-offset-4" href="/modulos/declaracion-iva/">Declaración de IVA</a> toma directamente los libros del período para evitar diferencias entre la contabilidad y el portal del SENIAT.</p>`,
+      },
+    ],
+    moduleSlug: "declaracion-iva",
+    moduleLabel: "Declaración de IVA",
+    closing:
+      "Cuando tus libros fiscales nacen de las mismas facturas contabilizadas, la declaración de IVA deja de ser un reproceso mensual y se convierte en una verificación de minutos.",
+    related: [
+      "validar-rif-seniat-libros-compras-ventas",
+      "igtf-que-es-como-declararlo-venezuela",
+      "como-generar-txt-retenciones-iva-seniat-13-columnas",
+    ],
+  },
+  {
+    slug: "igtf-que-es-como-declararlo-venezuela",
+    title: "IGTF en Venezuela: qué es, a quién aplica y cómo declararlo",
+    h1: "IGTF en Venezuela: qué es, quién lo percibe y cómo reflejarlo en tu contabilidad",
+    description:
+      "Guía clara sobre el Impuesto a las Grandes Transacciones Financieras (IGTF) en Venezuela: operaciones en divisas, percepción, registro contable y declaración ante el SENIAT.",
+    published: "2026-12-22",
+    updated: "2026-12-22",
+    minutes: 5,
+    author: "Equipo Cuadre",
+    tags: ["IGTF", "SENIAT", "Divisas", "Tasa BCV"],
+    intro:
+      "El Impuesto a las Grandes Transacciones Financieras (IGTF) impacta tanto a quien paga en moneda distinta al bolívar como a los comercios y empresas designados como agentes de percepción. Entender la mecánica evita contingencias fiscales y descuadres en caja.",
+    sections: [
+      {
+        h2: "Qué grava el IGTF y quién actúa como agente de percepción",
+        paragraphs: [
+          "De acuerdo con la Ley de IGTF vigente y las providencias del SENIAT, el impuesto recae sobre los débitos bancarios de sujetos pasivos especiales y sobre los pagos realizados en moneda extranjera o criptoactivos distintos al bolívar cuando intervienen contribuyentes designados como agentes de percepción.",
+        ],
+      },
+      {
+        h2: "Cómo reflejar el IGTF en facturas, recibos y libros",
+        bullets: [
+          "Muestra el IGTF percibido de forma discriminada en el comprobante o factura, separado de la base imponible del IVA.",
+          "Registra la cobranza en la moneda recibida y convierte el impuesto a bolívares utilizando la tasa oficial del BCV correspondiente a la fecha de la operación.",
+          "Lleva el control diario de lo percibido en una cuenta de pasivo fiscal específica para conciliar contra la planilla de declaración del período.",
+        ],
+        html: `<p>Si manejas facturas canceladas parte en bolívares y parte en divisas, consulta también el paso a paso de <a class="font-bold text-primary underline underline-offset-4" href="/blog/como-calcular-igtf-pagos-mixtos-seniat-venezuela/">cálculo de IGTF en pagos mixtos</a> y cómo se automatiza desde el módulo de <a class="font-bold text-primary underline underline-offset-4" href="/modulos/igtf/">IGTF en Cuadre</a>.</p>`,
+      },
+      {
+        h2: "Preparación de la declaración ante el SENIAT",
+        paragraphs: [
+          "Antes de declarar en el portal fiscal, verifica que la suma de los cobros sujetos a percepción coincida con los reportes de caja, punto de venta o transferencias en divisas, y revisa el calendario oficial vigente según tu calificación de contribuyente.",
+        ],
+      },
+    ],
+    moduleSlug: "igtf",
+    moduleLabel: "Declaración de IGTF",
+    closing:
+      "Registrar el IGTF en el momento exacto del cobro, con la tasa BCV del día, elimina las diferencias al cierre del período tributario.",
+    related: [
+      "como-calcular-igtf-pagos-mixtos-seniat-venezuela",
+      "contabilizar-tasa-bcv-multimoneda",
+      "declaracion-iva-venezuela-paso-a-paso",
+    ],
+  },
+  {
+    slug: "contabilizar-tasa-bcv-multimoneda",
+    title: "Cómo contabilizar la tasa BCV y la multimoneda sin descuadres",
+    h1: "Cómo contabilizar la tasa BCV y operaciones multimoneda en Venezuela",
+    description:
+      "Criterio práctico para registrar operaciones en divisas a tasa oficial BCV, controlar cuentas por cobrar y pagar en dólares y reconocer el diferencial cambiario al cierre.",
+    published: "2026-12-22",
+    updated: "2026-12-22",
+    minutes: 6,
+    author: "Equipo Cuadre",
+    tags: ["Tasa BCV", "Multimoneda", "Diferencial cambiario", "VEN-NIF"],
+    intro:
+      "En Venezuela es común facturar, cobrar y pagar en divisas mientras los libros legales y las declaraciones fiscales se presentan en bolívares. Sin un criterio uniforme para la tasa BCV y el diferencial cambiario, el balance pierde consistencia rápidamente.",
+    sections: [
+      {
+        h2: "Por qué la multimoneda desordena la contabilidad manual",
+        paragraphs: [
+          "Cuando una factura se emite a una tasa BCV y se cobra días después a otra tasa distinta, la diferencia entre ambos montos en bolívares no es un error de registro: es un diferencial cambiario que debe reconocerse contablemente para que la cuenta por cobrar quede en cero en ambas monedas.",
+        ],
+      },
+      {
+        h2: "Reglas operativas para mantener los libros cuadrados",
+        bullets: [
+          "Registra cada transacción en su moneda de origen y conviértela a bolívares con la tasa oficial BCV vigente a la fecha de la operación.",
+          "Mantén un criterio documentado para fines de semana y feriados bancarios (usando la última tasa publicada aplicable según normativa).",
+          "Al momento del cobro o pago parcial o total, calcula automáticamente la ganancia o pérdida en cambio respecto a la tasa histórica de la factura.",
+          "Al cierre de cada mes, reexpresa los saldos monetarios abiertos en divisas (bancos, cuentas por cobrar y por pagar) a la tasa BCV de cierre.",
+        ],
+        html: `<p>Puedes ampliar el tratamiento de fechas no hábiles en <a class="font-bold text-primary underline underline-offset-4" href="/blog/tasa-bcv-en-la-contabilidad-venezuela/">tasa BCV en la contabilidad venezolana</a> o ver cómo Cuadre sincroniza y convierte cada asiento en <a class="font-bold text-primary underline underline-offset-4" href="/modulos/tasas-bcv-multimoneda/">Tasas BCV y Multimoneda</a>.</p>`,
+      },
+    ],
+    moduleSlug: "tasas-bcv-multimoneda",
+    moduleLabel: "Tasas BCV y Multimoneda",
+    closing:
+      "Llevar doble moneda nativa con tasa BCV automática evita cuadrar diferencias cambiarias a mano al final de cada mes.",
+    related: [
+      "tasa-bcv-en-la-contabilidad-venezuela",
+      "ajuste-por-inflacion-nic-29-venezuela",
+      "igtf-que-es-como-declararlo-venezuela",
+    ],
+  },
+  {
+    slug: "vacaciones-y-bono-vacacional-lottt-calculo",
+    title: "Vacaciones y bono vacacional según la LOTTT en Venezuela",
+    h1: "Vacaciones y bono vacacional según la LOTTT: base de cálculo y registro contable",
+    description:
+      "Cómo calcular los días de disfrute de vacaciones (art. 190 LOTTT), el bono vacacional (art. 192 LOTTT), el salario normal diario y su provisión contable en Venezuela.",
+    published: "2026-12-22",
+    updated: "2026-12-22",
+    minutes: 6,
+    author: "Equipo Cuadre",
+    tags: ["LOTTT", "Vacaciones", "Bono vacacional", "Nómina Venezuela"],
+    intro:
+      "Al cumplir un año de servicio ininterrumpido, todo trabajador en Venezuela adquiere el derecho a vacaciones remuneradas y a su bono vacacional. Conocer la diferencia entre ambos conceptos y la base salarial que exige la LOTTT evita reclamos laborales y errores en la provisión contable.",
+    sections: [
+      {
+        h2: "Qué establecen los artículos 190 y 192 de la LOTTT",
+        bullets: [
+          "Días de vacaciones (art. 190 LOTTT): corresponden 15 días hábiles remunerados tras el primer año de servicio, más 1 día hábil adicional por cada año subsiguiente, hasta un máximo de 15 días hábiles adicionales.",
+          "Bono vacacional (art. 192 LOTTT): bonificación especial pagadera al inicio del disfrute, equivalente a un mínimo de 15 días de salario normal más 1 día adicional por cada año de servicio, hasta un total de 30 días de salario normal.",
+        ],
+      },
+      {
+        h2: "Qué salario se toma como base para el cálculo",
+        paragraphs: [
+          "La LOTTT establece el salario normal (art. 104) como base de cálculo: la remuneración devengada en forma regular y permanente por la prestación del servicio, dividida entre 30 para obtener el salario diario normal cuando el pago es mensual. Si el trabajador percibe comisiones o remuneraciones variables regulares, se considera el promedio del período previsto en la ley.",
+        ],
+        html: `<p>Recuerda que el bono vacacional tiene carácter salarial e incide en el cálculo de utilidades y prestaciones. Puedes complementar este tema con nuestra <a class="font-bold text-primary underline underline-offset-4" href="/calculadoras/prestaciones-sociales/">calculadora de prestaciones sociales (art. 142 LOTTT)</a> y revisar qué debe automatizar tu <a class="font-bold text-primary underline underline-offset-4" href="/modulos/nomina/">módulo de nómina LOTTT</a>.</p>`,
+      },
+      {
+        h2: "Provisión mensual en la contabilidad",
+        paragraphs: [
+          "Para no distorsionar el gasto del mes en que varios trabajadores salen de vacaciones, la buena práctica bajo VEN-NIF es provisionar mensualmente la doceava parte estimada de vacaciones y bono vacacional, ajustando contra el pago efectivo al momento del disfrute.",
+        ],
+      },
+    ],
+    moduleSlug: "nomina",
+    moduleLabel: "Nómina LOTTT",
+    closing:
+      "Provisionar vacaciones y bono vacacional mes a mes mantiene reales tus costos laborales y evita sorpresas en el flujo de caja.",
+    related: [
+      "calcular-prestaciones-sociales-lottt-142-venezuela",
+      "nomina-venezuela-que-debe-calcular-tu-sistema",
+      "checklist-cierre-contable-mensual-venezuela",
+    ],
+  },
+  {
+    slug: "factura-fiscal-venezuela-requisitos",
+    title: "Requisitos de una factura fiscal válida en Venezuela",
+    h1: "Requisitos de una factura fiscal en Venezuela: qué revisar para no perder crédito fiscal",
+    description:
+      "Elementos obligatorios de la factura fiscal según la Providencia SNAT/2011/00071 y medios digitales (SNAT/2024/000102) en Venezuela para respaldar gastos y crédito fiscal de IVA.",
+    published: "2026-12-22",
+    updated: "2026-12-22",
+    minutes: 5,
+    author: "Equipo Cuadre",
+    tags: ["Factura fiscal", "SENIAT", "Providencia 00071", "Crédito fiscal"],
+    intro:
+      "No todo recibo, nota de entrega o comprobante digital sirve para respaldar un gasto deducible ni para aprovechar el crédito fiscal del IVA. Revisar los requisitos formales antes de contabilizar protege a tu cliente ante una fiscalización del SENIAT.",
+    sections: [
+      {
+        h2: "Datos obligatorios en la factura fiscal (Providencia SNAT/2011/00071)",
+        bullets: [
+          "Denominación expresa de 'Factura', numeración consecutiva y número de control asignado por imprenta autorizada (o máquina/sistema fiscal autorizado).",
+          "Nombre o razón social, domicilio fiscal y RIF vigente del emisor, junto con la fecha de emisión.",
+          "Nombre o razón social, domicilio fiscal y RIF del adquirente cuando corresponda según su condición.",
+          "Descripción clara del bien o servicio, cantidad, precio unitario, total de la operación y discriminación separada del IVA aplicable.",
+          "En operaciones en moneda extranjera, indicación del equivalente en bolívares y la tasa oficial BCV aplicada conforme a la Ley del IVA.",
+        ],
+      },
+      {
+        h2: "Facturación por medios digitales (Providencia SNAT/2024/000102)",
+        paragraphs: [
+          "Para ventas realizadas a través de medios electrónicos, portales web o comercio digital, la Providencia SNAT/2024/000102 regula la emisión mediante sistemas informáticos e imprentas digitales autorizadas por el SENIAT, manteniendo los elementos esenciales de identificación, numeración y control fiscal.",
+        ],
+      },
+      {
+        h2: "Documentos que NO dan derecho a crédito fiscal",
+        bullets: [
+          "Notas de entrega, presupuestos, órdenes de compra o recibos simples sin número de control fiscal.",
+          "Facturas con tachaduras, enmiendas, RIF vencido o datos fiscales del comprador omitidos o errados.",
+        ],
+        html: `<p>Antes de cerrar el Libro de Compras, valida cada documento en el portal fiscal o automatiza la revisión desde <a class="font-bold text-primary underline underline-offset-4" href="/modulos/facturacion-pagos/">Facturación y Pagos</a>. También puedes repasar cómo auditar proveedores en <a class="font-bold text-primary underline underline-offset-4" href="/blog/validar-rif-seniat-libros-compras-ventas/">validar RIF y libros de compras y ventas</a>.</p>`,
+      },
+    ],
+    moduleSlug: "facturacion-pagos",
+    moduleLabel: "Facturación y Pagos",
+    closing:
+      "Detectar una factura sin requisitos fiscales al momento de recibirla ahorra reparos tributarios y ajustes posteriores en el IVA.",
+    related: [
+      "validar-rif-seniat-libros-compras-ventas",
+      "declaracion-iva-venezuela-paso-a-paso",
+      "contabilizar-tasa-bcv-multimoneda",
+    ],
+  },
+  {
+    slug: "cerrar-mes-10-empresas-sin-excel",
+    title: "Cómo cerrar el mes de 10 empresas sin morir en Excel",
+    h1: "Cómo cerrar el mes de 10 o más empresas sin depender de hojas de Excel",
+    description:
+      "Flujo de trabajo para despachos y contadores independientes en Venezuela: cómo estandarizar el cierre contable multiempresa, controlar auxiliares y entregar libros a tiempo.",
+    published: "2026-12-22",
+    updated: "2026-12-22",
+    minutes: 5,
+    author: "Equipo Cuadre",
+    tags: ["Despachos contables", "Multiempresa", "Cierre contable", "Productividad"],
+    intro:
+      "Llevar una o dos empresas en hojas de cálculo parece manejable hasta que tu cartera llega a diez o quince clientes. En ese punto, los días previos a las declaraciones se convierten en una carrera contra archivos duplicados, fórmulas rotas y versiones distintas por correo.",
+    sections: [
+      {
+        h2: "Los 4 cuellos de botella del cierre multiempresa en hojas sueltas",
+        bullets: [
+          "Tener que actualizar manualmente la tasa BCV y copiar tipos de cambio entre pestañas para cada cliente.",
+          "Rehacer libros de compras y ventas por separado de la contabilidad general, generando diferencias al momento de declarar.",
+          "No contar con una bitácora clara de qué auxiliar cargó cada comprobante o qué empresa ya fue conciliada.",
+          "Riesgo de pérdida de información por fallas locales, falta de respaldos diarios o archivos renombrados.",
+        ],
+      },
+      {
+        h2: "Un flujo de cierre estandarizado en la nube",
+        bullets: [
+          "Centraliza toda tu cartera en una sola cuenta multiempresa con permisos por usuario y auditoría de cambios.",
+          "Carga facturas de compra y venta con validación de RIF y genera los asientos contables y libros fiscales en un mismo paso.",
+          "Estandariza la lista de verificación de cierre (bancos, libros, retenciones, nómina y estados financieros) para cada cliente.",
+        ],
+        html: `<p>Si diriges una firma o llevas varios clientes por tu cuenta, conoce la arquitectura diseñada específicamente para tu flujo en <a class="font-bold text-primary underline underline-offset-4" href="/para/despachos-contables/">Cuadre para despachos y contadores independientes</a> y revisa el módulo de <a class="font-bold text-primary underline underline-offset-4" href="/modulos/libros-reportes/">Libros y Reportes</a>.</p>`,
+      },
+    ],
+    moduleSlug: "libros-reportes",
+    moduleLabel: "Libros y Reportes",
+    closing:
+      "Estandarizar el cierre de tu cartera en un sistema multiempresa te devuelve horas cada semana y te permite crecer sin multiplicar errores.",
+    related: [
+      "checklist-cierre-contable-mensual-venezuela",
+      "software-contable-venezuela-cuanto-cuesta-como-elegir",
+      "plan-de-cuentas-ven-nif-pyme",
+    ],
+  },
+  {
+    slug: "plan-de-cuentas-ven-nif-pyme",
+    title: "Plan de cuentas VEN-NIF PYME: cómo estructurarlo en Venezuela",
+    h1: "Plan de cuentas VEN-NIF PYME en Venezuela: estructura recomendada y ajuste por inflación",
+    description:
+      "Cómo diseñar un plan de cuentas adaptado a BA VEN-NIF 8 y NIIF para las PYMES en Venezuela, separando saldos históricos, multimoneda y cuentas de ajuste por inflación.",
+    published: "2026-12-22",
+    updated: "2026-12-22",
+    minutes: 6,
+    author: "Equipo Cuadre",
+    tags: ["VEN-NIF PYME", "Plan de cuentas", "BA VEN-NIF 8", "Ajuste por inflación"],
+    intro:
+      "Un plan de cuentas heredado o desordenado obliga a improvisar reclasificaciones cada fin de año. En Venezuela, estructurarlo desde el inicio bajo los criterios de BA VEN-NIF 8 y la Sección 31 de las NIIF para las PYMES facilita tanto el control diario como la emisión de estados financieros reexpresados.",
+    sections: [
+      {
+        h2: "Marco técnico: BA VEN-NIF 8 y NIIF para las PYMES",
+        paragraphs: [
+          "El Boletín de Aplicación BA VEN-NIF 8 emitido por la FCCPV define los principios de contabilidad generalmente aceptados en Venezuela y clasifica las normas aplicables a Grandes Entidades (VEN-NIF GE) y a Pequeñas y Medianas Entidades (VEN-NIF PYME). Para las PYME, el plan debe responder a la estructura de activos, pasivos, patrimonio, ingresos, costos, gastos y cuentas de ajuste por inflación financiero.",
+        ],
+      },
+      {
+        h2: "Cómo codificar los niveles sin complicar la operación",
+        bullets: [
+          "Nivel 1 (Clase): 1 Activo, 2 Pasivo, 3 Patrimonio, 4 Ingresos, 5 Costos, 6 Gastos Operativos y 7/8/9 según cuentas de otros resultados y ajuste por inflación.",
+          "Nivel 2 y 3 (Grupo y Subgrupo): distingue claramente partidas corrientes de no corrientes y partidas monetarias de no monetarias.",
+          "Nivel auxiliar: identifica bancos en bolívares y en divisas, cuentas por cobrar/pagar por tercero y obligaciones fiscales separadas (IVA, ISLR, IGTF, retenciones).",
+        ],
+      },
+      {
+        h2: "Cómo integrar el ajuste por inflación y el REMO",
+        paragraphs: [
+          "Para conservar la trazabilidad entre el costo histórico y el valor reexpresado (exigido por el BA VEN-NIF 2 y la Sección 31), conviene crear subcuentas complementarias de reexpresión para activos no monetarios y patrimonio, además de las cuentas específicas para registrar el Resultado Monetario del Período (REMO).",
+        ],
+        html: `<p>Profundiza en cómo funciona la reexpresión en nuestra guía de <a class="font-bold text-primary underline underline-offset-4" href="/blog/ajuste-por-inflacion-nic-29-venezuela/">ajuste por inflación bajo VEN-NIF</a> y conoce cómo <a class="font-bold text-primary underline underline-offset-4" href="/modulos/contabilidad-general/">Contabilidad General en Cuadre</a> incluye un plan de cuentas listo para personalizar.</p>`,
+      },
+    ],
+    moduleSlug: "contabilidad-general",
+    moduleLabel: "Contabilidad General VEN-NIF",
+    closing:
+      "Un buen plan de cuentas VEN-NIF PYME reduce reclasificaciones al cierre y deja tus estados financieros listos para análisis o auditoría.",
+    related: [
+      "ajuste-por-inflacion-nic-29-venezuela",
+      "contabilizar-tasa-bcv-multimoneda",
+      "cerrar-mes-10-empresas-sin-excel",
+    ],
+  },
 ];
 
 export function getPost(slug: string): BlogPost | undefined {
