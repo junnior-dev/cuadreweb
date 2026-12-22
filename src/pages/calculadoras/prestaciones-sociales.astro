@@ -3,6 +3,7 @@ import Layout from "../../layouts/Layout.astro";
 import Container from "../../components/shared/Container.astro";
 import PageHero from "../../components/shared/PageHero.astro";
 import CTA from "../../components/sections/CTA.astro";
+import Icon from "../../components/shared/Icon.astro";
 import { SITE, pageUrl } from "../../utils/site";
 
 const canonicalPath = "/calculadoras/prestaciones-sociales/";
@@ -77,7 +78,10 @@ const jsonLd = [
           class="space-y-5 rounded-3xl border border-box-border bg-box-bg p-6 shadow-lg shadow-box-shadow sm:p-8 lg:col-span-5"
           novalidate
         >
-          <h2 class="text-lg font-bold text-heading-1">Datos del trabajador</h2>
+          <h2 class="flex items-center gap-2 text-lg font-bold text-heading-1">
+            <Icon name="lucide:calculator" size={20} class="text-primary" />
+            Datos del trabajador
+          </h2>
 
           <div>
             <label for="calc-salario" class="block text-sm font-semibold text-heading-2">
@@ -89,7 +93,7 @@ const jsonLd = [
               min="0"
               step="0.01"
               value="5000"
-              class="mt-1.5 w-full rounded-xl border border-box-border bg-body px-4 py-2.5 text-sm font-medium text-heading-1 outline-none transition focus:border-primary"
+              class="calc-input mt-1.5 w-full rounded-xl border border-box-border bg-body px-4 py-2.5 text-sm font-medium text-heading-1 transition focus:border-primary focus:ring-2 focus:ring-primary/20"
             />
           </div>
 
@@ -103,7 +107,7 @@ const jsonLd = [
               min="0"
               step="0.01"
               value="850"
-              class="mt-1.5 w-full rounded-xl border border-box-border bg-body px-4 py-2.5 text-sm font-medium text-heading-1 outline-none transition focus:border-primary"
+              class="calc-input mt-1.5 w-full rounded-xl border border-box-border bg-body px-4 py-2.5 text-sm font-medium text-heading-1 transition focus:border-primary focus:ring-2 focus:ring-primary/20"
             />
           </div>
 
@@ -116,7 +120,7 @@ const jsonLd = [
                 id="calc-inicio"
                 type="date"
                 value="2024-03-01"
-                class="mt-1.5 w-full rounded-xl border border-box-border bg-body px-3 py-2.5 text-sm font-medium text-heading-1 outline-none transition focus:border-primary"
+                class="calc-input calc-date mt-1.5 w-full rounded-xl border border-box-border bg-body px-3.5 py-2.5 text-sm font-medium text-heading-1 transition focus:border-primary focus:ring-2 focus:ring-primary/20"
               />
             </div>
             <div>
@@ -126,7 +130,7 @@ const jsonLd = [
               <input
                 id="calc-corte"
                 type="date"
-                class="mt-1.5 w-full rounded-xl border border-box-border bg-body px-3 py-2.5 text-sm font-medium text-heading-1 outline-none transition focus:border-primary"
+                class="calc-input calc-date mt-1.5 w-full rounded-xl border border-box-border bg-body px-3.5 py-2.5 text-sm font-medium text-heading-1 transition focus:border-primary focus:ring-2 focus:ring-primary/20"
               />
             </div>
           </div>
@@ -184,9 +188,10 @@ const jsonLd = [
               href={SITE.demoUrl}
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex shrink-0 items-center justify-center rounded-full bg-primary px-5 py-2.5 text-sm font-bold text-white transition hover:bg-[#172554]"
+              class="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-bold text-white transition hover:bg-[#172554]"
             >
-              Probar el demo gratis →
+              <Icon name="lucide:circle-play" size={18} />
+              <span>Probar el demo gratis</span>
             </a>
           </div>
         </div>
@@ -222,6 +227,29 @@ const jsonLd = [
 
   <CTA />
 </Layout>
+
+<style>
+  .calc-input:focus,
+  .calc-input:focus-visible {
+    outline: none !important;
+    outline-offset: 0 !important;
+  }
+  .calc-date {
+    color-scheme: light;
+    min-height: 2.625rem;
+  }
+  :global(.dark) .calc-date {
+    color-scheme: dark;
+  }
+  .calc-date::-webkit-calendar-picker-indicator {
+    cursor: pointer;
+    opacity: 0.7;
+    transition: opacity 0.15s ease;
+  }
+  .calc-date::-webkit-calendar-picker-indicator:hover {
+    opacity: 1;
+  }
+</style>
 
 <script>
   const salarioEl = document.getElementById("calc-salario") as HTMLInputElement | null;

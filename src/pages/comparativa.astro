@@ -3,6 +3,7 @@ import Layout from "../layouts/Layout.astro";
 import Container from "../components/shared/Container.astro";
 import PageHero from "../components/shared/PageHero.astro";
 import CTA from "../components/sections/CTA.astro";
+import Icon from "../components/shared/Icon.astro";
 import { SITE, pageUrl, waLink } from "../utils/site";
 
 const canonicalPath = "/comparativa/";
@@ -174,17 +175,19 @@ const rows = [
           href={SITE.demoUrl}
           target="_blank"
           rel="noopener noreferrer"
-          class="inline-flex items-center justify-center rounded-full bg-primary px-6 py-3.5 text-sm font-bold text-white transition hover:bg-[#172554] sm:text-base"
+          class="inline-flex items-center justify-center gap-2 rounded-full bg-primary px-6 py-3.5 text-sm font-bold text-white transition hover:bg-[#172554] sm:text-base"
         >
-          Probar el demo gratis →
+          <Icon name="lucide:circle-play" size={18} />
+          <span>Probar el demo gratis</span>
         </a>
         <a
           href={waLink("Hola, vi la comparativa de Cuadre y quiero más información")}
           target="_blank"
           rel="noopener noreferrer"
-          class="inline-flex items-center justify-center rounded-full border border-box-border bg-box-bg px-6 py-3.5 text-sm font-bold text-heading-2 transition hover:border-primary hover:text-primary sm:text-base"
+          class="inline-flex items-center justify-center gap-2 rounded-full border border-box-border bg-box-bg px-6 py-3.5 text-sm font-bold text-heading-2 transition hover:border-primary hover:text-primary sm:text-base"
         >
-          Consultar por WhatsApp
+          <Icon name="simple-icons:whatsapp" size={18} class="text-[#25D366]" />
+          <span>Consultar por WhatsApp</span>
         </a>
       </div>
 
