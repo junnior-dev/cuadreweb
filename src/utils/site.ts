@@ -36,6 +36,11 @@ export const SITE = {
   tiktokUrl: "https://www.tiktok.com/@cuadrecontable",
   tiktokHandle: "@cuadrecontable",
 
+  // Perfil de Google Business (reseñas reales)
+  googleBusinessUrl: "https://www.google.com/search?q=Cuadre+Contable+Venezuela",
+  googleRating: "5.0",
+  googleReviewCount: 4,
+
   // Demo en vivo del sistema (actualízalo si cambias el enlace)
   // La raíz redirige a /login; demoLoginUrl apunta directo al inicio de sesión.
   demoUrl: "https://cuadre-x1du.onrender.com",
