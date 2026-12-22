@@ -41,39 +41,39 @@ import { SITE, waLink } from "../../utils/site";
         id="site-menu"
         data-open-nav="false"
         data-lenis-prevent
-        class="fixed inset-0 z-40 flex h-[100dvh] w-full flex-col overflow-y-auto bg-body/80 px-5 pb-10 pt-0 backdrop-blur-2xl backdrop-saturate-150 sm:px-8 lg:relative lg:inset-auto lg:z-auto lg:h-auto lg:min-w-0 lg:flex-1 lg:flex-row lg:items-center lg:justify-between lg:gap-x-2 xl:gap-x-4 lg:overflow-visible lg:bg-transparent lg:p-0 lg:backdrop-blur-none lg:backdrop-saturate-100 lg:shadow-none"
+        class="fixed inset-0 z-40 flex h-[100dvh] w-full flex-col overflow-y-auto bg-body/90 px-4 pb-6 pt-0 backdrop-blur-2xl backdrop-saturate-150 sm:px-8 lg:relative lg:inset-auto lg:z-auto lg:h-auto lg:min-w-0 lg:flex-1 lg:flex-row lg:items-center lg:justify-between lg:gap-x-2 xl:gap-x-4 lg:overflow-visible lg:bg-transparent lg:p-0 lg:backdrop-blur-none lg:backdrop-saturate-100 lg:shadow-none"
       >
         <!-- Franja superior fija: cubre el área del logo/acciones para que los
              ítems al hacer scroll no choquen con ellos (solo móvil/tablet) -->
         <div
           aria-hidden="true"
-          class="sticky top-0 z-30 -mx-5 -mt-0 h-24 shrink-0 border-b border-box-border backdrop-blur-2xl backdrop-saturate-150 sm:-mx-8 lg:hidden"
+          class="sticky top-0 z-30 -mx-4 -mt-0 h-20 shrink-0 border-b border-box-border backdrop-blur-2xl backdrop-saturate-150 sm:-mx-8 sm:h-24 lg:hidden"
           style="background-color: rgb(var(--color-bg))"
         ></div>
 
         <!-- Ítems de navegación: lista vertical minimalista con separadores finos -->
         <ul
-          class="mx-auto flex w-full max-w-xl flex-1 flex-col justify-center divide-y divide-box-border text-lg font-medium text-heading-2 lg:max-w-none lg:flex-1 lg:flex-row lg:items-center lg:justify-center lg:gap-x-0.5 xl:gap-x-1 lg:divide-y-0 lg:text-sm xl:text-base"
+          class="mx-auto flex w-full max-w-xl flex-1 flex-col justify-start pt-3 pb-2 divide-y divide-box-border text-base font-medium text-heading-2 sm:justify-center sm:pt-4 lg:max-w-none lg:flex-1 lg:flex-row lg:items-center lg:justify-center lg:gap-x-0.5 xl:gap-x-1 lg:divide-y-0 lg:pt-0 lg:pb-0 lg:text-sm xl:text-base"
         >
           {navItems.map((item, i) => <Navitem {...item} index={i} />)}
         </ul>
 
         <!-- Acciones rápidas (móvil/tablet): CTA demo + WhatsApp + legales -->
-        <div class="mx-auto w-full max-w-xl space-y-3 pt-8 lg:hidden">
+        <div class="mx-auto w-full max-w-xl space-y-2.5 pt-4 lg:hidden">
           <a
             href={SITE.demoUrl}
             target="_blank"
             rel="noopener noreferrer"
-            class="flex w-full items-center justify-center gap-2.5 rounded-full border border-transparent bg-primary px-6 py-4 text-lg font-bold text-white outline-none duration-300 ease-out hover:border-[#172554]"
+            class="flex w-full items-center justify-center gap-2 rounded-full border border-transparent bg-primary px-5 py-3 text-base font-bold text-white outline-none duration-300 ease-out hover:border-[#172554] sm:py-3.5 sm:text-lg"
           >
-            <Icon name="lucide:circle-play" size={20} />
+            <Icon name="lucide:circle-play" size={18} />
             <span class="relative z-10">Abrir el demo gratis</span>
           </a>
           <a
             href={waLink()}
             target="_blank"
             rel="noopener noreferrer"
-            class="flex w-full items-center justify-center gap-2.5 rounded-full border border-box-border bg-box-bg/70 px-6 py-3.5 font-semibold text-heading-1 outline-none duration-300 ease-out hover:border-primary hover:text-primary"
+            class="flex w-full items-center justify-center gap-2 rounded-full border border-box-border bg-box-bg/70 px-5 py-2.5 text-sm font-semibold text-heading-1 outline-none duration-300 ease-out hover:border-primary hover:text-primary sm:py-3 sm:text-base"
           >
             <Icon name="simple-icons:whatsapp" size={20} />
             <span class="relative z-10">Escríbenos por WhatsApp</span>

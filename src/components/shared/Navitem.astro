@@ -37,9 +37,9 @@ const activeTextLg = isActive ? "font-bold text-primary" : "font-medium text-hea
     href={href}
     aria-current={isActive ? "page" : undefined}
     class:list={[
-      "group flex items-center gap-4 outline-none duration-300 ease-out",
-      // Overlay de pantalla completa (< 1024px): filas grandes y legibles
-      "rounded-2xl px-3 py-4 transition-colors md:px-4",
+      "group flex items-center gap-3 sm:gap-4 outline-none duration-300 ease-out",
+      // Overlay de pantalla completa (< 1024px): filas compactas y legibles
+      "rounded-xl px-2.5 py-2 transition-colors sm:rounded-2xl sm:px-3.5 sm:py-2.5",
       "hover:bg-box-bg/60 focus-visible:bg-box-bg/60",
       isActive && "bg-box-bg/60 shadow-sm shadow-box-shadow lg:bg-transparent lg:shadow-none",
       // Barra horizontal (escritorio ≥ 1024px): ítems tipo píldora
@@ -48,19 +48,19 @@ const activeTextLg = isActive ? "font-bold text-primary" : "font-medium text-hea
   >
     <span
       class:list={[
-        "inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border backdrop-blur-sm transition-[width,height] duration-300 ease-out",
+        "inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border backdrop-blur-sm transition-[width,height] duration-300 ease-out sm:h-10 sm:w-10",
         // En escritorio el icono es discreto, sin caja
         tileLg,
         tileClass,
       ]}
     >
-      <Icon name={`lucide:${icon === "home" ? "house" : icon === "grid" ? "layout-grid" : icon === "tag" ? "tag" : icon === "play" ? "circle-play" : icon === "chat" ? "message-circle" : icon === "book" ? "book-open" : "mail"}`} size={20} />
+      <Icon name={`lucide:${icon === "home" ? "house" : icon === "grid" ? "layout-grid" : icon === "tag" ? "tag" : icon === "play" ? "circle-play" : icon === "chat" ? "message-circle" : icon === "book" ? "book-open" : "mail"}`} size={18} />
     </span>
 
-    <!-- Texto del ítem: título + descripción en el overlay, solo título en escritorio -->
+    <!-- Texto del ítem: título en el overlay, solo título en escritorio -->
     <span class="flex min-w-0 flex-1 flex-col lg:hidden">
       <span class:list={[
-        "text-2xl font-bold leading-tight tracking-tight",
+        "text-base font-bold leading-tight tracking-tight sm:text-lg",
         isActive ? "text-primary" : "text-heading-1",
       ]}>
         {text}
