@@ -130,16 +130,16 @@ const sealIconSvg: Record<string, string> = {
         </a>
       </div>
 
-      <div class="mt-5 flex justify-center lg:justify-start" data-reveal="fade-up" data-reveal-delay="0.35">
+      <div class="mt-5 flex w-full justify-center sm:max-w-xl" data-reveal="fade-up" data-reveal-delay="0.35">
         <a
           href={SITE.googleBusinessUrl}
           target="_blank"
           rel="noopener"
-          class="group inline-flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-sm text-heading-3 transition-colors hover:text-heading-1 lg:justify-start"
+          class="group inline-flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 text-center text-base text-heading-3 transition-colors hover:text-heading-1"
         >
-          <span class="font-bold text-heading-1">{SITE.googleRating}</span>
-          <span class="tracking-tight text-amber-500" aria-label="5 de 5 estrellas">★★★★★</span>
-          <span>({SITE.googleReviewCount} reseñas en Google)</span>
+          <span class="text-lg font-bold text-heading-1">{SITE.googleRating}</span>
+          <span class="text-lg tracking-tight text-amber-500" aria-label="5 de 5 estrellas">★★★★★</span>
+          <span class="font-medium">({SITE.googleReviewCount} reseñas en Google)</span>
           <span class="text-heading-3/50" aria-hidden="true">·</span>
           <span class="font-semibold text-primary underline decoration-primary/30 underline-offset-4 group-hover:decoration-primary dark:text-blue-400">
             ¿Ya usas Cuadre? Cuéntanos tu experiencia
